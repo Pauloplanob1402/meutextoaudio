@@ -93,7 +93,7 @@ export default function TitleGenerator() {
                         </p>
                         <div className="rrow">
                           <CopyButton text={text} label="Copiar" />
-                          <button className="btn ghost" type="button" onClick={() => toggleFav(text)} aria-pressed={saved}>{saved ? "Guardado ✓" : "Guardar"}</button>
+                          <button className="btn ghost" type="button" onClick={() => toggleFav(text)} aria-pressed={saved}>{saved ? "Favorito ✓" : "Favoritar"}</button>
                         </div>
                       </li>
                     );
@@ -107,7 +107,7 @@ export default function TitleGenerator() {
 
       {favs.length > 0 && (
         <div className="result">
-          <h2>Seus guardados</h2>
+          <h2>Seus favoritos</h2>
           <ul className="dayitems" style={{ marginTop: 10 }}>
             {favs.map((t) => (
               <li key={t} style={{ gridTemplateColumns: "1fr auto" }}>
@@ -118,7 +118,7 @@ export default function TitleGenerator() {
           </ul>
           <div className="rrow" style={{ marginTop: 12 }}>
             <CopyButton text={favs.join("\n")} label="Copiar todos" />
-            <button className="btn ghost" type="button" onClick={() => setFavs([])}>Limpar guardados</button>
+            <button className="btn ghost" type="button" onClick={() => setFavs([])}>Limpar favoritos</button>
           </div>
         </div>
       )}

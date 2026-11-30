@@ -53,10 +53,10 @@ export default function IdeaBank() {
   return (
     <div className="tool">
       <div className="field">
-        <label htmlFor="ib-n">Anote uma ideia</label>
+        <label htmlFor="ib-n">Qual é a ideia?</label>
         <div className="addrow">
           <input id="ib-n" type="text" value={draft} onChange={(e) => setDraft(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") add(); }} placeholder="Escreva e aperte Enter. Use #etiqueta para separar" maxLength={200} />
-          <button className="btn go" type="button" onClick={add} disabled={!draft.trim()}>Guardar</button>
+          <button className="btn go" type="button" onClick={add} disabled={!draft.trim()}>Adicionar</button>
         </div>
       </div>
 
@@ -77,7 +77,7 @@ export default function IdeaBank() {
       )}
 
       {msg && <p className="status" role="status">{msg}</p>}
-      {list.length === 0 && <p className="note">Aqui ficam todas as ideias que surgem fora de hora: no ônibus, no banho, no meio de um vídeo. Anote agora e escolha depois. Dica: use #etiquetas, como #tutorial ou #série.</p>}
+      {list.length === 0 && <p className="note">Aqui ficam todas as ideias que surgem fora de hora: no ônibus, no banho, no meio de um vídeo. Escreva em uma linha agora e escolha depois. Dica: use #etiquetas, como #tutorial ou #série.</p>}
 
       <ul className="ibank">
         {shown.map((i) => (

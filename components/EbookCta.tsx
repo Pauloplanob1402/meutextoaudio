@@ -8,12 +8,12 @@ export default function EbookCta() {
       <div className="sa-ebook-book" aria-hidden="true"><i /><b>Seu título</b><span>Seu nome</span></div>
       <div className="sa-ebook-txt">
         <span className="sa-chip dark">Novo · Principal</span>
-        <h2 id="eb-h">Do seu texto ao e-book</h2>
-        <p>Guarde os roteiros e descrições que você já escreve. A cada {PACK} conteúdos, o Sauim organiza um e-book em capítulos e entrega o arquivo EPUB pronto para publicar, com capa, sumário e a ficha do livro. Sem inteligência artificial e sem enviar nada para fora do seu navegador.</p>
+        <h2 id="eb-h">Você escreve. O Sauim faz o e-book.</h2>
+        <p>Clique em um botão nos textos que você já escreve. A cada {PACK} textos, o Sauim organiza os capítulos sozinho e entrega o seu e-book pronto para publicar, com capa, sumário e ficha do livro. Sem inteligência artificial e sem enviar nada para fora do seu navegador.</p>
         <ol>
-          <li><b>1</b> Guarde</li>
-          <li><b>2</b> Organize</li>
-          <li><b>3</b> Publique</li>
+          <li><b>1</b> Clique</li>
+          <li><b>2</b> O Sauim organiza</li>
+          <li><b>3</b> Baixe e publique</li>
         </ol>
         <div className="sa-actions" style={{ justifyContent: "flex-start" }}>
           <Link className="btn go" href="/ferramentas/meu-ebook">Criar meu e-book</Link>

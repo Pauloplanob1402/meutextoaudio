@@ -1,4 +1,4 @@
-// Gaveta do "Meu e-book": os textos que a pessoa guarda (do Texto em áudio, das descrições de vídeo ou colados à mão).
+// Gaveta do "Meu e-book": os textos que a pessoa manda para o livro (do Texto em áudio, das descrições de vídeo ou colados à mão).
 // Fica só no navegador (localStorage); nada é enviado. Cada 10 conteúdos formam um "pacote" que dá um e-book.
 export type EbookSource = "audio" | "descricao" | "manual";
 export type EbookItem = { id: string; title: string; text: string; source: EbookSource; at: number };
@@ -50,13 +50,13 @@ export function addItem(text: string, source: EbookSource, title?: string): AddR
 export const packOf = (index: number) => Math.floor(index / PACK); // 0 = primeiro pacote
 export const toNextPack = (total: number) => (total % PACK === 0 && total > 0 ? 0 : PACK - (total % PACK));
 
-// Frase de retorno depois de guardar (usada pelo botão "Guardar no meu e-book")
+// Frase de retorno depois de clicar em "Mandar para o meu e-book" (curta e animadora: a pessoa não precisa fazer mais nada)
 export function savedMessage(r: AddResult): string {
-  if (r.status === "curto") return `Esse texto é curto demais para virar conteúdo do livro (mínimo ${MIN_ITEM_CHARS} caracteres).`;
-  if (r.status === "duplicado") return "Esse texto já está guardado no seu e-book.";
-  if (r.status === "cheio") return "Não foi possível guardar: a memória do navegador está cheia. Baixe o e-book na ferramenta Meu e-book e apague conteúdos antigos.";
+  if (r.status === "curto") return "Esse texto é curto demais para entrar no livro. Experimente com um texto maior.";
+  if (r.status === "duplicado") return "Esse texto já está no seu e-book.";
+  if (r.status === "cheio") return "Não deu para adicionar: o espaço do navegador acabou. Baixe o e-book e apague textos antigos.";
   const falta = toNextPack(r.total);
   return falta === 0
-    ? `Guardado! Você chegou a ${r.total} conteúdos: já dá para montar o e-book.`
-    : `Guardado! ${r.total} ${r.total === 1 ? "conteúdo" : "conteúdos"} no seu e-book. Faltam ${falta} para o próximo pacote de ${PACK}.`;
+    ? `Pronto! Você já tem ${r.total} textos: o Sauim já pode organizar o seu e-book.`
+    : `Pronto, já está no seu e-book! Com ${PACK} textos, o Sauim organiza o livro para você (${r.total} de ${PACK}).`;
 }

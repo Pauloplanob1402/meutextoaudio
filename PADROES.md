@@ -42,6 +42,7 @@ Os livros estão em `BIBLIOTECA.md`, em 3 categorias:
 
 - A marca é **Sauim** (sauim.com.br). O contato oficial é **contato@sauim.com.br**.
 - Todo texto do site é em português do Brasil, com tom humano, claro e profissional. Evite frases informais que pareçam amadoras.
+- **Voz "sem esforço" (regra do Paulo, 28/11/2026).** Todo texto do site deve passar a sensação de que é o mais fácil de usar possível: a pessoa não precisa pensar muito, se esforçar nem "guardar" ou "montar" nada. Ela clica um botão ou dois, ou preenche um campo, e a ferramenta faz o resto sozinha. Na prática: (1) comece pelo que a pessoa RECEBE ("receba", "veja", "baixe"), não pelo trabalho dela; (2) evite verbos de tarefa como guardar, anotar, montar, configurar, definir; prefira clicar, colar, escolher, receber; (3) o usuário é o herói e o Sauim é o guia que faz o trabalho pesado ("Você escreve. O Sauim faz o e-book."); (4) uma ideia por frase e cada frase leva à próxima (escorregador mental); (5) use palavras concretas e de ação; (6) fale do benefício, não da função; (7) quando houver passos, no máximo 3, e o Sauim faz o do meio. Base: `BIBLIOTECA.md` (Palavras Mágicas, StoryBrand, Sugarman, Ray Edwards, Cialdini, Voss e os demais). Continua valendo o tom formal e profissional: simples não é informal.
 - O plano grátis deixa baixar o áudio (MP3 e WAV), sem marca d'água e sem pegadinha. O que limita é só o volume de uso, e o contador deve aparecer na tela. Limite grátis escolhido: 10.000 caracteres por mês.
 - Cada entrega de trabalho vai em um zip pronto para baixar.
 

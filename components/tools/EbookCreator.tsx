@@ -34,7 +34,7 @@ export default function EbookCreator() {
   const [busy, setBusy] = useState("");
   const fileRef = useRef<HTMLInputElement>(null);
 
-  // lê a gaveta e acompanha mudanças (botões "Guardar no meu e-book" em outras ferramentas, outras abas)
+  // lê a gaveta e acompanha mudanças (botões "Mandar para o meu e-book" em outras ferramentas, outras abas)
   useEffect(() => {
     const read = () => setItems(loadItems());
     read();
@@ -154,7 +154,7 @@ export default function EbookCreator() {
     try {
       const j = JSON.parse(await f.text());
       if (!Array.isArray(j.itens)) throw new Error("formato");
-      if (!window.confirm(`Restaurar ${j.itens.length} conteúdos? Isso substitui o que está guardado agora.`)) return;
+      if (!window.confirm(`Restaurar ${j.itens.length} conteúdos? Isso substitui o que está no seu e-book agora.`)) return;
       commit(j.itens); if (j.livro) setMeta({ ...emptyMeta(), ...j.livro }); setChapters(Array.isArray(j.capitulos) ? j.capitulos : []);
       setMsg("Backup restaurado.");
     } catch { setMsg("Esse arquivo não parece um backup do Meu e-book."); }
@@ -167,13 +167,13 @@ export default function EbookCreator() {
     <div className="tool">
       {ex && (
         <div className="result" role="status" style={{ borderColor: "var(--ink, #3b3bf0)" }}>
-          <p className="count"><b>Você está vendo um exemplo.</b> São 10 textos de demonstração: nada disso foi guardado e o seu livro de verdade não foi alterado. Preencha os dados abaixo, organize os capítulos e baixe para ver como o resultado fica. Não publique este material.</p>
+          <p className="count"><b>Você está vendo um exemplo.</b> São 10 textos de demonstração: nada disso entrou no seu e-book e o seu livro de verdade não foi alterado. Preencha os dados abaixo, organize os capítulos e baixe para ver como o resultado fica. Não publique este material.</p>
           <div className="rrow"><button className="btn ghost" type="button" onClick={leaveExample}>Sair do exemplo</button></div>
         </div>
       )}
       {/* 1. progresso */}
       <div className="result" style={ex ? { marginTop: 12 } : undefined}>
-        <p className="count"><b>{items.length}</b> {items.length === 1 ? "conteúdo guardado" : "conteúdos guardados"}. {items.length === 0 ? `Use o botão “Guardar no meu e-book” no Texto em áudio e nas descrições de vídeo, ou cole um texto abaixo. A cada ${PACK} conteúdos, o Sauim organiza um e-book.` : falta === 0 ? `Você completou ${items.length / PACK} ${items.length / PACK === 1 ? "pacote" : "pacotes"} de ${PACK}: dá para montar o e-book.` : `Faltam ${falta} para o próximo pacote de ${PACK}.`}</p>
+        <p className="count"><b>{items.length}</b> {items.length === 1 ? "texto no seu e-book" : "textos no seu e-book"}. {items.length === 0 ? `Clique em “Mandar para o meu e-book” no Texto em áudio ou nas descrições de vídeo, ou cole um texto abaixo. A cada ${PACK} textos, o Sauim organiza o seu e-book.` : falta === 0 ? `Você completou ${items.length / PACK} ${items.length / PACK === 1 ? "pacote" : "pacotes"} de ${PACK}: o seu e-book já pode ser organizado.` : `Faltam ${falta} para o próximo pacote de ${PACK}.`}</p>
         <div aria-hidden style={{ height: 10, background: "var(--line, #ddd)", borderRadius: 6, overflow: "hidden", margin: "8px 0" }}>
           <div style={{ width: `${((items.length % PACK === 0 && items.length > 0 ? PACK : items.length % PACK) / PACK) * 100}%`, height: "100%", background: "var(--ink, #3b3bf0)" }} />
         </div>
@@ -191,7 +191,7 @@ export default function EbookCreator() {
       </div>
 
       {/* 2. conteúdos */}
-      <h2 style={{ marginTop: 24 }}>1. Seus conteúdos</h2>
+      <h2 style={{ marginTop: 24 }}>1. Os seus textos</h2>
       {items.map((it, n) => (
         <details key={it.id} className="result" style={{ marginTop: 8 }}>
           <summary><b>{n + 1}. {it.title}</b> <span className="count">· {SOURCE_LABEL[it.source]} · {fmtNum(countWords(it.text))} palavras{scope.startsWith("p") && !inScope.some((x) => x.id === it.id) ? " · fora do pacote escolhido" : ""}</span></summary>
@@ -207,18 +207,19 @@ export default function EbookCreator() {
         </details>
       ))}
       {!ex && <div className="field" style={{ marginTop: 12 }}>
-        <label htmlFor="eb-d">Colar um texto para o livro</label>
+        <label htmlFor="eb-d">Cole um texto para entrar no livro</label>
         <textarea id="eb-d" value={draft} rows={5} onChange={(e) => setDraft(e.target.value)} placeholder="Cole aqui um roteiro, uma descrição ou qualquer texto seu." />
         <div className="addrow" style={{ marginTop: 8 }}>
           <input type="text" value={draftTitle} onChange={(e) => setDraftTitle(e.target.value)} placeholder={draft.trim() ? `Título (se vazio: ${guessTitle(draft)})` : "Título (opcional)"} aria-label="Título do conteúdo" />
-          <button className="btn go" type="button" onClick={addManual} disabled={draft.trim().length < 40}>Guardar no e-book</button>
+          <button className="btn go" type="button" onClick={addManual} disabled={draft.trim().length < 40}>Mandar para o e-book</button>
         </div>
       </div>}
 
       {ready && (
         <>
           {/* 3. dados do livro */}
-          <h2 style={{ marginTop: 28 }}>2. Dados do livro</h2>
+          <h2 style={{ marginTop: 28 }}>2. Sobre o livro</h2>
+          <p className="note">Preencha só o que quiser: o Sauim sugere o título e já escreve a apresentação e a conclusão para você.</p>
           <div className="field">
             <label htmlFor="eb-t">Título</label>
             <input id="eb-t" type="text" value={meta.title} onChange={(e) => m({ title: e.target.value })} placeholder="Ex.: Canal no YouTube: o essencial" />
@@ -247,8 +248,8 @@ export default function EbookCreator() {
           <div className="field"><label htmlFor="eb-ab">Sobre o autor</label><textarea id="eb-ab" rows={4} value={meta.about} onChange={(e) => m({ about: e.target.value })} placeholder="Duas ou três frases sobre você e o seu trabalho." /></div>
 
           {/* 4. capítulos */}
-          <h2 style={{ marginTop: 28 }}>3. Capítulos</h2>
-          <p className="note">O Sauim agrupa os textos que falam de assuntos parecidos e sugere os títulos pelas palavras mais marcantes. É por regras, sem inteligência artificial: confira e ajuste.</p>
+          <h2 style={{ marginTop: 28 }}>3. Capítulos (o Sauim organiza sozinho)</h2>
+          <p className="note">Clique em “Organizar sozinho” e o Sauim junta os textos de assuntos parecidos e sugere o título de cada capítulo. É por regras, sem inteligência artificial: dê uma olhada e, se quiser, ajuste.</p>
           <div className="addrow">
             <label htmlFor="eb-k" className="count">Capítulos</label>
             <input id="eb-k" type="number" min={1} max={Math.max(1, Math.min(12, inScope.length))} value={kk} onChange={(e) => setK(Math.max(1, Math.min(12, Number(e.target.value) || 1)))} style={{ maxWidth: 90 }} />

@@ -329,7 +329,7 @@ export function mentor(book: Book, itemCount: number): Tip[] {
   if (falta.length) tips.push({ level: "dica", text: `Ainda falta preencher: ${falta.join(", ")}. Um livro com promessa clara e chamada final vende e se divulga melhor.` });
   else tips.push({ level: "ok", text: "Título, autor, promessa, público, sobre o autor e chamada final estão preenchidos." });
 
-  if (itemCount < 3) tips.push({ level: "dica", text: "Com menos de 3 conteúdos o livro fica muito curto. Guarde mais textos pelos botões “Guardar no meu e-book”." });
+  if (itemCount < 3) tips.push({ level: "dica", text: "Com menos de 3 conteúdos o livro fica muito curto. Clique em “Mandar para o meu e-book” em mais textos." });
   return tips;
 }
 
@@ -388,7 +388,7 @@ export function bookSheet(book: Book, keywords: string[], checks: Check[]): stri
     storeDescription(book) || "(preencha a promessa, o público e a chamada final)",
     "",
     "PALAVRAS-CHAVE SUGERIDAS",
-    keywords.length ? keywords.join(", ") : "(guarde mais conteúdos para sugerirmos)",
+    keywords.length ? keywords.join(", ") : "(mande mais textos para o e-book e o Sauim sugere)",
     "",
     "ARQUIVOS DESTE PACOTE",
     "- o livro em EPUB (com a capa dentro): é o arquivo que você envia",

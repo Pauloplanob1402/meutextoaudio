@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { parseChapters } from "@/lib/toolkit";
 import { DEFAULT_CTA, buildDescription, normHashtags, type DescInput } from "@/lib/sistema2";
+import SaveToEbook from "@/components/SaveToEbook";
 import { CopyButton, useStored } from "./ui";
 
 const EMPTY: DescInput = { resumo: "", pontos: "", cta: DEFAULT_CTA, capitulos: "", links: "", sobre: "", hashtags: "" };
@@ -42,6 +43,7 @@ export default function DescriptionBuilder() {
       <p className="count"><b className={out.length > 5000 ? "bad" : ""}>{out.length}</b> de 5.000 caracteres</p>
       <div className="rrow">
         <CopyButton text={out} label="Copiar descrição" disabled={!out} />
+        <SaveToEbook text={out} source="descricao" />
         <button className="btn ghost" type="button" onClick={() => setF({ ...EMPTY, sobre: f.sobre, cta: f.cta })}>Novo vídeo (guarda o “sobre” e o convite)</button>
       </div>
       <p className="note">Fica salvo só neste aparelho. O limite de 5.000 caracteres é do YouTube.</p>

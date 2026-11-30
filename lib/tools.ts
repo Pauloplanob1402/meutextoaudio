@@ -6,7 +6,7 @@
 // - frases curtas, com verbo no começo e sem jargão (cole, veja, baixe, confira)
 // - só promessas que o site cumpre de verdade (grátis, sem cadastro, nada sai do aparelho)
 
-export type GroupId = "ideias" | "roteiro" | "publicar" | "imagem" | "planejar";
+export type GroupId = "ideias" | "roteiro" | "publicar" | "imagem" | "planejar" | "livro";
 
 export type ToolInfo = {
   slug: string; // o endereço da página: não mude depois de publicar
@@ -22,6 +22,7 @@ export const GROUPS: { id: GroupId; title: string; hint: string }[] = [
   { id: "ideias", title: "Ideias para o próximo vídeo", hint: "Quando faltar assunto, comece por aqui." },
   { id: "roteiro", title: "Do roteiro ao áudio", hint: "Prepare o texto e deixe o som limpo." },
   { id: "publicar", title: "Antes de publicar", hint: "Título, capítulos, legendas e uma última conferência." },
+  { id: "livro", title: "Do texto ao livro", hint: "Guarde o que você escreve e transforme em e-book." },
   { id: "imagem", title: "Miniaturas e imagens", hint: "No tamanho certo, sem abrir programa nenhum." },
   { id: "planejar", title: "Planejamento", hint: "Organize a semana e faça as contas." },
 ];
@@ -57,6 +58,7 @@ export const TOOLS: ToolInfo[] = [
   { slug: "legendas-srt", group: "publicar", title: "Gerador de legendas (.srt)", short: "Transforme o roteiro em um arquivo de legenda.", intro: "Cole o roteiro e baixe a legenda em .srt para colocar no vídeo." },
   { slug: "checklist-de-publicacao", group: "publicar", start: true, title: "Checklist de lançamento", short: "Confira tudo antes de publicar e suba de nível a cada item.", intro: "Marque o que já fez e veja seu nível subir. Suas marcações ficam salvas neste aparelho." },
 
+  { slug: "meu-ebook", group: "livro", beta: true, title: "Meu e-book", short: "Guarde seus textos e, a cada 10, monte um e-book organizado em capítulos, com mentor de escrita.", intro: "Guarde os textos do Texto em áudio e das descrições de vídeo. A cada 10 conteúdos, o Sauim agrupa por assunto, sugere os capítulos e baixa o e-book em EPUB, Word ou PDF. Sem inteligência artificial e sem enviar nada." },
   { slug: "qr-code-do-canal", group: "imagem", title: "QR code do canal", short: "QR code do seu canal ou vídeo, em PNG ou SVG.", intro: "Cole o endereço e baixe um QR code que leva direto ao canal, até pedindo a inscrição." },
   { slug: "redimensionar-imagem", group: "imagem", start: true, title: "Redimensionador de imagem", short: "Deixe a imagem no tamanho da miniatura, do banner ou da foto.", intro: "Envie uma imagem, escolha o tamanho e baixe pronta." },
   { slug: "miniatura", group: "imagem", start: true, title: "Criador de miniatura", short: "Texto grande, cores prontas, 1280×720.", intro: "Escreva o texto, escolha as cores e baixe a miniatura no tamanho do YouTube." },

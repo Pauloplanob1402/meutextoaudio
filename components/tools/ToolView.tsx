@@ -48,6 +48,7 @@ const VIEWS: Record<string, ComponentType> = {
   "qr-code-do-canal": dynamic(() => import("./QrCodeTool"), { loading }),
   "banco-de-ideias": dynamic(() => import("./IdeaBank"), { loading }),
   "calculadora-de-ganhos": dynamic(() => import("./Earnings"), { loading }),
+  "meu-ebook": dynamic(() => import("./EbookCreator"), { loading }),
 };
 
 export default function ToolView({ slug }: { slug: string }) {

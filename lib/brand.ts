@@ -37,12 +37,13 @@ export const GROUP_LABEL: Record<GroupId, string> = {
   publicar: "Publicar",
   imagem: "Imagem",
   planejar: "Planejar",
+  livro: "Livro",
 };
 
 export type Stage = { id: string; n: string; tag: string; kicker: string; title: string; text: string; unit: string; groups: GroupId[] };
 
 export const STAGES: Stage[] = [
-  { id: "feito", n: "01", tag: "Feito", kicker: "Criação pronta", title: "Roteiro, áudio e capa", unit: "ferramentas de criação", groups: ["ideias", "roteiro", "imagem"],
+  { id: "feito", n: "01", tag: "Feito", kicker: "Criação pronta", title: "Roteiro, áudio e capa", unit: "ferramentas de criação", groups: ["ideias", "roteiro", "imagem", "livro"],
     text: "Ideias, roteiro cronometrado, narração em MP3 ou WAV e miniatura, tudo pronto antes de abrir o YouTube Studio." },
   { id: "subiu", n: "02", tag: "Subiu", kicker: "Upload otimizado", title: "SEO, capítulos e legendas", unit: "ferramentas de publicação", groups: ["publicar"],
     text: "Títulos, tags, capítulos, legendas e checklist de lançamento, conferidos antes de publicar." },

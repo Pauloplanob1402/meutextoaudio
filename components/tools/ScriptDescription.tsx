@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
 import { DESC_LIMIT, SIZES, buildDescriptions } from "@/lib/descricao";
+import SaveToEbook from "@/components/SaveToEbook";
 import { CopyButton, useStored } from "./ui";
 
 export default function ScriptDescription() {
@@ -74,7 +75,7 @@ export default function ScriptDescription() {
           <p className="count"><b>Opção {i + 1} · {v.kind}</b></p>
           <div className="out" style={{ whiteSpace: "pre-wrap" }}>{v.text}</div>
           <p className="count"><b className={v.text.length > DESC_LIMIT ? "bad" : ""}>{v.text.length.toLocaleString("pt-BR")}</b> de {DESC_LIMIT.toLocaleString("pt-BR")} caracteres · aparece antes do “mostrar mais”: {Math.min(v.text.length, 150)}</p>
-          <div className="rrow"><CopyButton text={v.text} label="Copiar descrição" /></div>
+          <div className="rrow"><CopyButton text={v.text} label="Copiar descrição" /><SaveToEbook text={v.text} source="descricao" /></div>
         </div>
       ))}
       <p className="note">Feito por regras, sem inteligência artificial: a frase de abertura segue fórmulas de título e o resumo vem das frases do seu roteiro que mais repetem o assunto. Leia, troque o que quiser e cole no YouTube. Nada sai do seu aparelho.</p>

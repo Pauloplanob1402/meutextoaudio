@@ -1,4 +1,5 @@
 "use client";
+import SaveToEbook from "@/components/SaveToEbook";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { SAMPLE_TEXT, sampleLine, estimateSeconds, formatDuration, mergeParts, parseScript, scriptStats } from "@/lib/tts";
 import { SELF_HOST, redirectVoiceDownloads, wasmPaths } from "@/lib/selfhost";
@@ -388,6 +389,7 @@ export default function Tool() {
           <button className="chip" type="button" onClick={() => { update(SAMPLE_TEXT); ta.current?.focus(); }}>Usar um exemplo</button>
           <button className="chip" type="button" onClick={insertPause}>Inserir pausa de 2 segundos</button>
           {text && <button className="chip" type="button" onClick={clear}>Limpar</button>}
+          {text.trim().length >= 40 && <SaveToEbook text={text} source="audio" />}
         </div>
         {est > 0 && (
           <p className="note" style={{ margin: "-8px 0 16px" }}>

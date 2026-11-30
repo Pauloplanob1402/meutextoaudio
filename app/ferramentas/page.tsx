@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import Shell from "@/components/Shell";
 import ColorirCta from "@/components/ColorirCta";
-import { GROUPS, TOOLS } from "@/lib/tools";
+import { GROUPS, MAIN_TOOLS, EXTRA_TOOLS as TOOLS } from "@/lib/tools";
 import { STAGES, TOTAL, stageCount } from "@/lib/brand";
 
 export const metadata: Metadata = {
@@ -35,7 +35,17 @@ export default function Ferramentas() {
                 <div className="sa-main-side"><b>Abrir →</b></div>
               </Link>
             )}
-            {GROUPS.filter((g) => s.groups.includes(g.id)).map((g) => (
+            {s.id === "feito" && MAIN_TOOLS.map((t) => (
+              <Link className="sa-main" href={`/ferramentas/${t.slug}`} key={t.slug}>
+                <div>
+                  <span className="sa-chip dark">Principal</span>
+                  <h3>{t.title}</h3>
+                  <p>{t.short}</p>
+                </div>
+                <div className="sa-main-side">{(t.badges ?? []).map((b) => <span key={b}>{b}</span>)}<b>Abrir →</b></div>
+              </Link>
+            ))}
+            {GROUPS.filter((g) => s.groups.includes(g.id) && TOOLS.some((t) => t.group === g.id)).map((g) => (
               <div className="group" key={g.id}>
                 <h3 className="sa-group-h">{g.title}</h3>
                 <p>{g.hint}</p>

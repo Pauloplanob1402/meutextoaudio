@@ -16,6 +16,8 @@ export type ToolInfo = {
   group: GroupId;
   start?: boolean; // "Bom para começar"
   beta?: boolean; // em teste: mostra o convite "ajude a aperfeiçoar" no pé da página
+  badges?: string[]; // etiquetas curtas do cartão de destaque (só para ferramentas main)
+  main?: boolean; // ferramenta principal, em destaque como o Texto em áudio (não entra na lista de extras)
 };
 
 export const GROUPS: { id: GroupId; title: string; hint: string }[] = [
@@ -58,7 +60,7 @@ export const TOOLS: ToolInfo[] = [
   { slug: "legendas-srt", group: "publicar", title: "Gerador de legendas (.srt)", short: "Transforme o roteiro em um arquivo de legenda.", intro: "Cole o roteiro e baixe a legenda em .srt para colocar no vídeo." },
   { slug: "checklist-de-publicacao", group: "publicar", start: true, title: "Checklist de lançamento", short: "Confira tudo antes de publicar e suba de nível a cada item.", intro: "Marque o que já fez e veja seu nível subir. Suas marcações ficam salvas neste aparelho." },
 
-  { slug: "meu-ebook", group: "livro", beta: true, title: "Meu e-book", short: "Guarde seus textos e, a cada 10, monte um e-book organizado em capítulos, com mentor de escrita.", intro: "Guarde os textos do Texto em áudio e das descrições de vídeo. A cada 10 conteúdos, o Sauim agrupa por assunto, sugere os capítulos e baixa o e-book em EPUB, Word ou PDF. Sem inteligência artificial e sem enviar nada." },
+  { slug: "meu-ebook", group: "livro", beta: true, main: true, badges: ["EPUB e Word", "Capa incluída"], title: "Meu e-book", short: "Guarde seus textos e, a cada 10, monte um e-book organizado em capítulos, com mentor de escrita.", intro: "Guarde os textos do Texto em áudio e das descrições de vídeo. A cada 10 conteúdos, o Sauim agrupa por assunto, sugere os capítulos e baixa o e-book em EPUB, Word ou PDF. Sem inteligência artificial e sem enviar nada." },
   { slug: "qr-code-do-canal", group: "imagem", title: "QR code do canal", short: "QR code do seu canal ou vídeo, em PNG ou SVG.", intro: "Cole o endereço e baixe um QR code que leva direto ao canal, até pedindo a inscrição." },
   { slug: "redimensionar-imagem", group: "imagem", start: true, title: "Redimensionador de imagem", short: "Deixe a imagem no tamanho da miniatura, do banner ou da foto.", intro: "Envie uma imagem, escolha o tamanho e baixe pronta." },
   { slug: "miniatura", group: "imagem", start: true, title: "Criador de miniatura", short: "Texto grande, cores prontas, 1280×720.", intro: "Escreva o texto, escolha as cores e baixe a miniatura no tamanho do YouTube." },
@@ -76,4 +78,6 @@ export const TOOLS: ToolInfo[] = [
   { slug: "calculadora-de-ganhos", group: "planejar", title: "Calculadora de ganhos do YouTube", short: "Estime quanto um canal pode render por mês.", intro: "Informe as visualizações e o valor por mil para ter uma ideia." },
 ];
 
+export const MAIN_TOOLS = TOOLS.filter((t) => t.main);
+export const EXTRA_TOOLS = TOOLS.filter((t) => !t.main);
 export const getTool = (slug: string) => TOOLS.find((t) => t.slug === slug);

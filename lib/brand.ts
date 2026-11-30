@@ -1,7 +1,7 @@
 // Identidade Sauim: nome, slogan, etapas do fluxo e preços.
 // Os números (quantas ferramentas há em cada etapa) são calculados a partir de lib/tools.ts,
 // então o texto do site nunca fica diferente do que existe de verdade.
-import { TOOLS, type GroupId } from "./tools";
+import { TOOLS, MAIN_TOOLS, type GroupId } from "./tools";
 
 export const BRAND = { name: "Sauim", domain: ".com.br", site: "sauim.com.br", tagline: "Comece pequeno. Cresça gigante." };
 
@@ -53,5 +53,6 @@ export const STAGES: Stage[] = [
 
 // a ferramenta principal (Texto em Áudio) conta na etapa "Feito"
 export const stageCount = (s: Stage) => TOOLS.filter((t) => s.groups.includes(t.group)).length + (s.id === "feito" ? 1 : 0);
-export const EXTRAS = TOOLS.length; // ferramentas extras (fora o Texto em Áudio)
+export const MAINS = 1 + MAIN_TOOLS.length; // ferramentas principais: o Texto em Áudio e as marcadas como main em lib/tools.ts
+export const EXTRAS = TOOLS.length - MAIN_TOOLS.length; // ferramentas extras (fora as principais)
 export const TOTAL = TOOLS.length + 1;

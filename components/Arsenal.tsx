@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
-import { GROUPS, TOOLS, type GroupId } from "@/lib/tools";
+import { GROUPS, EXTRA_TOOLS as TOOLS, type GroupId } from "@/lib/tools";
 import { GROUP_LABEL } from "@/lib/brand";
 
 // Grade das ferramentas extras com filtro por categoria. Cada cartão abre a ferramenta de verdade.
@@ -12,7 +12,7 @@ export default function Arsenal() {
     <>
       <div className="sa-tabs" role="group" aria-label="Filtrar ferramentas">
         <button type="button" className={cat === "todas" ? "on" : ""} aria-pressed={cat === "todas"} onClick={() => setCat("todas")}>Todas ({TOOLS.length})</button>
-        {GROUPS.map((g) => (
+        {GROUPS.filter((g) => TOOLS.some((t) => t.group === g.id)).map((g) => (
           <button key={g.id} type="button" className={cat === g.id ? "on" : ""} aria-pressed={cat === g.id} onClick={() => setCat(g.id)}>
             {GROUP_LABEL[g.id]} ({TOOLS.filter((t) => t.group === g.id).length})
           </button>

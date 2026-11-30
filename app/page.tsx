@@ -1,4 +1,5 @@
 import ColorirCta from "@/components/ColorirCta";
+import EbookCta from "@/components/EbookCta";
 import { FreeCardCta, ProAnnualCta, ProCardCta } from "@/components/PlanCtas";
 import Link from "next/link";
 import ToolSlot from "@/components/ToolSlot";
@@ -6,7 +7,8 @@ import Arsenal from "@/components/Arsenal";
 import Mascote from "@/components/Mascote";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
-import { ANNUAL, EXTRAS, PRICE, STAGES, TOTAL, brl, stageCount } from "@/lib/brand";
+import { MAIN_TOOLS } from "@/lib/tools";
+import { ANNUAL, EXTRAS, MAINS, PRICE, STAGES, TOTAL, brl, stageCount } from "@/lib/brand";
 import { VOICES, voiceNames } from "@/lib/voices";
 
 // Por que o anual vale mais para quem produz com constância. Os números vêm de lib/brand.ts.
@@ -47,6 +49,8 @@ export default function Home() {
 
       <div className="wrap" id="texto-audio"><ToolSlot /></div>
 
+      <div className="wrap"><EbookCta /></div>
+
       <div className="wrap"><ColorirCta /></div>
 
       <section id="fluxo" className="sa-sec">
@@ -70,7 +74,7 @@ export default function Home() {
 
       <section id="ferramentas" className="sa-sec sa-alt">
         <div className="wrap">
-          <p className="sa-eyebrow">1 ferramenta principal + {EXTRAS} extras</p>
+          <p className="sa-eyebrow">{MAINS} ferramentas principais + {EXTRAS} extras</p>
           <h2>Ferramentas para cada etapa do vídeo.</h2>
           <p className="sa-lead">O Texto em áudio é gratuito. As ferramentas extras fazem parte do plano Criador. Tudo roda no seu navegador, sem enviar seus arquivos.</p>
           <a className="sa-main" href="#texto-audio">
@@ -81,6 +85,16 @@ export default function Home() {
             </div>
             <div className="sa-main-side"><span>MP3 e WAV</span><span>Velocidade e pausas</span><b>Abrir →</b></div>
           </a>
+          {MAIN_TOOLS.map((t) => (
+            <Link key={t.slug} className="sa-main" href={`/ferramentas/${t.slug}`}>
+              <div>
+                <span className="sa-chip dark">Principal</span>
+                <h3>{t.title}</h3>
+                <p>{t.short}</p>
+              </div>
+              <div className="sa-main-side">{(t.badges ?? []).map((b) => <span key={b}>{b}</span>)}<b>Abrir →</b></div>
+            </Link>
+          ))}
           <Arsenal />
         </div>
       </section>
@@ -142,7 +156,7 @@ export default function Home() {
               <ul>
                 <li>Tudo do plano Grátis</li>
                 <li>As demais vozes: {voiceNames("pro")}</li>
-                <li>Todas as {EXTRAS} ferramentas extras</li>
+                <li>Todas as {EXTRAS} ferramentas extras e o Meu e-book</li>
               </ul>
               {billing && ANNUAL.saving > 0 && (
                 <p className="sa-annual-tease">Ou {brl(ANNUAL.price)} por ano: <a href="#anual">economize {brl(ANNUAL.saving)}</a></p>

@@ -256,3 +256,21 @@ html{scroll-behavior:smooth}
 .sa-colorir.compact{margin:18px 0;box-shadow:5px 5px 0 var(--blue)}
 .sa-colorir.compact img{width:110px}
 @media (max-width:640px){.sa-colorir{flex-direction:column;text-align:center;align-items:center;margin:24px 16px}.sa-colorir .sa-actions{justify-content:center!important}}
+
+/* Meu e-book: destaque no menu, na home e na lista de ferramentas (mesmo peso do Texto em áudio) */
+.sa-nav nav a.sa-nav-ebook{background:var(--blue);color:#fff}
+@media (max-width:860px){.sa-nav nav a.sa-nav-ebook{display:none!important}}
+.sa-ebook{display:flex;gap:30px;align-items:center;max-width:960px;margin:32px auto;padding:28px 30px;background:var(--ink);color:#fff;border-radius:24px;box-shadow:8px 8px 0 var(--blue)}
+.sa-ebook h2{color:#fff;margin:12px 0 8px;font-size:34px}
+.sa-ebook p{color:#C9C9F5;max-width:58ch;margin:0 0 14px}
+.sa-ebook-txt{min-width:0}
+.sa-ebook .sa-chip.dark{background:var(--blue);color:#fff}
+.sa-ebook ol{list-style:none;display:flex;gap:10px;flex-wrap:wrap;padding:0;margin:0 0 18px}
+.sa-ebook ol li{border:1px solid #4a4a78;border-radius:999px;padding:5px 14px 5px 6px;font-weight:600;color:#fff;display:flex;gap:8px;align-items:center}
+.sa-ebook ol li b{background:#fff;color:var(--ink);border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-size:13px}
+.sa-ebook .btn.ghost{background:#fff;color:var(--ink)}
+.sa-ebook-book{flex:none;position:relative;width:150px;aspect-ratio:1/1.6;background:var(--blue);border-radius:6px 14px 14px 6px;box-shadow:inset 10px 0 0 rgba(0,0,0,.25),6px 6px 0 #fff2;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;padding:16px 14px 14px 22px;transform:rotate(-3deg)}
+.sa-ebook-book i{display:block;width:34px;height:6px;background:#FFD84D;border-radius:3px;margin-bottom:auto}
+.sa-ebook-book b{font:700 19px/1.15 var(--display)}
+.sa-ebook-book span{font-size:12px;color:#FFD84D;font-weight:700}
+@media (max-width:700px){.sa-ebook{flex-direction:column;align-items:flex-start;padding:22px;border-radius:20px;box-shadow:5px 5px 0 var(--blue)}.sa-ebook h2{font-size:28px}.sa-ebook-book{width:110px}}

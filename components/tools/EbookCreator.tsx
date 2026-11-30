@@ -1,8 +1,8 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { EBOOK_EVENT, EBOOK_KEY, PACK, SOURCE_LABEL, addItem, guessTitle, loadItems, saveItems, savedMessage, toNextPack, type EbookItem } from "@/lib/ebook";
-import { analyze, assemble, bookTitleIdeas, bookWords, chapterTitleIdeas, defaultConclusion, defaultIntro, emptyMeta, keywordsOf, mentor, organize, plainText, suggestedChapters, toParagraphs, countWords, type BookMeta, type Chapter } from "@/lib/ebookEngine";
-import { buildDocx, buildEpub, buildPrintHtml, buildText, fileSlug } from "@/lib/ebookExport";
+import { analyze, assemble, bookSheet, bookTitleIdeas, publishChecks, storeDescription, bookWords, chapterTitleIdeas, defaultConclusion, defaultIntro, emptyMeta, keywordsOf, mentor, organize, plainText, suggestedChapters, toParagraphs, countWords, type BookMeta, type Chapter } from "@/lib/ebookEngine";
+import { buildDocx, buildEpub, buildPrintHtml, buildPublishZip, buildText, fileSlug, type CoverImage } from "@/lib/ebookExport";
 import { COVER_THEMES, makeCover } from "@/lib/ebookCover";
 import { EXEMPLO } from "@/lib/ebookExemplo";
 import { createClient } from "@/lib/supabase/client";
@@ -61,6 +61,12 @@ export default function EbookCreator() {
     setChE(organize(EXEMPLO, suggestedChapters(EXEMPLO.length)).chapters);
     setK(0); setMsg(""); setEx(true);
   }
+  useEffect(() => { // link "Ver um exemplo" da home: /ferramentas/meu-ebook?exemplo=1
+    try { if (new URLSearchParams(window.location.search).get("exemplo") === "1") startExample(); } catch { /* ignora */ }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  useEffect(() => { if (ex && userName && !metaE.author) setMetaE({ ...metaE, author: userName }); }, [ex, userName]); // eslint-disable-line react-hooks/exhaustive-deps
+
   function leaveExample() { setEx(false); setMsg(""); setK(0); }
 
   function commit(next: EbookItem[]) {
@@ -95,6 +101,9 @@ export default function EbookCreator() {
   const words = bookWords(book);
   const titleIdeas = useMemo(() => bookTitleIdeas(keywordsOf(an, allIdx, 3), inScope.length), [an, allIdx, inScope.length]);
   const kk = k || suggestedChapters(inScope.length);
+  const checks = useMemo(() => publishChecks(book, inScope.length, tips.filter((t) => t.level === "atencao").length), [book, inScope.length, tips]);
+  const storeText = useMemo(() => storeDescription(book), [book]);
+  const storeKeywords = useMemo(() => keywordsOf(an, allIdx, 7), [an, allIdx]);
   const m = (patch: Partial<BookMeta>) => setMeta({ ...meta, ...patch });
   const byId = new Map(items.map((i) => [i.id, i]));
 
@@ -131,6 +140,10 @@ export default function EbookCreator() {
     setBusy("");
   }
   const coverTheme = COVER_THEMES.find((t) => t.id === theme) || COVER_THEMES[0];
+  // a capa é desenhada no navegador; se não der (navegador antigo), o EPUB sai sem capa
+  async function tryCover(): Promise<CoverImage | undefined> {
+    try { const b = await makeCover(meta.title, meta.subtitle, meta.author, coverTheme); return { data: new Uint8Array(await b.arrayBuffer()), mime: "image/png" }; } catch { return undefined; }
+  }
   const ready = inScope.length > 0;
 
   function backup() {
@@ -279,25 +292,35 @@ export default function EbookCreator() {
           <p className="note">Conferência por regras, sem IA: tamanho, equilíbrio dos capítulos, frases longas, tom, repetição e o que falta preencher. {fmtNum(words)} palavras no livro.</p>
           <ul className="problems" aria-live="polite">{tips.map((t, i) => <li key={i}><b>{LEVEL[t.level]}</b> {t.text}</li>)}</ul>
 
-          {/* 6. baixar */}
-          <h2 style={{ marginTop: 28 }}>5. Baixar</h2>
+          {/* 6. pronto para publicar */}
+          <h2 style={{ marginTop: 28 }}>5. Pronto para publicar</h2>
+          <p className="note">Confira o que falta, baixe o pacote e envie o arquivo EPUB na loja ou plataforma de e-books que você escolher. O Sauim não publica por você e não envia nada: o arquivo sai do seu navegador direto para o seu computador.</p>
+          <ul className="problems" aria-live="polite">
+            {checks.map((c, i) => <li key={i}><b>{c.ok ? "✓" : "○"}</b> {c.text}</li>)}
+          </ul>
+          <p className="count">{checks.filter((c) => c.ok).length} de {checks.length} itens prontos. Dá para baixar mesmo com itens pendentes.</p>
+          <div className="addrow" style={{ marginTop: 8 }}>
+            <label htmlFor="eb-th" className="count">Cor da capa</label>
+            <select id="eb-th" value={theme} onChange={(e) => setTheme(e.target.value)}>{COVER_THEMES.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}</select>
+          </div>
+          <div className="rrow" style={{ marginTop: 12 }}>
+            <button className="btn go" type="button" disabled={!!busy} onClick={() => run("pacote", async () => {
+              const cover = await tryCover();
+              downloadBlob(await buildPublishZip(book, { cover, description: storeText, keywords: storeKeywords, sheet: bookSheet(book, storeKeywords, checks) }), `${slug}-pacote-para-publicar.zip`);
+            })}>{busy === "pacote" ? "Gerando…" : "Baixar pacote para publicar (.zip)"}</button>
+          </div>
+          <p className="note">O pacote traz o <b>EPUB com a capa dentro</b> (é o arquivo que você envia), a <b>capa em PNG</b> (1600 x 2560 px, a medida mais usada), o <b>livro em Word</b> para revisar e a <b>ficha do livro</b> com descrição, palavras-chave sugeridas e uma lista de conferência para copiar no cadastro.</p>
+
+          <h3 style={{ marginTop: 20 }}>Outros formatos</h3>
           <div className="rrow">
-            <button className="btn go" type="button" disabled={!!busy} onClick={() => run("epub", async () => {
-              let cover;
-              try { const b = await makeCover(meta.title, meta.subtitle, meta.author, coverTheme); cover = { data: new Uint8Array(await b.arrayBuffer()), mime: "image/png" as const }; } catch { cover = undefined; }
-              downloadBlob(await buildEpub(book, cover), `${slug}.epub`);
-            })}>{busy === "epub" ? "Gerando…" : "Baixar EPUB"}</button>
-            <button className="btn ghost" type="button" disabled={!!busy} onClick={() => run("docx", async () => downloadBlob(await buildDocx(book), `${slug}.docx`))}>Baixar Word (.docx)</button>
+            <button className="btn ghost" type="button" disabled={!!busy} onClick={() => run("epub", async () => downloadBlob(await buildEpub(book, await tryCover(), undefined, { description: storeText, keywords: storeKeywords }), `${slug}.epub`))}>{busy === "epub" ? "Gerando…" : "Só o EPUB"}</button>
+            <button className="btn ghost" type="button" disabled={!!busy} onClick={() => run("docx", async () => downloadBlob(await buildDocx(book), `${slug}.docx`))}>Word (.docx)</button>
+            <button className="btn ghost" type="button" disabled={!!busy} onClick={() => run("capa", async () => downloadBlob(await makeCover(meta.title, meta.subtitle, meta.author, coverTheme), `${slug}-capa.png`))}>Só a capa (PNG)</button>
             <button className="btn ghost" type="button" disabled={!!busy} onClick={() => { const u = URL.createObjectURL(new Blob([buildPrintHtml(book)], { type: "text/html;charset=utf-8" })); window.open(u, "_blank"); setTimeout(() => URL.revokeObjectURL(u), 60000); }}>Abrir para salvar em PDF</button>
-            <button className="btn ghost" type="button" onClick={() => downloadText(buildText(book), `${slug}.txt`)}>Baixar texto</button>
+            <button className="btn ghost" type="button" onClick={() => downloadText(buildText(book), `${slug}.txt`)}>Texto</button>
             <CopyButton text={buildText(book)} label="Copiar o livro" />
           </div>
-          <div className="addrow" style={{ marginTop: 12 }}>
-            <label htmlFor="eb-th" className="count">Capa</label>
-            <select id="eb-th" value={theme} onChange={(e) => setTheme(e.target.value)}>{COVER_THEMES.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}</select>
-            <button className="btn ghost" type="button" disabled={!!busy} onClick={() => run("capa", async () => downloadBlob(await makeCover(meta.title, meta.subtitle, meta.author, coverTheme), `${slug}-capa.png`))}>Baixar capa (PNG)</button>
-          </div>
-          <p className="note">O EPUB serve para Amazon KDP, Kobo, Google Play Livros e Apple Livros. A capa sai em 1600 x 2560 px, a proporção mais usada pelas lojas, e já vai dentro do EPUB. Para ter uma capa mais elaborada, use este arquivo como ponto de partida. O Word (.docx) serve para revisar no computador e também é aceito pela Amazon KDP.</p>
+          <p className="note">O EPUB é o formato aceito pelas principais lojas e plataformas de e-book. A capa é simples (texto sobre cor): serve para começar, e você pode trocá-la por uma capa feita à mão antes de publicar. O Word (.docx) serve para revisar no computador.</p>
         </>
       )}
 

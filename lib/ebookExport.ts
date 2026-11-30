@@ -1,4 +1,4 @@
-// Exporta o e-book montado: EPUB (Amazon KDP, Kobo, Google Play Livros, Apple Livros), Word (.docx), página para imprimir em PDF e texto.
+// Exporta o e-book montado: EPUB (o formato aceito pelas lojas de e-book), Word (.docx), página para imprimir em PDF e texto.
 // Tudo roda no navegador, sem biblioteca: o EPUB e o DOCX são zips simples (lib/zipStore.ts).
 import { makeZip, type ZipFile } from "./zipStore";
 import type { Book, Para } from "./ebookEngine";
@@ -37,7 +37,9 @@ img.capa{max-width:100%;height:auto}`;
 const xhtml = (title: string, body: string) =>
   `<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE html>\n<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="pt-BR" xml:lang="pt-BR">\n<head><meta charset="utf-8"/><title>${esc(title)}</title><link rel="stylesheet" type="text/css" href="style.css"/></head>\n<body>\n${body}\n</body>\n</html>`;
 
-export async function buildEpub(book: Book, cover?: CoverImage, id = `urn:uuid:${crypto.randomUUID()}`): Promise<Blob> {
+export type EpubExtra = { description?: string; keywords?: string[] };
+
+export async function buildEpub(book: Book, cover?: CoverImage, id = `urn:uuid:${crypto.randomUUID()}`, extra: EpubExtra = {}): Promise<Blob> {
   const m = book.meta;
   const title = m.title.trim() || "Meu e-book";
   const files: ZipFile[] = [];
@@ -77,7 +79,7 @@ export async function buildEpub(book: Book, cover?: CoverImage, id = `urn:uuid:$
   files.push({ name: "OEBPS/toc.ncx", data: bytes(`<?xml version="1.0" encoding="UTF-8"?>\n<ncx xmlns="http://www.daisy.org/z3986/2005/ncx/" version="2005-1"><head><meta name="dtb:uid" content="${esc(id)}"/><meta name="dtb:depth" content="1"/><meta name="dtb:totalPageCount" content="0"/><meta name="dtb:maxPageNumber" content="0"/></head><docTitle><text>${esc(title)}</text></docTitle><navMap>${toc.map((t, i) => `<navPoint id="n${i + 1}" playOrder="${i + 1}"><navLabel><text>${esc(t.label)}</text></navLabel><content src="${t.href}"/></navPoint>`).join("")}</navMap></ncx>`) });
 
   const now = new Date().toISOString().replace(/\.\d+Z$/, "Z");
-  files.push({ name: "OEBPS/content.opf", data: bytes(`<?xml version="1.0" encoding="UTF-8"?>\n<package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="bookid" xml:lang="pt-BR">\n<metadata xmlns:dc="http://purl.org/dc/elements/1.1/">\n<dc:identifier id="bookid">${esc(id)}</dc:identifier>\n<dc:title>${esc(title)}</dc:title>\n<dc:language>pt-BR</dc:language>\n${m.author.trim() ? `<dc:creator>${esc(m.author)}</dc:creator>\n` : ""}${m.subtitle.trim() ? `<dc:description>${esc(m.subtitle)}</dc:description>\n` : ""}<meta property="dcterms:modified">${now}</meta>\n</metadata>\n<manifest>\n${manifest.join("\n")}\n</manifest>\n<spine toc="ncx">\n${spine.join("\n")}\n</spine>\n</package>`) });
+  files.push({ name: "OEBPS/content.opf", data: bytes(`<?xml version="1.0" encoding="UTF-8"?>\n<package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="bookid" xml:lang="pt-BR">\n<metadata xmlns:dc="http://purl.org/dc/elements/1.1/">\n<dc:identifier id="bookid">${esc(id)}</dc:identifier>\n<dc:title>${esc(title)}</dc:title>\n<dc:language>pt-BR</dc:language>\n${m.author.trim() ? `<dc:creator>${esc(m.author)}</dc:creator>\n` : ""}${(extra.description || m.subtitle).trim() ? `<dc:description>${esc((extra.description || m.subtitle).trim())}</dc:description>\n` : ""}${(extra.keywords ?? []).map((k) => `<dc:subject>${esc(k)}</dc:subject>\n`).join("")}<dc:rights>© ${book.year}${m.author.trim() ? " " + esc(m.author) : ""}. Todos os direitos reservados.</dc:rights>\n<meta property="dcterms:modified">${now}</meta>\n</metadata>\n<manifest>\n${manifest.join("\n")}\n</manifest>\n<spine toc="ncx">\n${spine.join("\n")}\n</spine>\n</package>`) });
 
   const zip = await makeZip(files);
   return new Blob([zip], { type: "application/epub+zip" });
@@ -182,4 +184,18 @@ export function buildText(book: Book): string {
     s.paras.forEach((p) => out.push(p.kind === "h" ? `\n${p.text}\n` : p.text, ""));
   });
   return out.join("\n").replace(/\n{4,}/g, "\n\n\n");
+}
+
+// ---------------- pacote para publicar ----------------
+
+// Um zip com o EPUB (capa dentro), a capa em PNG, o Word e a ficha do livro (texto com descrição, palavras-chave e lista de conferência).
+export async function buildPublishZip(book: Book, opts: { cover?: CoverImage; description: string; keywords: string[]; sheet: string }): Promise<Blob> {
+  const slug = fileSlug(book.meta.title);
+  const files: ZipFile[] = [
+    { name: `${slug}.epub`, data: new Uint8Array(await (await buildEpub(book, opts.cover, undefined, { description: opts.description, keywords: opts.keywords })).arrayBuffer()) },
+  ];
+  if (opts.cover) files.push({ name: `${slug}-capa.${opts.cover.mime === "image/png" ? "png" : "jpg"}`, data: opts.cover.data });
+  files.push({ name: `${slug}.docx`, data: new Uint8Array(await (await buildDocx(book)).arrayBuffer()) });
+  files.push({ name: "ficha-do-livro.txt", data: bytes(opts.sheet) });
+  return makeZip(files);
 }

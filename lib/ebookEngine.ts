@@ -41,7 +41,7 @@ export const countWords = (t: string) => (t.match(/[\p{L}\p{N}][\p{L}\p{N}'’-]
 
 const STOP = new Set(("a ao aos aquela aquelas aquele aqueles aquilo as até com como da das de dela delas dele deles depois do dos e é ela elas ele eles em entre era eram essa essas esse esses esta estas este estes eu foi foram há isso isto já lhe lhes mais mas me mesmo meu meus minha minhas muito na nas nem no nos nós nossa nossas nosso nossos num numa não o os ou para pela pelas pelo pelos por qual quando que quem se sem ser seu seus só sua suas também te tem têm tinha tinham tu tua tuas um uma umas uns você vocês vos "
   + "aí ali aqui assim bem cada coisa coisas então fazer faz fez ficar fica ficou ir isso lá nada onde ora outra outras outro outros pode podem poder porque pra qualquer sobre sempre ser são tão tanto toda todas todo todos tudo vai vão vez vezes ainda agora ante após até apenas além "
-  + "tipo né tá pro pros dessa desse desta deste disso disto nesse nessa neste nesta nisso nisto dum duma deles delas aonde pois porém portanto contudo todavia sendo estar está estão estava estou estamos tenho temos ter terá será seria foram sido tendo havia haver hoje ontem amanhã dia dias ano anos mês meses vídeo vídeos").split(/\s+/));
+  + "tipo né tá pro pros dessa desse desta deste disso disto nesse nessa neste nesta nisso nisto dum duma deles delas aonde pois porém portanto contudo todavia sendo estar está estão estava estou estamos tenho temos ter terá será seria foram sido tendo havia haver hoje ontem amanhã dia dias ano anos mês meses vídeo vídeos precisa precisam precisamos deve devem escolha escolher escolhe melhor melhora parte forma jeito usar uso usa use assunto tema exemplo pode podem fazer dica dicas público").split(/\s+/));
 
 // chave de comparação: sem acento, minúscula, plural simples removido
 function stem(w: string): string {
@@ -331,4 +331,77 @@ export function mentor(book: Book, itemCount: number): Tip[] {
 
   if (itemCount < 3) tips.push({ level: "dica", text: "Com menos de 3 conteúdos o livro fica muito curto. Guarde mais textos pelos botões “Guardar no meu e-book”." });
   return tips;
+}
+
+// ---------------- pronto para publicar ----------------
+
+const sentence = (t: string) => { const x = t.trim().replace(/[.!?]+$/, ""); return x ? x[0].toUpperCase() + x.slice(1) + "." : ""; };
+
+// Texto curto de apresentação do livro (para o campo de descrição do cadastro em lojas e plataformas)
+export function storeDescription(book: Book): string {
+  const m = book.meta;
+  const parts: string[] = [];
+  if (m.promise.trim()) parts.push(sentence(m.promise));
+  else if (m.subtitle.trim()) parts.push(sentence(m.subtitle));
+  if (m.audience.trim()) parts.push(`Para quem é: ${m.audience.trim().replace(/[.!?]+$/, "")}.`);
+  const chapters = book.sections.filter((s) => s.kind === "chapter").map((s) => "• " + s.title.replace(/^Capítulo \d+:\s*/, ""));
+  if (chapters.length) parts.push(`O que você vai encontrar:\n${chapters.join("\n")}`);
+  if (m.cta.trim()) parts.push(m.cta.trim());
+  return parts.join("\n\n");
+}
+
+export type Check = { ok: boolean; text: string };
+
+// Conferência final antes de subir o arquivo. `attention` = quantos avisos importantes o mentor ainda mostra.
+export function publishChecks(book: Book, items: number, attention: number): Check[] {
+  const m = book.meta;
+  const w = bookWords(book);
+  return [
+    { ok: m.title.trim().length > 0, text: "Título do livro preenchido" },
+    { ok: m.author.trim().length > 0, text: "Nome do autor preenchido" },
+    { ok: m.promise.trim().length > 0 || m.subtitle.trim().length > 0, text: "Promessa ou subtítulo (vira a descrição na loja)" },
+    { ok: m.audience.trim().length > 0, text: "Público do livro definido" },
+    { ok: m.about.trim().length > 0, text: "“Sobre o autor” escrito" },
+    { ok: m.cta.trim().length > 0, text: "Chamada final preenchida (o próximo passo do leitor)" },
+    { ok: items >= 3 && w >= 1500, text: "Conteúdo suficiente (pelo menos 3 textos e 1.500 palavras)" },
+    { ok: attention === 0, text: "Sem avisos importantes no mentor de escrita" },
+  ];
+}
+
+// Ficha para copiar para o cadastro do livro em qualquer loja ou plataforma. Não cita nenhum site.
+export function bookSheet(book: Book, keywords: string[], checks: Check[]): string {
+  const m = book.meta;
+  const w = bookWords(book);
+  const pages = Math.max(1, Math.round(w / 230));
+  return [
+    "FICHA DO LIVRO",
+    "Copie estes dados para o cadastro do livro na loja ou plataforma que você escolher.",
+    "",
+    `Título: ${m.title.trim() || "(preencher)"}`,
+    `Subtítulo: ${m.subtitle.trim() || "(sem subtítulo)"}`,
+    `Autor: ${m.author.trim() || "(preencher)"}`,
+    "Idioma: Português (Brasil)",
+    `Tamanho: ${w.toLocaleString("pt-BR")} palavras, cerca de ${pages} páginas`,
+    `Direitos: © ${book.year}${m.author.trim() ? " " + m.author.trim() : ""}. Todos os direitos reservados.`,
+    "",
+    "DESCRIÇÃO (cole no campo de descrição)",
+    storeDescription(book) || "(preencha a promessa, o público e a chamada final)",
+    "",
+    "PALAVRAS-CHAVE SUGERIDAS",
+    keywords.length ? keywords.join(", ") : "(guarde mais conteúdos para sugerirmos)",
+    "",
+    "ARQUIVOS DESTE PACOTE",
+    "- o livro em EPUB (com a capa dentro): é o arquivo que você envia",
+    "- a capa em PNG, 1600 x 2560 px",
+    "- o livro em Word (.docx), para revisar",
+    "",
+    "ANTES DE ENVIAR",
+    ...checks.map((c) => `[${c.ok ? "x" : " "}] ${c.text}`),
+    "[ ] Abri o EPUB em um leitor de e-book e li o começo, o sumário e o fim",
+    "[ ] Revisei a ortografia e o texto inteiro",
+    "[ ] Tenho o direito de publicar todo o conteúdo (textos meus ou com autorização)",
+    "[ ] Defini preço, categoria e, se desejar, ISBN",
+    "",
+    "Gerado pelo Sauim (www.sauim.com.br)",
+  ].join("\n");
 }

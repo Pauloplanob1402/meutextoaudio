@@ -5,7 +5,7 @@ import { helpContent, helpGmail, helpMailto, helpOutlook, helpPlainText } from "
 // Botões para mandar o e-mail de "quero ajudar". Um link mailto: sozinho não faz nada em quem não tem programa de e-mail
 // configurado (comum no Windows com Gmail pelo navegador), então há sempre quatro caminhos: programa de e-mail, Gmail,
 // Outlook e copiar o texto. Nada é enviado por este site.
-export default function HelpMailButtons({ tool, area, format, primaryLabel = "Abrir o e-mail já preenchido" }: { tool?: string; area: string; format?: string; primaryLabel?: string }) {
+export default function HelpMailButtons({ tool, area, format, primaryLabel = "Quero ajudar" }: { tool?: string; area: string; format?: string; primaryLabel?: string }) {
   const opts = { tool, area, format };
   const to = helpContent(opts).to;
   const [copied, setCopied] = useState<"" | "ok" | "erro">("");
@@ -28,19 +28,19 @@ export default function HelpMailButtons({ tool, area, format, primaryLabel = "Ab
   }
 
   return (
-    <div>
-      <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
-        <a className="btn go" href={helpMailto(opts)}>{primaryLabel}</a>
-        <a className="btn ghost" href={helpGmail(opts)} target="_blank" rel="noopener noreferrer">Abrir no Gmail</a>
-        <a className="btn ghost" href={helpOutlook(opts)} target="_blank" rel="noopener noreferrer">Abrir no Outlook</a>
-        <button className="btn ghost" type="button" onClick={copiar}>Copiar o texto</button>
+    <div className="help-send">
+      <a className="btn go" href={helpMailto(opts)}>{primaryLabel}</a>
+      <div className="help-alt" role="group" aria-label="Outras formas de enviar">
+        <a className="chip" href={helpGmail(opts)} target="_blank" rel="noopener noreferrer">Gmail</a>
+        <a className="chip" href={helpOutlook(opts)} target="_blank" rel="noopener noreferrer">Outlook</a>
+        <button className="chip" type="button" onClick={copiar}>Copiar texto</button>
       </div>
-      <p className="count" role="status" aria-live="polite" style={{ marginTop: 8 }}>
+      <p className="count" role="status" aria-live="polite">
         {copied === "ok"
-          ? <>Copiado! Cole o texto em um e-mail novo para <b>{to}</b> e envie.</>
+          ? <>Copiado! Cole em um e-mail para <b>{to}</b>.</>
           : copied === "erro"
-            ? <>Não consegui copiar. Escreva para <b>{to}</b> e conte sua área e um link do seu trabalho.</>
-            : <>Se o seu computador não abrir o programa de e-mail, use o Gmail, o Outlook ou copie o texto. Ou escreva direto para <b>{to}</b>. Este site não envia nem guarda nada.</>}
+            ? <>Não deu para copiar. Escreva para <b>{to}</b>.</>
+            : <>Ou escreva para <b>{to}</b>.</>}
       </p>
     </div>
   );

@@ -4,6 +4,7 @@ import "./ferramentas.css";
 import "./ferramentas2.css";
 import "./legal.css";
 import "./sauim.css";
+import "./refino.css";
 import ToolHost from "@/components/ToolHost";
 import GeracaoBar from "@/components/GeracaoBar";
 

@@ -7,6 +7,7 @@ import { GROUP_LABEL } from "@/lib/brand";
 // Grade das ferramentas extras com filtro por categoria. Cada cartão abre a ferramenta de verdade.
 export default function Arsenal() {
   const [cat, setCat] = useState<GroupId | "todas">("todas");
+  const [open, setOpen] = useState(false);
   const list = TOOLS.map((t, i) => ({ ...t, n: i + 1 })).filter((t) => cat === "todas" || t.group === cat);
   return (
     <>
@@ -18,7 +19,8 @@ export default function Arsenal() {
           </button>
         ))}
       </div>
-      <div className="sa-grid">
+      {/* os 6 primeiros ficam à vista; os outros ficam na página (para busca e leitores de tela), só escondidos até o toque em "Ver todas" */}
+      <div className={"sa-grid" + (cat === "todas" && !open ? " sa-collapsed" : "")}>
         {list.map((t) => (
           <Link key={t.slug} className="sa-tool" href={`/ferramentas/${t.slug}`}>
             <div>
@@ -30,6 +32,7 @@ export default function Arsenal() {
           </Link>
         ))}
       </div>
+      {cat === "todas" && !open && <div className="sa-more"><button type="button" className="btn ghost" onClick={() => setOpen(true)}>Ver todas as {TOOLS.length} ferramentas</button></div>}
     </>
   );
 }

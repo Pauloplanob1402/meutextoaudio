@@ -1,0 +1,52 @@
+/* Refino de interface (30/11/2026): limpo, leve e mobile-first. Carregado por último; só acrescenta, não troca o que já existe.
+   Regras: respiro generoso, blocos curtos, cartões simples com borda sutil, uma cor de destaque no botão principal. */
+
+/* textos corridos em páginas de leitura: título respira e parágrafo não encosta */
+.tp > h2{margin:44px 0 12px}
+.tp > p,.tp > ol,.tp > ul{margin-top:12px;max-width:62ch}
+
+/* ---------- Faça parte (e blocos de convite) ---------- */
+.cx{padding-bottom:56px}
+.cx-hero{padding:32px 0 4px}
+.cx-hero h1{font-size:clamp(34px,7vw,56px);max-width:15ch}
+.cx-hero .lead{margin:14px 0 24px;max-width:30ch;font-size:20px}
+.cx a.btn,.cx-invite a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.cx-sec{margin-top:52px}
+.cx-sec h2{font-size:clamp(26px,4.5vw,34px);margin-bottom:18px}
+.cx-cards{display:grid;grid-template-columns:1fr;gap:14px}
+.cx-card{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.cx-card h3{font-size:21px;line-height:1.15}
+.cx-card p{color:var(--mute);font-size:16px;line-height:1.45;margin:0}
+.cx-tag{align-self:flex-start;font:700 12px var(--body);letter-spacing:.02em;background:var(--lilac);color:var(--blue);border-radius:99px;padding:3px 11px}
+.cx-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.cx-actions .btn{min-height:48px;padding:0 20px;font-size:17px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.cx-3{list-style:none;padding:0;margin:0 0 22px;display:grid;grid-template-columns:1fr;gap:12px;max-width:none}
+.cx-3 li{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:4px}
+.cx-3 b{font:800 18px var(--display)}
+.cx-3 span{color:var(--mute);font-size:16px;line-height:1.4}
+.cx-formcard{scroll-margin-top:96px;margin-bottom:12px}
+.cx-form{display:grid;gap:12px;max-width:560px}
+.cx-sec > .count{margin-top:6px}
+@media(min-width:720px){.cx-cards{grid-template-columns:1fr 1fr}.cx-3{grid-template-columns:repeat(3,1fr)}}
+
+/* convite no pé das ferramentas em teste */
+.cx-invite{margin-top:32px;padding:20px;background:#fff;border:1.5px solid var(--line);border-radius:18px;display:flex;flex-direction:column;gap:10px;max-width:560px}
+.cx-invite h2{font-size:22px}
+.cx-invite p{color:var(--mute);font-size:16px;margin:0}
+.cx-invite .field{margin:4px 0}
+
+/* botão principal + atalhos discretos */
+.help-send{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.help-send .btn.go{min-height:52px;padding:0 28px;font-size:18px}
+.help-alt{display:flex;gap:8px;flex-wrap:wrap}
+.help-alt .chip{text-decoration:none;display:inline-flex;align-items:center;min-height:38px}
+.help-send .count{margin:0}
+
+/* lista de ferramentas da home: só os 6 primeiros até o toque em "Ver todas" */
+.sa-collapsed .sa-tool:nth-child(n+7){display:none}
+.sa-more{display:flex;justify-content:center;margin-top:22px}
+
+/* campos dentro dos cartões: sem caixa dentro de caixa */
+.tp .cx-form .field,.tp .cx-invite .field{border:0;background:transparent;padding:0;box-shadow:none;margin:0;min-height:0;width:auto}
+.tp .cx-form .field label,.tp .cx-invite .field label{display:block;font:700 15px var(--body);margin:0 0 6px;color:var(--ink)}
+.cx-formcard h3{margin-bottom:6px}

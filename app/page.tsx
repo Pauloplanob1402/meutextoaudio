@@ -121,7 +121,7 @@ export default function Home() {
         <div className="wrap">
           <p className="sa-eyebrow">Sobre o Sauim</p>
           <h2>Um nome com dois sentidos.</h2>
-          <p className="sa-lead">O sauim é um pequeno primata brasileiro, ágil e pouco conhecido, como os canais que estão começando. Lido em voz alta, “sauim” também soa como “sai um”: sai um vídeo, depois outro, e o canal cresce. Dessa brincadeira nasceu o nome, e o site inteiro joga com ela.</p>
+          <p className="sa-lead">O sauim é um pequeno primata brasileiro, ágil e pouco conhecido, como os canais que estão começando. Em voz alta, “sauim” soa como “sai um”: sai um vídeo, depois outro, e o canal cresce.</p>
           <div className="sa-bio">
             {BIO.map((b) => (
               <div key={b.title}><span aria-hidden="true">{b.big}</span><h3>{b.title}</h3><p>{b.text}</p></div>

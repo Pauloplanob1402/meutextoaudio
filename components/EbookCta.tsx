@@ -9,7 +9,7 @@ export default function EbookCta() {
       <div className="sa-ebook-txt">
         <span className="sa-chip dark">Novo · Principal</span>
         <h2 id="eb-h">Você escreve. O Sauim faz o e-book.</h2>
-        <p>Clique em um botão nos textos que você já escreve. A cada {PACK} textos, o Sauim organiza os capítulos sozinho e entrega o seu e-book pronto para publicar, com capa, sumário e ficha do livro. Sem inteligência artificial e sem enviar nada para fora do seu navegador.</p>
+        <p>Clique nos textos que você já escreve. A cada {PACK}, o Sauim organiza os capítulos e entrega o e-book pronto para publicar, com capa e ficha.</p>
         <ol>
           <li><b>1</b> Clique</li>
           <li><b>2</b> O Sauim organiza</li>

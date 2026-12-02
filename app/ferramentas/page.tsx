@@ -7,7 +7,7 @@ import { STAGES, TOTAL, stageCount } from "@/lib/brand";
 
 export const metadata: Metadata = {
   title: "Ferramentas para criadores de YouTube · Sauim",
-  description: "Texto em áudio, gerador de capítulos e legendas, criador de miniatura e mais. Direto no navegador, sem enviar seus arquivos.",
+  description: "Texto em áudio, gerador de capítulos e legendas, thumbnail pronta e mais. Direto no navegador, sem enviar seus arquivos.",
 };
 
 export default function Ferramentas() {

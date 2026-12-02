@@ -65,7 +65,7 @@
 @media (max-width:1100px){.sa-nav nav{gap:20px}}
 @media (max-width:860px){.sa-navmore-panel{left:auto;right:-40px;transform:none}}
 
-/* Criador de miniatura: grade de fundos prontos */
+/* Gerar minha thumbnail: grade de fundos prontos */
 .mb-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .mb-grid button{padding:0;border:2px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;cursor:pointer;line-height:0}
 .mb-grid button.on{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue)}

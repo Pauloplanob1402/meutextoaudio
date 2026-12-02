@@ -1,4 +1,4 @@
-// Banco de apoio do Criador de miniatura: fundos, títulos curtos, headlines em fórmula e nomes de canal.
+// Banco de apoio do Gerar minha thumbnail: fundos, títulos curtos, headlines em fórmula e nomes de canal.
 // Tudo escrito para o Sauim (fórmulas próprias, sem copiar textos de terceiros) e sem promessa que não se cumpre.
 
 export const FUNDOS = Array.from({ length: 16 }, (_, i) => {

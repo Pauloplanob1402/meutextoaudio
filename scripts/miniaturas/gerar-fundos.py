@@ -1,4 +1,4 @@
-# Gera os 16 fundos do Criador de miniatura. Rode na raiz do projeto: python3 scripts/miniaturas/gerar-fundos.py (precisa de Pillow e numpy)
+# Gera os 16 fundos do Gerar minha thumbnail. Rode na raiz do projeto: python3 scripts/miniaturas/gerar-fundos.py (precisa de Pillow e numpy)
 import numpy as np, math, random
 from PIL import Image, ImageDraw, ImageFilter
 W,H=1280,720

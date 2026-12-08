@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { BACKGROUNDS, FORMATS, MAX_SECONDS, activeCue, isSrt, parseSrt, pickMime, wrapLines, type Cue } from "@/lib/videoNarrado";
 import { buildSrt } from "@/lib/toolkit";
 import { fmtDur } from "@/lib/audioJoin";
-import { downloadBlob, useStored } from "./ui";
+import { PasteButton, downloadBlob, useStored } from "./ui";
 
 type Look = { bg: (typeof BACKGROUNDS)[number]; img: HTMLImageElement | null; center: boolean; bar: boolean };
 
@@ -187,6 +187,7 @@ export default function NarratedVideo() {
         <label htmlFor="vtxt">2. O texto da legenda</label>
         <textarea id="vtxt" value={script} onChange={(e) => { setScript(e.target.value); setOut(null); }} disabled={busy}
           placeholder={"Cole o texto da narração (a legenda é espalhada pela duração do áudio, de forma aproximada) ou cole o conteúdo de um arquivo .srt (a legenda fica no tempo exato)."} />
+        <div className="aux" style={{ margin: "8px 0" }}><PasteButton targetId="vtxt" current={script} disabled={busy} onText={(v) => { setScript(v); setOut(null); }} /></div>
         <span className="count">{script.trim() ? (exact ? `Legenda no tempo exato: ${cues.length} falas.` : cues.length ? `Legenda aproximada: ${cues.length} falas, distribuídas pela duração. Para o tempo exato, use o .srt do Pacote do vídeo.` : "Escolha o áudio para calcular as falas.") : "Dica: o Pacote do vídeo, depois de gerar o áudio, entrega o .srt com o tempo exato."}</span>
       </div>
 

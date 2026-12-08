@@ -6,12 +6,13 @@ import { SELF_HOST, redirectVoiceDownloads, wasmPaths } from "@/lib/selfhost";
 import { stretchWav } from "@/lib/stretch";
 import { wavToMp3 } from "@/lib/mp3";
 import { DEFAULT_FREE_VOICE_ID, VOICES, getVoice as getBuiltInVoice } from "@/lib/voices";
-import { CLONE_ID, CLONE_INFO, QUALITY, createCloneSession, getQuality, hasRef, setQuality as storeCloneQuality } from "@/lib/cloneVoice";
+import { CLONE_ID, CLONE_INFO, QUALITY, createCloneSession, getQuality, hasRef, qualityLocked, setQuality as storeCloneQuality } from "@/lib/cloneVoice";
 
 // as vozes da lista + a "Minha voz (beta)", que não entra em VOICES (a gravação mora só neste aparelho)
 const getVoice = (id: string) => (id === CLONE_ID ? CLONE_INFO : getBuiltInVoice(id));
 import { PACOTE_ON, createMeter, type Cue } from "@/lib/pacote";
 import PacoteDoVideo from "@/components/PacoteDoVideo";
+import { PasteButton } from "@/components/tools/ui";
 import { publishToolState, useToolHost } from "@/lib/toolHost";
 
 const HINT = "Dica: Ctrl + Enter também gera.";
@@ -386,6 +387,7 @@ export default function Tool() {
           placeholder="Por exemplo: Olá! Este é o meu primeiro áudio."
         />
         <div className="aux">
+          <PasteButton targetId="txt" current={text} onText={(v) => update(v)} />
           <button className="chip" type="button" onClick={() => { update(SAMPLE_TEXT); ta.current?.focus(); }}>Usar um exemplo</button>
           <button className="chip" type="button" onClick={insertPause}>Inserir pausa de 2 segundos</button>
           {text && <button className="chip" type="button" onClick={clear}>Limpar</button>}
@@ -423,7 +425,7 @@ export default function Tool() {
             <p className="note" style={{ flexBasis: "100%", margin: 0 }}>
               <b>Beta.</b> Use no computador (Chrome ou Edge). É bem mais lenta que as outras vozes e pode errar a pronúncia de algumas palavras. A gravação da sua voz fica só neste aparelho; para trocá-la, use a ferramenta <a href="/ferramentas/minha-voz-beta">Minha voz (beta)</a>.
               <span style={{ display: "block", marginTop: 6 }}>Qualidade:{" "}
-                {QUALITY.map((q) => <button key={q.id} type="button" className="chip" aria-pressed={cloneQ === q.id} style={{ marginRight: 6, ...(cloneQ === q.id ? { borderColor: "var(--blue)", color: "var(--blue)", background: "rgba(0,0,0,0.04)" } : {}) }} disabled={busy} onClick={() => { setCloneQ(q.id); storeCloneQuality(q.id); }}>{q.label}</button>)}
+                {QUALITY.map((q) => <button key={q.id} type="button" className="chip" aria-pressed={cloneQ === q.id} style={{ marginRight: 6, ...(cloneQ === q.id ? { borderColor: "var(--blue)", color: "var(--blue)", background: "rgba(0,0,0,0.04)" } : {}) }} disabled={busy || qualityLocked(q.id)} title={qualityLocked(q.id) ? "Este aparelho não aguentou a Melhor qualidade" : undefined} onClick={() => { setCloneQ(q.id); storeCloneQuality(q.id); }}>{q.label}</button>)}
                 {" "}“Melhor qualidade” soa melhor e demora mais.
               </span>
             </p>

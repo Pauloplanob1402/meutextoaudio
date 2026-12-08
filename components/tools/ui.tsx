@@ -62,3 +62,43 @@ export function addToCalendar(date: string, text: string): boolean {
 }
 
 export const fmtNum = (n: number) => n.toLocaleString("pt-BR");
+
+// Botão "Colar texto": lê o que a pessoa copiou (WhatsApp, Word, site...) e coloca no campo, sem precisar apertar e segurar no celular.
+// Se já há texto, entra onde está o cursor (ou no fim). Se o navegador não deixar ler a área de transferência, orienta o caminho manual.
+export function PasteButton({ onText, targetId, current = "", max, disabled, label = "Colar texto" }: {
+  onText: (v: string) => void; targetId: string; current?: string; max?: number; disabled?: boolean; label?: string;
+}) {
+  const [msg, setMsg] = useState("");
+  async function paste() {
+    setMsg("");
+    const el = document.getElementById(targetId) as HTMLTextAreaElement | null;
+    let clip = "";
+    try {
+      if (!navigator.clipboard?.readText) throw new Error("sem-suporte");
+      clip = await navigator.clipboard.readText();
+    } catch {
+      el?.focus();
+      setMsg("O navegador não deixou o botão ler o que você copiou. Toque e segure dentro do campo e escolha “Colar” (no computador: Ctrl + V).");
+      return;
+    }
+    if (!clip.trim()) { setMsg("Não há nada copiado ainda. Copie um texto (no WhatsApp, no Word, em um site...) e toque em “Colar texto”."); return; }
+    let next = clip;
+    if (current.trim()) {
+      if (el) {
+        const a = Math.min(el.selectionStart ?? current.length, current.length);
+        const b = Math.min(Math.max(el.selectionEnd ?? a, a), current.length);
+        next = current.slice(0, a) + clip + current.slice(b);
+      } else next = current + "\n\n" + clip;
+    }
+    let cut = false;
+    if (max && next.length > max) { next = next.slice(0, max); cut = true; }
+    onText(next);
+    setMsg(cut ? `Texto colado e cortado em ${max!.toLocaleString("pt-BR")} caracteres (o limite).` : "Texto colado!");
+  }
+  return (
+    <>
+      <button className="chip chip-main" type="button" onClick={paste} disabled={disabled}>{label}</button>
+      {msg && <span className="count" role="status" style={{ flexBasis: "100%", margin: 0 }}>{msg}</span>}
+    </>
+  );
+}

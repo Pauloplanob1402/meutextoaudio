@@ -71,3 +71,21 @@
 .mb-grid button.on{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue)}
 .mb-grid img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
 @media(min-width:720px){.mb-grid{grid-template-columns:repeat(8,1fr)}}
+
+/* Topo: Entrar e Assinar bem à vista, principalmente no celular */
+.sa-auth{display:flex;align-items:center;gap:8px}
+.sa-auth .sa-cta{display:inline-flex;align-items:center;min-height:40px}
+.sa-cta.sa-cta-ghost{background:#fff;color:var(--blue);box-shadow:inset 0 0 0 1.5px var(--blue)}
+.sa-cta.sa-cta-ghost:hover{background:var(--lilac);color:var(--blue)}
+.sa-cta-sub{display:none!important}
+@media (max-width:520px){
+  .sa-nav-in{padding:0 14px;gap:8px}
+  .sa-cta-free{display:none!important}
+  .sa-cta-sub{display:inline-flex!important}
+  .sa-auth .sa-cta{padding:9px 16px;font-size:15px}
+}
+
+/* Botão "Colar texto": o principal da linha de ações do campo de texto */
+.chip.chip-main{background:var(--blue);border-color:var(--blue);color:#fff}
+.chip.chip-main:hover{background:var(--blue-dark);border-color:var(--blue-dark);color:#fff}
+.chip.chip-main:disabled{opacity:.5;cursor:not-allowed}

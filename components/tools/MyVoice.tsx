@@ -1,10 +1,10 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { MAX_REF, QUALITY, type CloneHandle, type Ref, clearRef, getQuality, prepareClone, restoreRef, saveRef, setQuality as storeQuality, toRef } from "@/lib/cloneVoice";
+import { FAST_QUALITY, MAX_REF, QUALITY, type CloneHandle, type Ref, allowedQuality, clearPreparing, clearRef, getQuality, isMobileDevice, markPreparing, prepareClone, qualityLocked, restoreRef, saveRef, setQuality as storeQuality, takeCrashedPreparing, toRef, unlockQuality } from "@/lib/cloneVoice";
 import { parseScript, splitText } from "@/lib/tts";
 import { wavToMp3 } from "@/lib/mp3";
 import { fmtDur } from "@/lib/audioJoin";
-import { downloadBlob, useStored } from "./ui";
+import { PasteButton, downloadBlob, useStored } from "./ui";
 
 const MAX_CHARS = 3000;
 const SENTENCE = "Oi, eu me chamo assim e hoje vou contar uma história para você. Presta atenção, porque o final vai surpreender.";
@@ -20,6 +20,7 @@ export default function MyVoice() {
   const [text, setText] = useStored<string>("minha-voz-texto", "");
   const [out, setOut] = useState<{ url: string; blob: Blob; seconds: number; rtfx: number } | null>(null);
   const [mobile, setMobile] = useState(false);
+  const [lockTick, setLockTick] = useState(0); // muda quando a "Melhor qualidade" é travada ou liberada no celular
   const handle = useRef<CloneHandle | null>(null);
   const running = useRef(false); // impede duas gerações ao mesmo tempo
   const stopRec = useRef<(() => void) | null>(null);
@@ -29,10 +30,19 @@ export default function MyVoice() {
   const file = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    setMobile(/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent));
+    setMobile(isMobileDevice());
+    // se a página recarregou sozinha no meio do preparo (falta de memória), volta para a qualidade Rápida
+    const crashed = takeCrashedPreparing();
+    if (crashed && crashed !== FAST_QUALITY) storeQuality(FAST_QUALITY);
     setQuality(getQuality());
     const r = restoreRef();
     if (r) setReference(r, false);
+    if (crashed && crashed !== FAST_QUALITY) {
+      setLockTick((n) => n + 1);
+      setMsg(isMobileDevice()
+        ? "A página recarregou sozinha enquanto preparava a “Melhor qualidade”: este celular ficou sem memória. Voltei para a “Rápida”, que funciona bem aqui. Toque em “Preparar a minha voz” de novo."
+        : "A página recarregou sozinha enquanto preparava a “Melhor qualidade”: o aparelho ficou sem memória. Voltei para a “Rápida”. Feche outras abas e tente de novo.");
+    }
     return () => {
       stopRec.current?.();
       handle.current?.stop();
@@ -117,12 +127,17 @@ export default function MyVoice() {
 
   async function prepare() {
     if (!ref || phase === "loading" || phase === "generating" || !consent) return;
+    const q = allowedQuality(quality);
+    if (q !== quality) { setQuality(q); storeQuality(q); }
     setPhase("loading"); setMsg("Preparando… Na primeira vez baixa o modelo de voz (uns 150 MB ou mais) e pode demorar.");
+    markPreparing(q);
     try {
-      handle.current = await prepareClone(ref, quality, setMsg);
+      handle.current = await prepareClone(ref, q, setMsg);
+      clearPreparing();
       setPhase("ready"); setMsg("Pronto! Agora escreva o texto e gere o áudio com a sua voz.");
     } catch (e) {
       console.error(e);
+      clearPreparing();
       handle.current = null;
       setPhase("idle");
       setMsg("Não foi possível preparar a sua voz. Isto é um teste: use o Chrome ou o Edge no computador, com internet, e tente de novo. Se persistir, recarregue a página (F5).");
@@ -216,9 +231,12 @@ export default function MyVoice() {
       <div className="field" style={!ref || !consent ? { opacity: 0.5 } : undefined}>
         <span>2. Prepare a sua voz</span>
         <div className="speeds" role="group" aria-label="Qualidade">
-          {QUALITY.map((q) => <button key={q.id} type="button" className={quality === q.id ? "on" : ""} onClick={() => { setQuality(q.id); storeQuality(q.id); if (phase === "ready") setPhase("idle"); handle.current = null; }} disabled={busy}>{q.label}</button>)}
+          {QUALITY.map((q) => <button key={q.id} type="button" className={quality === q.id ? "on" : ""} onClick={() => { setQuality(q.id); storeQuality(q.id); if (phase === "ready") setPhase("idle"); handle.current = null; }} disabled={busy || qualityLocked(q.id)} data-lock={lockTick}>{q.label}</button>)}
         </div>
-        <span className="count">{QUALITY.find((q) => q.id === quality)?.hint} O modelo baixa uma vez e fica salvo no navegador.</span>
+        <span className="count">{QUALITY.find((q) => q.id === quality)?.hint} O modelo baixa uma vez e fica salvo no navegador.{mobile && !qualityLocked(QUALITY[1].id) && " No celular a “Melhor qualidade” é um teste: usa muita memória e demora mais. Se a página fechar sozinha, voltamos para a “Rápida”."}</span>
+        {mobile && qualityLocked(QUALITY[1].id) && (
+          <span className="count">Este celular não aguentou a “Melhor qualidade”, por isso ela está desligada aqui. <button className="link" type="button" onClick={() => { unlockQuality(); setLockTick((n) => n + 1); }} disabled={busy}>Tentar de novo</button></span>
+        )}
         <div className="aux">
           <button className="btn go" type="button" onClick={prepare} disabled={!ref || !consent || busy || recording || !!ref.warn && ref.seconds < 3}>{phase === "loading" ? "Preparando…" : phase === "ready" ? "Voz pronta (preparar de novo)" : "Preparar a minha voz"}</button>
         </div>
@@ -228,6 +246,9 @@ export default function MyVoice() {
         <label htmlFor="mv">3. O texto</label>
         <textarea id="mv" value={text} maxLength={MAX_CHARS} onChange={(e) => setText(e.target.value)} disabled={busy} placeholder="Escreva ou cole o texto. Pausas como [PAUSA - 2 segundos] funcionam." />
         <span className="count">{text.length.toLocaleString("pt-BR")} de {MAX_CHARS.toLocaleString("pt-BR")} caracteres (limite do beta). Está lento? Use a qualidade “Rápida” para os rascunhos e gere textos menores; o “Parar” guarda o que já ficou pronto.</span>
+        <div className="aux">
+          <PasteButton targetId="mv" current={text} max={MAX_CHARS} disabled={busy} onText={(v) => setText(v)} />
+        </div>
         <div className="aux">
           <button className="btn go" type="button" onClick={generate} disabled={phase !== "ready" || !text.trim()}>{phase === "generating" ? "Gerando…" : "Gerar com a minha voz"}</button>
           {phase === "generating" && <button className="btn ghost" type="button" onClick={() => { handle.current?.stop(); setMsg("Parando…"); }}>Parar</button>}

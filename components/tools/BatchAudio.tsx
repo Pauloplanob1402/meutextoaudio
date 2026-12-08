@@ -9,7 +9,7 @@ import { wavToMp3 } from "@/lib/mp3";
 import { VOICES, getVoice } from "@/lib/voices";
 import { useToolHost } from "@/lib/toolHost";
 import { countWords } from "@/lib/toolkit";
-import { downloadBlob, useStored } from "./ui";
+import { PasteButton, downloadBlob, useStored } from "./ui";
 
 type Done = { blob: Blob; seconds: number; ext: "mp3" | "wav" };
 type Session = { predict: (t: string) => Promise<Blob> };
@@ -147,6 +147,7 @@ export default function BatchAudio() {
         <label htmlFor="lote">Cole o texto longo (livro, curso ou série de episódios)</label>
         <textarea id="lote" value={text} onChange={(e) => setText(e.target.value)} disabled={busy} style={{ minHeight: 220 }}
           placeholder={"Cole tudo aqui. Os capítulos são achados por títulos como “Capítulo 1”, “Parte 2” ou “# Título”. Você também pode separá-los com uma linha só com ---."} />
+        <div className="aux" style={{ margin: "8px 0" }}><PasteButton targetId="lote" current={text} disabled={busy} onText={(v) => setText(v)} /></div>
         <p className="count">{countWords(text).toLocaleString("pt-BR")} palavras · até {MAX_CHAPTERS} capítulos e {MAX_CHARS.toLocaleString("pt-BR")} caracteres. O texto fica só neste aparelho. Pausas como [PAUSA - 2 segundos] funcionam aqui também.</p>
       </div>
 

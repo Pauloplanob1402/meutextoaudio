@@ -1,20 +1,30 @@
 "use client";
-import { useEffect, useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
+import { usePathname } from "next/navigation";
+import { useAuth } from "@/lib/usePlan";
+import { loginHref } from "./PlanCtas";
 
 // Mostra a ferramenta só para quem tem o plano Criador. Quem não tem vê um aviso com o caminho para assinar.
 // A trava é feita na tela (as ferramentas rodam no navegador), como nas vozes do Texto em áudio.
 export default function PlanGate({ children }: { children: ReactNode }) {
-  const [plan, setPlan] = useState<"loading" | "free" | "pro">("loading");
+  const a = useAuth();
+  const path = usePathname();
 
-  useEffect(() => {
-    fetch("/api/plano", { cache: "no-store" })
-      .then((r) => r.json())
-      .then((j) => setPlan(j.plan === "pro" ? "pro" : "free"))
-      .catch(() => setPlan("free"));
-  }, []);
-
-  if (plan === "pro") return <>{children}</>;
-  if (plan === "loading") return <p className="note">Carregando…</p>;
+  if (a.plan === "pro") return <>{children}</>;
+  if (a.state === "loading") return <p className="note">Carregando…</p>;
+  // Sem login: o primeiro botão leva para entrar ou criar a conta; o segundo mostra o plano.
+  if (!a.logged) {
+    return (
+      <div className="tool" style={{ textAlign: "center" }}>
+        <h2 style={{ fontSize: 24 }}>Entre ou crie a sua conta para usar esta ferramenta.</h2>
+        <p className="note" style={{ marginTop: 8 }}>Esta ferramenta faz parte do plano Criador. Primeiro entre (ou crie uma conta grátis); depois você assina em um minuto.</p>
+        <p style={{ marginTop: 20, display: "flex", gap: 10, justifyContent: "center", flexWrap: "wrap" }}>
+          <a className="btn go" href={loginHref(path)}>Entrar ou criar conta</a>
+          <a className="btn ghost" href="/conta">Assinar o plano Criador</a>
+        </p>
+      </div>
+    );
+  }
   return (
     <div className="tool" style={{ textAlign: "center" }}>
       <h2 style={{ fontSize: 24 }}>Esta ferramenta faz parte do plano Criador.</h2>

@@ -1,12 +1,28 @@
 "use client";
 import Link from "next/link";
-import { usePlan } from "@/lib/usePlan";
+import { usePathname } from "next/navigation";
+import { useAuth, usePlan } from "@/lib/usePlan";
 
-// Botão do topo: "Começar grátis" para quem não assina; "Plano Criador ativo" para quem assina.
+// Endereço do login que volta para a página onde a pessoa estava.
+export function loginHref(path: string | null) {
+  const p = !path || path.startsWith("/login") || path.startsWith("/auth") ? "/conta" : path;
+  return `/login?next=${encodeURIComponent(p)}`;
+}
+
+// Botões do topo. Quem não entrou vê "Entrar" e (no celular) "Assinar"; no computador, "Entrar" e "Começar grátis".
+// Quem entrou sem plano vê "Assinar"; quem assina vê "Plano Criador ativo". Enquanto o site confere o login, os botões ficam
+// invisíveis (ocupam o lugar, sem pular a tela e sem mostrar "Entrar" por um instante para quem já entrou).
 export function HeaderCta({ href }: { href: string }) {
-  const plan = usePlan();
-  if (plan === "pro") return <Link className="sa-cta" href="/conta">Plano Criador ativo ✓</Link>;
-  return <a className="sa-cta" href={href}>Começar grátis</a>;
+  const a = useAuth();
+  const path = usePathname();
+  if (a.plan === "pro") return <Link className="sa-cta" href="/conta">Plano Criador ativo ✓</Link>;
+  return (
+    <div className="sa-auth" style={a.state === "loading" ? { visibility: "hidden" } : undefined} aria-hidden={a.state === "loading" ? true : undefined}>
+      {!a.logged && <Link className="sa-cta sa-cta-ghost" href={loginHref(path)}>Entrar</Link>}
+      <a className="sa-cta sa-cta-free" href={href}>Começar grátis</a>
+      <Link className="sa-cta sa-cta-sub" href="/conta">Assinar</Link>
+    </div>
+  );
 }
 
 // Botão do cartão Grátis, na seção de planos.

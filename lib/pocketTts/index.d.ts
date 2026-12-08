@@ -15,6 +15,8 @@ export interface PocketTTSOptions {
   voicesUrl?: string | null;
   /** Max WASM threads (needs cross-origin isolation). Default 8. */
   maxThreads?: number;
+  /** Modo econômico para celular (menos memória, um pouco mais lento). Default false. */
+  lean?: boolean;
   /** Persist downloaded assets in Cache Storage so later loads are instant/offline. Default true. */
   cache?: boolean;
   /** Override the Cache Storage bucket name. */

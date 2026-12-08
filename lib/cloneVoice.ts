@@ -12,6 +12,37 @@ export const QUALITY = [
 ];
 
 const STORE = "minha-voz-ref";
+const PREP = "minha-voz-preparando";
+
+// Celular (inclui iPad, que se apresenta como Mac).
+export function isMobileDevice(): boolean {
+  if (typeof navigator === "undefined") return false;
+  return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (/Mac/i.test(navigator.platform || "") && navigator.maxTouchPoints > 1);
+}
+export const FAST_QUALITY = QUALITY[0].id;
+
+// A "Melhor qualidade" no celular roda em modo econômico (menos memória, mais lenta). Se mesmo assim o aparelho fechar a página no meio do
+// preparo, guardamos isso e a "Melhor qualidade" fica travada nesse aparelho (só a "Rápida"), até a pessoa pedir para tentar de novo.
+const FAIL = "minha-voz-melhor-falhou";
+export function qualityLocked(id: string): boolean {
+  if (id === FAST_QUALITY || !isMobileDevice()) return false;
+  try { return localStorage.getItem(FAIL) === "1"; } catch { return false; }
+}
+export function unlockQuality() { try { localStorage.removeItem(FAIL); } catch {} }
+export function allowedQuality(q: string): string { return qualityLocked(q) ? FAST_QUALITY : q; }
+
+// Marca "estou preparando" antes de baixar/abrir o modelo. Se a página recarregar sozinha no meio (falta de memória), a marca fica e a próxima visita avisa.
+export function markPreparing(q: string) { try { localStorage.setItem(PREP, JSON.stringify({ q, t: Date.now() })); } catch {} }
+export function clearPreparing() { try { localStorage.removeItem(PREP); } catch {} }
+export function takeCrashedPreparing(): string | null {
+  try {
+    const j = JSON.parse(localStorage.getItem(PREP) || "null");
+    localStorage.removeItem(PREP);
+    const q = j?.q && Date.now() - (j.t || 0) < 30 * 60 * 1000 ? String(j.q) : null;
+    if (q && q !== FAST_QUALITY && isMobileDevice()) { try { localStorage.setItem(FAIL, "1"); } catch {} }
+    return q;
+  } catch { return null; }
+}
 const QSTORE = "minha-voz-qualidade";
 
 export type Ref = { samples: Float32Array; rate: number; seconds: number; warn: string; stamp: string };
@@ -64,7 +95,7 @@ export function restoreRef(): Ref | null {
 export function hasRef(): boolean { try { return !!localStorage.getItem(STORE); } catch { return false; } }
 export function clearRef() { try { localStorage.removeItem(STORE); } catch {} }
 export function getQuality(): string {
-  try { const q = localStorage.getItem(QSTORE); if (q && QUALITY.some((x) => x.id === q)) return q; } catch {}
+  try { const q = localStorage.getItem(QSTORE); if (q && QUALITY.some((x) => x.id === q)) return allowedQuality(q); } catch {}
   return QUALITY[0].id;
 }
 export function setQuality(q: string) { try { localStorage.setItem(QSTORE, q); } catch {} }
@@ -88,7 +119,7 @@ async function getEngine(quality: string, onStatus: (m: string) => void): Promis
   loading = (async () => {
     engine?.tts.destroy(); engine = null;
     const { PocketTTS } = await import("@/lib/pocketTts");
-    const t = new PocketTTS({ language: quality, quantized: true, voiceCloning: true });
+    const t = new PocketTTS({ language: quality, quantized: true, voiceCloning: true, lean: isMobileDevice() });
     await t.load((p) => {
       if (p.total) onStatus(`Baixando ${p.label ?? "o modelo"}: ${Math.round(((p.loaded ?? 0) * 100) / p.total)}%${p.fromCache ? " (já estava salvo)" : ""}`);
       else if (p.status) onStatus(p.status);
@@ -100,9 +131,15 @@ async function getEngine(quality: string, onStatus: (m: string) => void): Promis
 }
 
 export async function prepareClone(ref: Ref, quality: string, onStatus: (m: string) => void): Promise<CloneHandle> {
+  quality = allowedQuality(quality);
   let e: Engine;
   try {
     e = await getEngine(quality, onStatus);
+    // Celular (modo econômico): para aprender uma voz nova o codificador é aberto de novo; recomeçar o motor do zero evita somar memória.
+    if (isMobileDevice() && !e.voices.has(ref.stamp) && e.voices.size > 0) {
+      engine?.tts.destroy(); engine = null;
+      e = await getEngine(quality, onStatus);
+    }
     if (!e.voices.has(ref.stamp)) {
       onStatus("Aprendendo a sua voz…");
       const v = await e.tts.cloneVoice(ref.samples, { inputSampleRate: ref.rate, name: `minha-voz-${ref.stamp}` });

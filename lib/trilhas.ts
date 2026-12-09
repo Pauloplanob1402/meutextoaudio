@@ -1,5 +1,5 @@
 // As 4 portas da home e as trilhas guiadas (3 a 5 passos cada). Só usa ferramentas que já existem em lib/tools.ts.
-// "audio" é o Texto em áudio, que fica na própria home (#texto-audio) e é grátis; as demais fazem parte do plano Criador.
+// "audio" é o Texto em áudio, que fica na própria home (#texto-audio) e é grátis; as ferramentas com `free: true` em lib/tools.ts também; as demais fazem parte do plano Criador.
 // Regras (PADROES.md): o texto começa pelo que a pessoa RECEBE; no máximo 5 opções por tela; um caminho recomendado em destaque.
 import { getTool } from "./tools";
 
@@ -49,9 +49,9 @@ export const TRILHAS: Trilha[] = [
     titulo: "Destrave o seu primeiro passo.",
     subtitulo: "Pequeno o bastante para fazer hoje.",
     passos: [
-      { titulo: "Comece por um começo pronto", texto: "Receba ideias de vídeo com título e primeiras frases já escritas.", slug: "ideias-de-video", extra: "roteiro-em-4-batidas" },
+      { titulo: "Destrave o primeiro passo", texto: "Escreva o que está te segurando e receba um passo de 60 segundos, em 5 etapas curtas.", slug: "destravar", extra: "ideias-de-video" },
       { titulo: "Ouça antes de gravar", texto: "Cole o texto e ouça como ele soa, sem aparecer e sem gravar nada.", slug: "audio" },
-      { titulo: "Leia, sem decorar", texto: "O roteiro rola na tela e você só lê, olhando para a câmera.", slug: "teleprompter" },
+      { titulo: "Leia, sem decorar", texto: "O roteiro rola na tela e você só lê, olhando para a câmera.", slug: "teleprompter", extra: "roteiro-em-4-batidas" },
       { titulo: "Publique sem esperar o perfeito", texto: "Siga a lista curta e publique com segurança.", slug: "checklist-de-publicacao" },
     ],
   },
@@ -76,5 +76,5 @@ export const getTrilha = (id: string) => TRILHAS.find((t) => t.id === id);
 export function resolvePasso(slug: string): { href: string; title: string; free: boolean } | null {
   if (slug === "audio") return { href: "/#texto-audio", title: "Texto em áudio", free: true };
   const t = getTool(slug);
-  return t ? { href: `/ferramentas/${t.slug}`, title: t.title, free: false } : null;
+  return t ? { href: `/ferramentas/${t.slug}`, title: t.title, free: t.free === true } : null;
 }

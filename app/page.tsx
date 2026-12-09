@@ -1,5 +1,6 @@
 import ColorirCta from "@/components/ColorirCta";
 import Portas from "@/components/Portas";
+import Novidades from "@/components/Novidades";
 import EbookCta from "@/components/EbookCta";
 import { FreeCardCta, ProAnnualCta, ProCardCta } from "@/components/PlanCtas";
 import Link from "next/link";
@@ -56,6 +57,8 @@ export default function Home() {
       <div className="wrap" id="texto-audio"><ToolSlot /></div>
 
       <Portas />
+
+      <Novidades />
 
       <div className="wrap"><EbookCta /></div>
 

@@ -6,6 +6,9 @@ import { useAuth } from "@/lib/usePlan";
 export type PassoView = { titulo: string; texto: string; href: string; ferramenta: string; free: boolean; extra?: { href: string; title: string } };
 
 // Lista de passos da trilha. Os passos feitos ficam salvos só neste aparelho. O primeiro passo ainda não feito vira o "caminho recomendado".
+// Link da ferramenta com a marca da trilha de origem (?de=...), para o atalho "Voltar à trilha" na página da ferramenta.
+const comTrilha = (href: string, id: string) => (href.startsWith("/ferramentas/") ? `${href}?de=${id}` : href);
+
 export default function TrilhaPassos({ id, passos }: { id: string; passos: PassoView[] }) {
   const [done, setDone] = useState<boolean[]>(() => passos.map(() => false));
   const auth = useAuth();
@@ -44,10 +47,10 @@ export default function TrilhaPassos({ id, passos }: { id: string; passos: Passo
               <h2>{p.titulo}</h2>
               <p>{p.texto}</p>
               <div className="tr-acts">
-                <Link className={`btn ${i === proximo ? "go" : "ghost"}`} href={p.href}>Abrir {p.ferramenta}</Link>
+                <Link className={`btn ${i === proximo ? "go" : "ghost"}`} href={comTrilha(p.href, id)}>Abrir {p.ferramenta}</Link>
                 <span className="tr-tag">{p.free ? "Grátis" : precisaPlano ? "Plano Criador" : ""}</span>
               </div>
-              {p.extra && <p className="count" style={{ marginTop: 10 }}>Também ajuda: <Link className="link" href={p.extra.href}>{p.extra.title}</Link></p>}
+              {p.extra && <p className="count" style={{ marginTop: 10 }}>Também ajuda: <Link className="link" href={comTrilha(p.extra.href, id)}>{p.extra.title}</Link></p>}
               <label className="tr-check"><input type="checkbox" checked={done[i]} onChange={() => toggle(i)} /> <span>Já fiz este passo</span></label>
             </div>
           </li>
@@ -56,7 +59,7 @@ export default function TrilhaPassos({ id, passos }: { id: string; passos: Passo
 
       {precisaPlano && (
         <div className="tr-plano">
-          <p><b>Como funciona:</b> a narração é grátis. Os outros passos fazem parte do plano Criador, que libera todas as ferramentas.</p>
+          <p><b>Como funciona:</b> os passos marcados como grátis você usa agora. Os outros fazem parte do plano Criador, que libera todas as ferramentas.</p>
           <p style={{ marginTop: 12 }}><Link className="btn ghost" href="/conta">Ver o plano Criador</Link></p>
         </div>
       )}

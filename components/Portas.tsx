@@ -19,7 +19,7 @@ export default function Portas() {
             </Link>
           ))}
         </div>
-        <p className="sa-more">Já conhece o Sauim? <Link className="link" href="/ferramentas">Ver todas as ferramentas →</Link></p>
+        <p className="sa-more">Já conhece o Sauim? <Link className="link" href="/mapa">Ver o mapa →</Link>&nbsp;·&nbsp;<Link className="link" href="/ferramentas">Ver todas as ferramentas →</Link></p>
       </div>
     </section>
   );

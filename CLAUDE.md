@@ -1,6 +1,6 @@
 # Instruções para quem trabalha neste projeto (inclui o Claude)
 
-No começo de TODA sessão, leia a seção "O que falta fazer" do `IDEIAS.md`, diga ao Paulo o que falta e atualize a seção no fim.
+No começo de TODA sessão, leia o "MAPA DE ETAPAS" e a seção "O que falta fazer" do `IDEIAS.md`, diga ao Paulo em que etapa parou e continue dela. Antes de começar uma etapa, marque [EM ANDAMENTO]; ao terminar, marque [FEITA] com data, arquivos, como testar e o que sobrou. Nunca apague uma etapa e nunca deixe o mapa desatualizado no fim da sessão.
 
 Antes de qualquer mudança:
 1. Leia `PADROES.md` (medidas e decisões que valem sempre, como o tamanho padrão do mascote).

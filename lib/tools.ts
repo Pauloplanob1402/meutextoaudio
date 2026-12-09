@@ -8,7 +8,7 @@
 
 import { MINHA_VOZ_ATIVA } from "./flags";
 
-export type GroupId = "ideias" | "roteiro" | "publicar" | "imagem" | "planejar" | "livro";
+export type GroupId = "ideias" | "roteiro" | "publicar" | "imagem" | "planejar" | "livro" | "destravar";
 
 export type ToolInfo = {
   slug: string; // o endereço da página: não mude depois de publicar
@@ -19,10 +19,12 @@ export type ToolInfo = {
   start?: boolean; // "Bom para começar"
   beta?: boolean; // em teste: mostra o convite "ajude a aperfeiçoar" no pé da página
   badges?: string[]; // etiquetas curtas do cartão de destaque (só para ferramentas main)
+  free?: boolean; // grátis para todos (sem a trava do plano Criador). Para voltar ao plano Criador, apague esta marca da ferramenta.
   main?: boolean; // ferramenta principal, em destaque como o Texto em áudio (não entra na lista de extras)
 };
 
 export const GROUPS: { id: GroupId; title: string; hint: string }[] = [
+  { id: "destravar", title: "Destravar", hint: "Quando o medo ou a dúvida seguram o vídeo, comece por aqui." },
   { id: "ideias", title: "Ideias para o próximo vídeo", hint: "Quando faltar assunto, comece por aqui." },
   { id: "roteiro", title: "Do roteiro ao áudio", hint: "Prepare o texto e deixe o som limpo." },
   { id: "publicar", title: "Antes de publicar", hint: "Título, capítulos, legendas e uma última conferência." },
@@ -32,6 +34,7 @@ export const GROUPS: { id: GroupId; title: string; hint: string }[] = [
 ];
 
 const ALL_TOOLS: ToolInfo[] = [
+  { slug: "destravar", group: "destravar", start: true, free: true, title: "Destravar", short: "Travou na hora de gravar? Em 5 etapas curtas, você sai com um primeiro passo de 60 segundos.", intro: "Escreva o pensamento que está segurando o seu vídeo. O Sauim guia você em 5 etapas curtas e termina com um primeiro passo pequeno o bastante para fazer agora. Não é terapia: é um empurrão para começar. Tudo fica só no seu aparelho." },
   { slug: "banco-de-ideias", group: "ideias", start: true, title: "Banco de ideias", short: "Toda ideia de vídeo fica à mão, no instante em que aparece.", intro: "Escreva a ideia em uma linha e pronto: ela fica aqui, com etiqueta, até você decidir qual vira vídeo. Depois é só enviar a escolhida para o painel ou para o calendário." },
   { slug: "ideias-de-video", group: "ideias", start: true, title: "Ideias de vídeo por assunto", short: "Escolha um assunto e receba ideias de vídeo prontas, com título e começo.", intro: "Clique em um dos 9 assuntos. O Sauim mostra ideias de vídeo com título de exemplo e uma sugestão de como começar." },
   { slug: "gerador-de-titulos", group: "ideias", start: true, title: "Gerador de títulos", short: "Responda 3 perguntas e receba títulos prontos, por tipo.", intro: "Responda 3 perguntas rápidas e receba títulos de vários tipos: curiosidade, lista, passo a passo, alerta e mais. Edite e copie os que gostar; os favoritos ficam salvos." },

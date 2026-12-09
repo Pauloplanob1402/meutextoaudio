@@ -16,7 +16,7 @@ export const CATEGORIAS_MAPA: CatMapa[] = [
 ];
 
 // ferramentas que acompanham o canal depois que o vídeo sai (em vez de seguir o grupo)
-const RESULTADOS = new Set(["revisao-do-video", "painel-do-video", "saiu-um", "calculadora-de-ganhos", "calculadora-de-frequencia"]);
+const RESULTADOS = new Set(["revisao-do-video", "painel-do-video", "saiu-um", "trilha-dos-100", "diario-do-video", "calculadora-de-ganhos", "calculadora-de-frequencia"]);
 
 const POR_GRUPO: Record<GroupId, CatMapaId> = {
   destravar: "destravar",

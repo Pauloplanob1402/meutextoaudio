@@ -63,7 +63,7 @@ export const TRILHAS: Trilha[] = [
     subtitulo: "Do número que você vê ao ajuste que você faz.",
     passos: [
       { titulo: "Veja o que os números pedem", texto: "Digite os números do YouTube Studio e receba o que ajustar.", slug: "revisao-do-video" },
-      { titulo: "Acompanhe cada vídeo", texto: "Veja cada vídeo andar da ideia à revisão, etapa por etapa.", slug: "painel-do-video" },
+      { titulo: "Acompanhe cada vídeo", texto: "Veja cada vídeo andar da ideia à revisão, etapa por etapa.", slug: "painel-do-video", extra: "diario-do-video" },
       { titulo: "Facilite a vida de quem assiste", texto: "Receba capítulos que o YouTube aceita e a legenda do vídeo.", slug: "capitulos", extra: "legendas-srt" },
       { titulo: "Deixe o volume certo", texto: "Deixe o áudio no volume certo para o YouTube, sem medir nada.", slug: "ajuste-de-volume" },
     ],

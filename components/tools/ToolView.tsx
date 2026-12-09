@@ -48,6 +48,8 @@ const VIEWS: Record<string, ComponentType> = {
   "qr-code-do-canal": dynamic(() => import("./QrCodeTool"), { loading }),
   "banco-de-ideias": dynamic(() => import("./IdeaBank"), { loading }),
   "calculadora-de-ganhos": dynamic(() => import("./Earnings"), { loading }),
+  "trilha-dos-100": dynamic(() => import("./Path100"), { loading }),
+  "diario-do-video": dynamic(() => import("./VideoDiary"), { loading }),
   "destravar": dynamic(() => import("./Unblock"), { loading }),
   "meu-ebook": dynamic(() => import("./EbookCreator"), { loading }),
 };

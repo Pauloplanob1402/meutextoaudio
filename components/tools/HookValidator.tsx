@@ -1,4 +1,5 @@
 "use client";
+import { Gancho15 } from "./Etapa7";
 import { analyzeHookText, HOOK_CRITERIA, scoreHook } from "@/lib/toolkit2";
 import { useStored } from "./ui";
 
@@ -56,6 +57,7 @@ export default function HookValidator() {
         <button className="btn ghost" type="button" onClick={() => setChecked([])} disabled={!checked.length}>Limpar marcações</button>
       </div>
       <p className="note">Baseado nas ideias de roteiro do livro Save the Cat! (começar com o problema e o desejo) e em boas práticas de retenção. É um guia, não uma garantia: o que vale é o teste com o público. Suas marcações ficam salvas neste aparelho.</p>
+      <Gancho15 text={text} />
     </div>
   );
 }

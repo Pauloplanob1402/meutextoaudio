@@ -16,6 +16,7 @@ export default function TrilhaPassos({ id, passos }: { id: string; passos: Passo
   useEffect(() => {
     try {
       const j = JSON.parse(localStorage.getItem(`trilha-${id}`) || "[]");
+      if (id === "canal-nao-cresce" && j.length === 4) j.unshift(false); // entrou o passo do diagnóstico no começo
       if (Array.isArray(j)) setDone(passos.map((_, i) => j[i] === true));
     } catch {}
   }, [id, passos]);

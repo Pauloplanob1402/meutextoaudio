@@ -1,4 +1,5 @@
 "use client";
+import { Promessa } from "./Etapa7";
 import { useEffect, useState } from "react";
 import { analyzeBeats, BEAT_HELP, type Status } from "@/lib/batidas";
 import { formatDuration, savedNarrationWpm } from "@/lib/tts";
@@ -56,6 +57,7 @@ export default function FourBeats() {
         </div>
       )}
       <p className="note">A análise usa regras simples sobre as palavras do texto, não entende o sentido. Use como um segundo olhar e confie no seu ouvido. Seu roteiro fica só neste aparelho.</p>
+      <Promessa text={text} />
     </div>
   );
 }

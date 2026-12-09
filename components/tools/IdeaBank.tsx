@@ -1,4 +1,5 @@
 "use client";
+import { TesteIdeia } from "./Etapa7";
 import { useEffect, useState } from "react";
 import { allTags, filterIdeas, parseIdeaInput, type IdeaItem, type IdeaStatus } from "@/lib/sistema3";
 import { newVideo, type Video } from "@/lib/sistema";
@@ -104,6 +105,7 @@ export default function IdeaBank() {
         </div>
       )}
       <p className="note">Fica salvo só neste aparelho e neste navegador. Toque no estado (nova, escolhida, feita) para mudar.</p>
+      <TesteIdeia />
     </div>
   );
 }

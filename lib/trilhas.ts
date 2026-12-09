@@ -36,6 +36,7 @@ export const TRILHAS: Trilha[] = [
     titulo: "Descubra o que está segurando o seu canal.",
     subtitulo: "Um passo de cada vez, do título ao ritmo.",
     passos: [
+      { titulo: "Responda 3 perguntas", texto: "Receba 3 hipóteses e 1 experimento para o seu canal.", slug: "diagnostico-do-canal" },
       { titulo: "Teste o seu título", texto: "Receba uma nota de 0 a 100 para até 5 títulos e veja o que melhorar.", slug: "testador-de-titulos", extra: "gerador-de-titulos" },
       { titulo: "Veja a miniatura no tamanho real", texto: "Veja como miniatura e título aparecem no feed do YouTube.", slug: "simulador-de-ctr", extra: "miniatura" },
       { titulo: "Entenda o que os números pedem", texto: "Digite os números do YouTube Studio e saiba o que ajustar no próximo vídeo.", slug: "revisao-do-video" },

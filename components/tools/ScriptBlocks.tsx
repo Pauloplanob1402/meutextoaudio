@@ -1,4 +1,5 @@
 "use client";
+import { Ponte } from "./Etapa7";
 import { useEffect, useState } from "react";
 import { blockStatus, SCRIPT_BLOCKS } from "@/lib/toolkit2";
 import { fmtTime, speechSeconds } from "@/lib/toolkit";
@@ -66,6 +67,7 @@ export default function ScriptBlocks() {
         <button className="btn ghost" type="button" onClick={() => setTexts({})} disabled={!words}>Limpar tudo</button>
       </div>
       <p className="note">Pausas escritas como [PAUSA - 3 segundos] entram na conta. Cada bloco mostra se está curto ou longo para a função dele. Fica salvo só neste aparelho.</p>
+      <Ponte />
     </div>
   );
 }

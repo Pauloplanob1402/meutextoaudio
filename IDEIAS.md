@@ -18,13 +18,13 @@ Como usar: (1) no começo da sessão, achar a primeira etapa que não está [FEI
 | 4 | Novidades na home (máx. 3 itens) | [FEITA 09/12/2026] | `lib/novidades.ts` (corta em 3 por código; para divulgar algo, acrescentar uma linha com a data), `components/Novidades.tsx`, uma linha em `app/page.tsx` depois das Portas. Hoje: Destravar, Texto arrumado para a voz, Livro de colorir (nº de páginas calculado). Como testar: home, seção "Novidades no Sauim". Sobrou: nada |
 | 5 | "Voltar à trilha" dentro das ferramentas | [FEITA 09/12/2026] | `components/VoltarTrilha.tsx` (lê `?de=<trilha>`; só aparece quem veio de uma trilha), `components/TrilhaPassos.tsx` (`comTrilha` acrescenta `?de=`), `app/ferramentas/[slug]/page.tsx`. Não vale para o passo do Texto em áudio (fica na home). Como testar: `/comecar/travo-na-hora` e abrir o 1º passo. Sobrou: nada |
 | 6 | Diário do vídeo (1 minuto) + Trilha dos 100 vídeos | [FEITA 09/12/2026] | `components/tools/VideoDiary.tsx`, `components/tools/Path100.tsx`, `components/tools/Cuidado.tsx` (aviso CVV compartilhado), `lib/diario.ts` (padrões, mensagens, blocos), 2 linhas em `lib/tools.ts` (grupo Planejar), `lib/mapa.ts` (os dois vão para "Acompanhar resultados"), `components/tools/ToolView.tsx`, `lib/novidades.ts`, `lib/trilhas.ts` (Diário como extra do passo "Painel do vídeo"). Como testar: `/ferramentas/trilha-dos-100` e `/ferramentas/diario-do-video` (exigem plano Criador). Sobrou: nada |
-| 7 | Calculadora de inscritos, Chamada final (CTA) e melhorias de roteiro (gancho de 15 s, início-meio-fim, ponte de confiança, teste de ideia) | [A FAZER] | baixo esforço |
-| 8 | Diagnóstico do canal (Porta 2) | [A FAZER] | perguntas guiadas, 3 hipóteses e 1 experimento |
+| 7 | Calculadora de inscritos, Chamada final (CTA) e melhorias de roteiro (gancho de 15 s, início-meio-fim, ponte de confiança, teste de ideia) | [FEITA 09/12/2026] | `lib/roteiro.ts`, `components/tools/{CallToAction,SubsCalc,Etapa7}.tsx`; blocos nas 4 ferramentas de roteiro e ideias |
+| 8 | Diagnóstico do canal (Porta 2) | [FEITA 09/12/2026] | `lib/diagnosticoCanal.ts`, `components/tools/ChannelCheck.tsx`; 1º passo da trilha `canal-nao-cresce` |
 | 9 | Números do canal (retenção, velocidade de lançamento) e Imagem e canal (miniatura congruente, auditoria do canal, organizador de playlists) | [A FAZER] | ver Backlog |
 | 10 | Pendências de teste do Paulo (celular real, Mercado Pago, legenda automática, limite grátis) | [AGUARDANDO PAULO] | ver "Fila atual" |
 
 **Detalhes da etapa em andamento**
-- Nenhuma etapa em andamento. **Próxima: etapa 7** (Calculadora de inscritos, Chamada final/CTA e melhorias de roteiro: gancho de 15 s, início-meio-fim, ponte de confiança, teste de ideia). Antes de começar, marcar [EM ANDAMENTO] e anotar aqui os arquivos mexidos.
+- Nenhuma etapa em andamento. **Próxima: etapa 9** (Números do canal e Imagem e canal). Antes de começar, marcar [EM ANDAMENTO] e anotar aqui os arquivos mexidos.
 
 ## O que falta fazer (LEIA SEMPRE, TODA SESSÃO)
 

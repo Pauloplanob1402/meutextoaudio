@@ -83,6 +83,9 @@ const ALL_TOOLS: ToolInfo[] = [
   { slug: "dna-de-marca", group: "planejar", title: "Construtor de DNA de marca", short: "7 perguntas e você leva o resumo da identidade do seu canal.", intro: "Responda 7 perguntas guiadas e leve para casa o resumo da identidade do seu canal." },
   { slug: "calendario", group: "planejar", title: "Calendário de conteúdo", short: "O mês inteiro à vista: toque em um dia e escreva o que publicar.", intro: "Clique em um dia e escreva a ideia. Tudo fica salvo neste aparelho." },
   { slug: "calculadora-de-ganhos", group: "planejar", title: "Calculadora de ganhos do YouTube", short: "Descubra quanto um canal pode render por mês.", intro: "Informe as visualizações e o valor por mil e veja uma estimativa." },
+  { slug: "diagnostico-do-canal", group: "planejar", title: "Diagnóstico do canal", short: "Responda 3 perguntas e receba 3 hipóteses e 1 experimento.", intro: "Descubra o que investigar quando o canal não cresce." },
+  { slug: "calculadora-de-inscritos", group: "planejar", title: "Calculadora de inscritos", short: "Veja a sua taxa de inscritos e quantas views faltam para a meta.", intro: "Digite views e inscritos e compare com o seu próprio histórico." },
+  { slug: "chamada-final", group: "roteiro", title: "Chamada final", short: "Termine o vídeo pedindo uma coisa só.", intro: "Cole o final do roteiro, veja quantas chamadas há e escolha uma." },
 ];
 
 // ferramentas desligadas por chave (lib/flags.ts) saem da lista, e os contadores do site descem sozinhos

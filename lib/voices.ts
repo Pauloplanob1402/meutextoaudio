@@ -3,7 +3,7 @@
 //
 // Dois motores:
 // - "piper": vozes rápidas e leves (uns 60 MB cada), de qualidade boa;
-// - "kokoro": vozes mais naturais, porém mais lentas. Um modelo só (uns 90 MB) serve as três.
+// - "kokoro": vozes mais elaboradas, porém mais lentas. Um modelo só (uns 90 MB) serve as três.
 
 export type VoiceInfo = {
   id: string; // identificador (no Piper, o nome da voz; no Kokoro, "kokoro:" + nome)

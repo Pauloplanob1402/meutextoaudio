@@ -6,6 +6,8 @@
 // - frases curtas, com verbo no começo e sem jargão (cole, veja, baixe, confira)
 // - só promessas que o site cumpre de verdade (grátis, sem cadastro, nada sai do aparelho)
 
+import { MINHA_VOZ_ATIVA } from "./flags";
+
 export type GroupId = "ideias" | "roteiro" | "publicar" | "imagem" | "planejar" | "livro";
 
 export type ToolInfo = {
@@ -29,7 +31,7 @@ export const GROUPS: { id: GroupId; title: string; hint: string }[] = [
   { id: "planejar", title: "Planejamento", hint: "Organize a semana e faça as contas." },
 ];
 
-export const TOOLS: ToolInfo[] = [
+const ALL_TOOLS: ToolInfo[] = [
   { slug: "banco-de-ideias", group: "ideias", start: true, title: "Banco de ideias", short: "Toda ideia de vídeo fica à mão, no instante em que aparece.", intro: "Escreva a ideia em uma linha e pronto: ela fica aqui, com etiqueta, até você decidir qual vira vídeo. Depois é só enviar a escolhida para o painel ou para o calendário." },
   { slug: "ideias-de-video", group: "ideias", start: true, title: "Ideias de vídeo por assunto", short: "Escolha um assunto e receba ideias de vídeo prontas, com título e começo.", intro: "Clique em um dos 9 assuntos. O Sauim mostra ideias de vídeo com título de exemplo e uma sugestão de como começar." },
   { slug: "gerador-de-titulos", group: "ideias", start: true, title: "Gerador de títulos", short: "Responda 3 perguntas e receba títulos prontos, por tipo.", intro: "Responda 3 perguntas rápidas e receba títulos de vários tipos: curiosidade, lista, passo a passo, alerta e mais. Edite e copie os que gostar; os favoritos ficam salvos." },
@@ -78,6 +80,8 @@ export const TOOLS: ToolInfo[] = [
   { slug: "calculadora-de-ganhos", group: "planejar", title: "Calculadora de ganhos do YouTube", short: "Descubra quanto um canal pode render por mês.", intro: "Informe as visualizações e o valor por mil e veja uma estimativa." },
 ];
 
+// ferramentas desligadas por chave (lib/flags.ts) saem da lista, e os contadores do site descem sozinhos
+export const TOOLS: ToolInfo[] = ALL_TOOLS.filter((t) => MINHA_VOZ_ATIVA || t.slug !== "minha-voz-beta");
 export const MAIN_TOOLS = TOOLS.filter((t) => t.main);
 export const EXTRA_TOOLS = TOOLS.filter((t) => !t.main);
 export const getTool = (slug: string) => TOOLS.find((t) => t.slug === slug);

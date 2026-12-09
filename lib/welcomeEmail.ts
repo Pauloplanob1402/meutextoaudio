@@ -45,7 +45,7 @@ export function buildWelcomeEmail(i: WelcomeInput) {
   // A narração entra depois do roteiro (posição 3).
   passos.splice(3, 0, {
     titulo: "Dê voz ao roteiro",
-    texto: `Gere a narração com ${voiceNames("pro")}.${naturais.length ? ` ${naturais.join(", ").replace(/, ([^,]*)$/, " e $1")} são vozes mais naturais, com geração um pouco mais lenta.` : ""}`,
+    texto: `Gere a narração com ${voiceNames("pro")}.${naturais.length ? ` ${naturais.join(", ").replace(/, ([^,]*)$/, " e $1")} são vozes mais elaboradas, com geração um pouco mais lenta.` : ""}`,
     url: `${site}/#texto-audio`,
     botao: "Texto em áudio",
   });

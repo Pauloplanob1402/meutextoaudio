@@ -1,12 +1,14 @@
 "use client";
 import SaveToEbook from "@/components/SaveToEbook";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { SAMPLE_TEXT, sampleLine, estimateSeconds, formatDuration, mergeParts, parseScript, scriptStats } from "@/lib/tts";
+import { SAMPLE_TEXT, sampleLine, estimateSeconds, formatDuration, mergeParts, parseScript, scriptStats, splitText } from "@/lib/tts";
+import { cleanForSpeech } from "@/lib/sistema2";
 import { SELF_HOST, redirectVoiceDownloads, wasmPaths } from "@/lib/selfhost";
 import { stretchWav } from "@/lib/stretch";
 import { wavToMp3 } from "@/lib/mp3";
 import { DEFAULT_FREE_VOICE_ID, VOICES, getVoice as getBuiltInVoice } from "@/lib/voices";
-import { CLONE_ID, CLONE_INFO, QUALITY, createCloneSession, getQuality, hasRef, qualityLocked, setQuality as storeCloneQuality } from "@/lib/cloneVoice";
+import { MINHA_VOZ_ATIVA } from "@/lib/flags";
+import { CLONE_ID, CLONE_INFO, QUALITY, clearRef, createCloneSession, getQuality, hasRef, qualityLocked, setQuality as storeCloneQuality } from "@/lib/cloneVoice";
 
 // as vozes da lista + a "Minha voz (beta)", que não entra em VOICES (a gravação mora só neste aparelho)
 const getVoice = (id: string) => (id === CLONE_ID ? CLONE_INFO : getBuiltInVoice(id));
@@ -24,8 +26,18 @@ const SPEEDS = [
 const GROUPS = [
   { label: "Vozes rápidas · Português do Brasil", test: (v: (typeof VOICES)[number]) => v.engine === "piper" && v.lang === "pt-BR" },
   { label: "Vozes rápidas · Português de Portugal", test: (v: (typeof VOICES)[number]) => v.engine === "piper" && v.lang === "pt-PT" },
-  { label: "Vozes naturais (mais lentas) · Português do Brasil", test: (v: (typeof VOICES)[number]) => v.engine === "kokoro" },
+  { label: "Vozes mais elaboradas (mais lentas) · Português do Brasil", test: (v: (typeof VOICES)[number]) => v.engine === "kokoro" },
 ];
+// Gera a fala de um trecho. Se o trecho "arrumado" ficar maior que o limite da voz (números por extenso aumentam o texto), divide de novo.
+async function sayPart(session: { predict: (t: string) => Promise<Blob> }, p: { text: string; spoken?: string }): Promise<Blob> {
+  const s = p.spoken ?? p.text;
+  if (s.length <= 520) return session.predict(s);
+  const bits = splitText(s, 500);
+  const blobs: (Blob | number)[] = [];
+  for (let i = 0; i < bits.length; i++) { if (i) blobs.push(0.2); blobs.push(await session.predict(bits[i])); }
+  return mergeParts(blobs);
+}
+
 const SAMPLE_LINE = "Olá! Esta é a minha voz. Veja se ela combina com o seu vídeo.";
 const HEIGHTS = [30,55,40,75,50,90,35,65,85,45,70,30,95,55,40,80,60,35,75,50,90,40,65,30,85,55,45,70,35,60,80,40,95,50,65,30,75,45,55,85];
 
@@ -44,6 +56,8 @@ export default function Tool() {
   const [voiceId, setVoiceId] = useState(DEFAULT_FREE_VOICE_ID);
   const [plan, setPlan] = useState<"loading" | "free" | "pro">("loading");
   const [hasClone, setHasClone] = useState(false);
+  const [tidy, setTidy] = useState(true); // "Arrumar o texto para a voz" (Limpador de roteiro ligado ao Texto em áudio)
+  const [showRead, setShowRead] = useState(false);
   const [cloneQ, setCloneQ] = useState("portuguese");
   const savedVoice = useRef(false);
   const loadedVoice = useRef<string | null>(null);
@@ -66,7 +80,7 @@ export default function Tool() {
   // Ao voltar para a página inicial, confere de novo o plano (a pessoa pode ter entrado ou assinado enquanto isso)
   useEffect(() => {
     if (host.tick < 2) return;
-    setHasClone(hasRef());
+    setHasClone(MINHA_VOZ_ATIVA && hasRef());
     fetch("/api/plano", { cache: "no-store" })
       .then((r) => r.json())
       .then((j) => setPlan(j.plan === "pro" ? "pro" : "free"))
@@ -83,8 +97,11 @@ export default function Tool() {
     setSite(window.location.origin);
     try { const d = localStorage.getItem("draft"); if (d) setText(d); } catch {}
     try { const m = JSON.parse(localStorage.getItem("wpm") || "{}"); if (m && typeof m === "object") setWpmMap(m); } catch {}
-    setHasClone(hasRef()); setCloneQ(getQuality());
-    try { const v = localStorage.getItem("voz"); if (v) { setVoiceId(v === CLONE_ID ? (hasRef() ? CLONE_ID : DEFAULT_FREE_VOICE_ID) : getVoice(v).id); savedVoice.current = true; } } catch {}
+    setHasClone(MINHA_VOZ_ATIVA && hasRef()); setCloneQ(getQuality());
+    try { if (localStorage.getItem("arrumar-texto") === "0") setTidy(false); } catch {}
+    // Minha voz desligada: apaga do aparelho a gravação que a pessoa tinha feito (privacidade)
+    if (!MINHA_VOZ_ATIVA) { clearRef(); try { ["minha-voz-texto", "minha-voz-consentimento", "minha-voz-preparando", "minha-voz-qualidade", "minha-voz-melhor-falhou"].forEach((k) => localStorage.removeItem(k)); } catch {} }
+    try { const v = localStorage.getItem("voz"); if (v) { setVoiceId(v === CLONE_ID ? (MINHA_VOZ_ATIVA && hasRef() ? CLONE_ID : DEFAULT_FREE_VOICE_ID) : getVoice(v).id); savedVoice.current = true; } } catch {}
     fetch("/api/plano", { cache: "no-store" })
       .then((r) => r.json())
       .then((j) => setPlan(j.plan === "pro" ? "pro" : "free"))
@@ -148,7 +165,7 @@ export default function Tool() {
           piperData: wasmPaths?.piperData ?? `${tts.WASM_BASE}.data`,
           onnxWasm: wasmPaths?.onnxWasm ?? tts.ONNX_BASE,
         },
-        onProgress: (l, t) => setStatus(`Baixando a voz natural (só na primeira vez): ${Math.round((l * 100) / t)}%`),
+        onProgress: (l, t) => setStatus(`Baixando a voz (só na primeira vez): ${Math.round((l * 100) / t)}%`),
       });
     }
     redirectVoiceDownloads(tts.PATH_MAP as Record<string, string>);
@@ -165,13 +182,16 @@ export default function Tool() {
   }
 
   // Amostra de uns 5 segundos com a voz e a velocidade escolhidas, antes de gerar o áudio inteiro
+  // como a voz vai ler: o Limpador de roteiro aplicado a cada trecho (ligado por padrão)
+  const prep = tidy ? (t: string) => cleanForSpeech(t) : undefined;
+
   async function sample() {
     if (busy || sampling) return;
     setSampling(true);
     setStatus("Preparando a amostra… A primeira vez baixa a voz e leva um pouco mais.");
     try {
-      const first = parseScript(text).find((p) => p.kind === "text");
-      const line = first && first.kind === "text" ? sampleLine(first.text) : SAMPLE_LINE;
+      const first = parseScript(text, prep).find((p) => p.kind === "text");
+      const line = first && first.kind === "text" ? sampleLine(first.spoken ?? first.text) : SAMPLE_LINE;
       const session = await openSession();
       const blob = await session.predict(line);
       if (voice.engine === "piper") loadedVoice.current = voiceId;
@@ -210,7 +230,7 @@ export default function Tool() {
     setStatus("Preparando a voz… A primeira geração leva um pouco mais. As próximas são imediatas.");
     setPacote(null);
     try {
-      const parts = parseScript(text);
+      const parts = parseScript(text, prep);
       const total = parts.filter((p) => p.kind === "text").length;
       if (!total) throw new Error("sem texto");
 
@@ -232,9 +252,9 @@ export default function Tool() {
         setStatus(`Gerando o áudio… (${done} de ${total})`);
         const before = out.length;
         try {
-          out.push(await session.predict(p.text));
+          out.push(await sayPart(session, p));
         } catch {
-          try { out.push(await session.predict(p.text)); }
+          try { out.push(await sayPart(session, p)); }
           catch (e) { console.error("Trecho pulado:", p.text, e); skipped.push(p.text); }
         }
         if (meter && cuesOk && out.length > before) {
@@ -393,6 +413,20 @@ export default function Tool() {
           {text && <button className="chip" type="button" onClick={clear}>Limpar</button>}
           {text.trim().length >= 40 && <SaveToEbook text={text} source="audio" />}
         </div>
+        <label className="tidy">
+          <input type="checkbox" checked={tidy} onChange={(e) => { setTidy(e.target.checked); try { localStorage.setItem("arrumar-texto", e.target.checked ? "1" : "0"); } catch {} }} />
+          <span>Arrumar o texto para a voz: números, siglas, links e símbolos são lidos do jeito que se fala. A legenda mantém o que você escreveu.</span>
+        </label>
+        {tidy && text.trim() && (
+          <details className="tidy-read" onToggle={(e) => setShowRead((e.currentTarget as HTMLDetailsElement).open)}>
+            <summary>Ver como a voz vai ler</summary>
+            {showRead && (() => {
+              const shown = parseScript(text, prep).filter((p) => p.kind === "text").map((p) => (p.kind === "text" ? (p.spoken ?? p.text) : "")).join("\n\n");
+              const same = !parseScript(text, prep).some((p) => p.kind === "text" && p.spoken);
+              return same ? <p className="count">Nada precisou mudar: a voz vai ler exatamente o seu texto.</p> : <div className="out" style={{ maxHeight: 220, overflow: "auto" }}>{shown}</div>;
+            })()}
+          </details>
+        )}
         {est > 0 && (
           <p className="note" style={{ margin: "-8px 0 16px" }}>
             Duração estimada do áudio: cerca de <b>{formatDuration(est)}</b>
@@ -410,7 +444,7 @@ export default function Tool() {
                 </optgroup>
               );
             })}
-            {hasClone && !SELF_HOST && (
+            {MINHA_VOZ_ATIVA && hasClone && !SELF_HOST && (
               <optgroup label="Minha voz (beta)">
                 <option value={CLONE_ID}>Minha voz · Beta, só no computador · Plano Criador</option>
               </optgroup>
@@ -432,7 +466,7 @@ export default function Tool() {
           )}
           {!locked && voice.engine === "kokoro" && (
             <p className="note" style={{ flexBasis: "100%", margin: 0 }}>
-              Voz natural: a primeira vez baixa cerca de 90 MB e a geração é bem mais lenta que a das vozes rápidas. Para textos longos, prefira a Faber.
+              Voz mais elaborada: a primeira vez baixa cerca de 90 MB e a geração é bem mais lenta que a das vozes rápidas. Para textos longos, prefira a Faber.
             </p>
           )}
         </div>

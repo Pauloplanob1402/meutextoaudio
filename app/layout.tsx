@@ -11,10 +11,10 @@ import GeracaoBar from "@/components/GeracaoBar";
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.SITE_URL ?? "https://sauim.com.br"),
   title: "Sauim — Comece pequeno. Cresça gigante. | Ferramentas para criadores de YouTube",
-  description: "Texto em áudio em português do Brasil e ferramentas para criadores de YouTube: roteiro, capítulos, legendas, miniatura e planejamento.",
+  description: "Do primeiro vídeo ao canal no ar: texto em áudio grátis em português do Brasil, roteiro, títulos, capítulos, legendas, miniatura e planejamento para criadores de YouTube.",
   openGraph: {
     title: "Sauim — Comece pequeno. Cresça gigante.",
-    description: "Do roteiro à publicação: narração, títulos, capítulos, legendas e miniatura para criadores de YouTube.",
+    description: "Do primeiro vídeo ao canal no ar, sem se perder: narração, títulos, capítulos, legendas e miniatura para criadores de YouTube.",
     siteName: "Sauim",
     locale: "pt_BR",
     type: "website",

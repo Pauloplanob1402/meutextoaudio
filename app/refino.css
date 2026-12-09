@@ -89,3 +89,35 @@
 .chip.chip-main{background:var(--blue);border-color:var(--blue);color:#fff}
 .chip.chip-main:hover{background:var(--blue-dark);border-color:var(--blue-dark);color:#fff}
 .chip.chip-main:disabled{opacity:.5;cursor:not-allowed}
+
+/* Texto em áudio: "Arrumar o texto para a voz" */
+.tidy{display:flex;gap:10px;align-items:flex-start;margin:6px 0 10px;font-size:15px;line-height:1.4;cursor:pointer}
+.tidy input{margin-top:4px;flex:none}
+.tidy-read{margin:0 0 12px;font-size:15px}
+.tidy-read summary{cursor:pointer;color:var(--blue);font-weight:600;padding:6px 0}
+
+/* Portas da home e trilhas guiadas */
+.sa-step.rec{border-color:var(--blue);box-shadow:0 12px 32px rgba(61,61,240,.12)}
+.sa-step .sa-chip{align-self:flex-start}
+.sa-more{margin-top:24px}
+.sa-proof{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:center;list-style:none;margin:22px 0 0;padding:0;color:var(--mute);font-size:15px}
+.sa-proof li::before{content:"✓";color:var(--ok);font-weight:700;margin-right:6px}
+.tr{max-width:760px;margin:0 auto;padding:24px 0 64px}
+.tr-bar{height:10px;background:var(--lilac);border-radius:999px;overflow:hidden;margin-top:22px}
+.tr-bar-fill{height:100%;background:var(--blue);border-radius:999px;transition:width .3s}
+.tr-count{margin:8px 0 0;color:var(--mute);font-size:15px}
+.tr-list{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:16px}
+.tr-item{display:grid;grid-template-columns:44px 1fr;gap:14px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px 20px}
+.tr-item.next{border-color:var(--blue);box-shadow:0 12px 32px rgba(61,61,240,.12)}
+.tr-item.done{opacity:.72}
+.tr-n{width:44px;height:44px;border-radius:50%;background:var(--lilac);color:var(--blue);font:700 18px var(--body);display:flex;align-items:center;justify-content:center}
+.tr-item.done .tr-n{background:var(--ok-bg);color:var(--ok)}
+.tr-item h2{font-size:21px;margin:6px 0 0}
+.tr-item p{margin:6px 0 12px;color:var(--mute)}
+.tr-acts{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.tr-tag{font-size:13px;font-weight:700;color:var(--blue)}
+.tr-check{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:15px;cursor:pointer}
+.tr-plano{margin-top:22px;background:var(--lilac);border-radius:16px;padding:18px 20px}
+.tr-outras{font-size:20px;margin-top:40px}
+.tr-outras-lista{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
+@media (max-width:520px){.tr-item{grid-template-columns:36px 1fr;padding:18px 14px}.tr-n{width:36px;height:36px;font-size:16px}}

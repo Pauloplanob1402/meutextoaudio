@@ -23,6 +23,12 @@ Leia junto com `PADROES.md` e `IDEIAS.md`.
 - **YouTube Secrets**, Sean Cannell e Benji Travis. Encontrar o nicho (paixão, proficiência e lucro), superar o medo da câmera, criar título e miniatura antes de gravar, monetizar além do AdSense. Só em inglês.
   *Aplicar:* Banco de ideias, Calculadora de ganhos, Desafio de 30 dias.
 
+- **Tube Ritual**, Brian G. Johnson (Morgan James Publishing, 2018; conferido na internet em 09/12/2026). Estudo de caso de um ano de um canal começando do zero, com capítulos sobre metas, playlists e miniaturas, ganhar o clique, responder ao "porquê" do vídeo, converter espectadores em inscritos e um desafio de 30 dias. Só em inglês.
+  *Aplicar:* Trilha dos 100 vídeos, Thumbnail congruente, Calculadora de inscritos, Chamada final (uma só), Auditoria da página do canal. Os números do livro são do canal do autor; não usar como régua.
+- **Vídeos que Vendem Mais**, Camilo Coutinho (DVS Editora; conferido em 09/12/2026). Estratégia de vídeo para vender, com método de roteiro em 6 perguntas (o "roteiro chicote"). Em português. *Observação:* a lista anterior citava "O Poder do Vídeo", título que não encontrei; o livro dele é este. Ainda não li o método; só usar depois de ler.
+  *Aplicar:* Roteiro e Ideias (depois de ler o método).
+- **Pendentes de conferir antes de entrar na biblioteca:** o livro de Peter Jordan citado na lista (não encontrei título e autor que combinem) e "Creator Economy" atribuído ao Gary Vaynerchuk (o livro dele que já está aqui é *Detonando!*).
+
 ### Narrativa e retenção
 - **Salve o Gato! (Save the Cat!)**, Blake Snyder. Gancho forte, conflito claro nos primeiros segundos, tensão no meio e resolução satisfatória. Tem tradução em português.
   *Aplicar:* Roteiro em blocos, Validador de gancho, Playbooks de vídeo.

@@ -65,7 +65,7 @@ export default function BatchAudio() {
       return createKokoro({
         voice: voice.kokoro!,
         bits: { piperWasm: wasmPaths?.piperWasm ?? `${tts.WASM_BASE}.wasm`, piperData: wasmPaths?.piperData ?? `${tts.WASM_BASE}.data`, onnxWasm: wasmPaths?.onnxWasm ?? tts.ONNX_BASE },
-        onProgress: (l, t) => setMsg(`Baixando a voz natural (só na primeira vez): ${Math.round((l * 100) / t)}%`),
+        onProgress: (l, t) => setMsg(`Baixando a voz (só na primeira vez): ${Math.round((l * 100) / t)}%`),
       });
     }
     redirectVoiceDownloads(tts.PATH_MAP as Record<string, string>);
@@ -169,7 +169,7 @@ export default function BatchAudio() {
         <select id="vz" value={voiceId} onChange={(e) => setVoiceId(e.target.value)} disabled={busy}>
           {VOICES.filter((v) => !SELF_HOST || v.engine === "piper").map((v) => <option key={v.id} value={v.id}>{v.name} · {v.note}</option>)}
         </select>
-        {voice.engine === "kokoro" && <span className="count">Vozes naturais são bem mais lentas. Para livros inteiros, prefira a Faber.</span>}
+        {voice.engine === "kokoro" && <span className="count">Vozes mais elaboradas são bem mais lentas. Para livros inteiros, prefira a Faber.</span>}
         <div className="speeds" role="group" aria-label="Velocidade" style={{ marginTop: 8 }}>
           {SPEEDS.map((s) => <button key={s.v} type="button" className={speed === s.v ? "on" : ""} onClick={() => setSpeed(s.v)} disabled={busy}>{s.label}</button>)}
           {(["mp3", "wav"] as const).map((f) => <button key={f} type="button" className={fmt === f ? "on" : ""} onClick={() => setFmt(f)} disabled={busy}>{f.toUpperCase()}</button>)}

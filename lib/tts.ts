@@ -14,7 +14,7 @@ export const SAMPLE_TEXT =
 // ---------- utilitários ----------
 
 export type Part =
-  | { kind: "text"; text: string }
+  | { kind: "text"; text: string; spoken?: string } // spoken: como a voz lê (números por extenso etc.); a legenda usa "text"
   | { kind: "pause"; seconds: number };
 
 // Divide em blocos de frases para não travar e dar progresso
@@ -53,7 +53,9 @@ export const hasSpeakable = (t: string) => /[A-Za-z0-9\u00C0-\u00FF]/.test(t);
 // - [PAUSA ... X segundos ...] vira X segundos de silêncio
 // - qualquer outro [colchete] é removido (não é lido em voz alta)
 // - parágrafos ganham uma pausa automática
-export function parseScript(raw: string): Part[] {
+// prep (opcional): arruma cada trecho para a voz falar (ver cleanForSpeech). A divisão em trechos e os tempos não mudam: só
+// o campo "spoken" é acrescentado, e a legenda (Pacote do vídeo) segue com o texto que a pessoa escreveu.
+export function parseScript(raw: string, prep?: (t: string) => string): Part[] {
   const parts: Part[] = [];
 
   const pushText = (t: string) => {
@@ -69,7 +71,9 @@ export function parseScript(raw: string): Part[] {
         const cleaned = cleanForTTS(c);
         if (!hasSpeakable(cleaned)) return;
         if (j > 0) parts.push({ kind: "pause", seconds: CHUNK_PAUSE });
-        parts.push({ kind: "text", text: cleaned });
+        let spoken: string | undefined;
+        if (prep) { try { const sp = cleanForTTS(prep(c)); if (sp && hasSpeakable(sp) && sp !== cleaned) spoken = sp; } catch { /* sem arrumação: a voz lê o texto original */ } }
+        parts.push(spoken ? { kind: "text", text: cleaned, spoken } : { kind: "text", text: cleaned });
       });
     });
   };

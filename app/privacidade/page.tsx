@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import { Email, FacaParte, Historia, LegalPage, OutraPagina, Resumo, Sec } from "@/components/Legal";
 import { LEGAL, RECURSOS, VOZ_NO_PROPRIO_SITE } from "@/lib/legal";
+import { MINHA_VOZ_ATIVA } from "@/lib/flags";
 
 export const metadata: Metadata = {
   title: "Política de Privacidade · Sauim",
   description: "Quais dados o Sauim usa, para quê, com quem compartilha e quais são os seus direitos.",
 };
 
-const TOC = [
+const TOC_ALL = [
   { id: "quem", title: "Quem somos e quem cuida dos seus dados" },
   { id: "texto", title: "O que acontece com o seu texto" },
   { id: "conta", title: "Quais dados guardamos na sua conta" },
@@ -24,6 +25,7 @@ const TOC = [
   { id: "mudancas", title: "Mudanças nesta política" },
   { id: "contato", title: "Contato" },
 ];
+const TOC = TOC_ALL.filter((x) => MINHA_VOZ_ATIVA || x.id !== "voz");
 
 export default function Privacidade() {
   let n = 0;
@@ -66,9 +68,11 @@ export default function Privacidade() {
         <p>O Sauim não pede CPF, telefone nem endereço para criar a conta. O Mercado Pago pode pedir dados no momento do pagamento.</p>
       </Sec>
 
+      {MINHA_VOZ_ATIVA && (
       <Sec id="voz" n={++n} title="Minha voz (beta)">
         <p>Na ferramenta Minha voz (beta), a gravação da sua voz e os textos são processados <b>no seu aparelho</b>. Nós não recebemos a gravação nem o áudio gerado. Para você não precisar gravar de novo, uma cópia da gravação fica guardada no navegador do seu aparelho, e você pode apagá-la a qualquer momento no botão “Apagar a gravação” ou limpando os dados do navegador. Na primeira vez, o navegador baixa o modelo de voz do Hugging Face e o motor de execução do jsDelivr, que podem registrar o seu endereço IP, como já acontece com as demais vozes.</p>
       </Sec>
+      )}
 
       <Sec id="caixa" n={++n} title="A caixa “o que faltou hoje?”">
         <p>No pé de cada ferramenta há uma caixa para você contar, em uma frase, o que faltou. A mensagem é <b>anônima</b>: guardamos apenas o texto, a ferramenta em que você estava e a data. Não guardamos o seu e-mail, o seu usuário nem o seu endereço IP junto com ela. Usamos as mensagens para decidir quais ferramentas criar e melhorar. Por isso, <b>não escreva dados pessoais</b> (e-mail, telefone, senha, documentos). Como a mensagem é anônima, não conseguimos achar a sua para apagá-la depois; se escrever algo por engano, avise em <Email /> informando o trecho e a data aproximada, e removemos.</p>

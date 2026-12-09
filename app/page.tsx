@@ -1,4 +1,5 @@
 import ColorirCta from "@/components/ColorirCta";
+import Portas from "@/components/Portas";
 import EbookCta from "@/components/EbookCta";
 import { FreeCardCta, ProAnnualCta, ProCardCta } from "@/components/PlanCtas";
 import Link from "next/link";
@@ -39,15 +40,22 @@ export default function Home() {
           <Mascote variante="home" />
           <p className="sa-badge">Ferramentas para criadores de YouTube</p>
           <h1 id="sa-h1">Comece pequeno. <span>Cresça gigante.</span></h1>
-          <p className="sa-sub">Roteiro, narração, título e planejamento em um só lugar, para publicar vídeos com constância.</p>
+          <p className="sa-sub">Do primeiro vídeo ao canal no ar, sem se perder: receba roteiro, título, narração e plano da semana em um só lugar.</p>
           <div className="sa-actions">
             <a className="btn go" href="#texto-audio">Gerar narração grátis</a>
             <a className="btn ghost" href="#planos">Ver planos</a>
           </div>
+          <ul className="sa-proof">
+            <li>Grátis para começar</li>
+            <li>Sem cadastro e sem cartão</li>
+            <li>Seu texto não sai do seu aparelho</li>
+          </ul>
         </div>
       </section>
 
       <div className="wrap" id="texto-audio"><ToolSlot /></div>
+
+      <Portas />
 
       <div className="wrap"><EbookCta /></div>
 
@@ -152,7 +160,7 @@ export default function Home() {
               <span className="sa-chip dark">Tudo liberado</span>
               <h3>Criador</h3>
               <div className="price">{brl(price)} <small>/mês</small></div>
-              <p className="sa-plan-sub">Todas as vozes e todas as ferramentas.</p>
+              <p className="sa-plan-sub">Do primeiro vídeo à publicação: todas as vozes e todas as ferramentas.</p>
               <ul>
                 <li>Tudo do plano Grátis</li>
                 <li>As demais vozes: {voiceNames("pro")}</li>
@@ -211,13 +219,14 @@ export default function Home() {
           <h2>Perguntas frequentes</h2>
           <div className="faq">
             <details><summary>Meu texto é enviado para algum servidor?</summary><p>Não. A voz é carregada no seu navegador e o áudio é gerado ali mesmo. O seu texto não sai do seu aparelho.</p></details>
-            <details><summary>Por que a primeira geração demora mais?</summary><p>Na primeira vez que você usa uma voz, o navegador baixa o modelo dela (cerca de 60 MB nas vozes rápidas e 90 MB nas vozes naturais) e o mantém salvo. Depois disso, o carregamento é imediato.</p></details>
+            <details><summary>Por que a primeira geração demora mais?</summary><p>Na primeira vez que você usa uma voz, o navegador baixa o modelo dela (cerca de 60 MB nas vozes rápidas e 90 MB nas vozes mais elaboradas) e o mantém salvo. Depois disso, o carregamento é imediato.</p></details>
             <details><summary>Como coloco pausas na narração?</summary><p>Escreva [PAUSA 0.5s] (ou [PAUSA - 3 segundos]) onde quiser o silêncio. O botão “Inserir pausa de 2 segundos” faz isso por você.</p></details>
-            <details><summary>Quais vozes estão disponíveis?</summary><p>Há {VOICES.length} vozes em português. {voiceNames("free")} são gratuitas e {voiceNames("pro")} fazem parte do plano Criador. Dora, Alex e Santa são vozes naturais, com geração mais lenta.</p></details>
+            <details><summary>Quais vozes estão disponíveis?</summary><p>Há {VOICES.length} vozes em português. {voiceNames("free")} são gratuitas e {voiceNames("pro")} fazem parte do plano Criador. Dora, Alex e Santa são vozes mais elaboradas, com geração mais lenta.</p></details>
+            <details><summary>Como é a qualidade da voz?</summary><p>São vozes sintéticas que rodam no seu aparelho, sem créditos e sem enviar o seu texto. Servem muito bem para rascunhos, vídeos simples e para testar o ritmo do roteiro. Para uma voz ultra-realista, um serviço especializado em voz soará mais humano; o Sauim continua ajudando com o roteiro, o título e a publicação.</p></details>
             {billing && ANNUAL.saving > 0 && (
               <details><summary>Posso cancelar o plano anual?</summary><p>Pode. Ao cancelar a renovação, você continua com o plano Criador até o fim do período que já pagou e não é cobrado de novo. O plano anual no Pix não renova sozinho: ele termina na data indicada na sua conta.</p></details>
             )}
-            <details><summary>Funciona no celular?</summary><p>Funciona, mas pode ser mais lento, principalmente com as vozes naturais. Para textos longos, prefira o computador, com Chrome ou Edge.</p></details>
+            <details><summary>Funciona no celular?</summary><p>Funciona, mas pode ser mais lento, principalmente com as vozes mais elaboradas. Para textos longos, prefira o computador, com Chrome ou Edge.</p></details>
           </div>
         </div>
       </section>

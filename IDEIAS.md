@@ -20,11 +20,23 @@ Como usar: (1) no começo da sessão, achar a primeira etapa que não está [FEI
 | 6 | Diário do vídeo (1 minuto) + Trilha dos 100 vídeos | [FEITA 09/12/2026] | `components/tools/VideoDiary.tsx`, `components/tools/Path100.tsx`, `components/tools/Cuidado.tsx` (aviso CVV compartilhado), `lib/diario.ts` (padrões, mensagens, blocos), 2 linhas em `lib/tools.ts` (grupo Planejar), `lib/mapa.ts` (os dois vão para "Acompanhar resultados"), `components/tools/ToolView.tsx`, `lib/novidades.ts`, `lib/trilhas.ts` (Diário como extra do passo "Painel do vídeo"). Como testar: `/ferramentas/trilha-dos-100` e `/ferramentas/diario-do-video` (exigem plano Criador). Sobrou: nada |
 | 7 | Calculadora de inscritos, Chamada final (CTA) e melhorias de roteiro (gancho de 15 s, início-meio-fim, ponte de confiança, teste de ideia) | [FEITA 09/12/2026] | `lib/roteiro.ts`, `components/tools/{CallToAction,SubsCalc,Etapa7}.tsx`; blocos nas 4 ferramentas de roteiro e ideias |
 | 8 | Diagnóstico do canal (Porta 2) | [FEITA 09/12/2026] | `lib/diagnosticoCanal.ts`, `components/tools/ChannelCheck.tsx`; 1º passo da trilha `canal-nao-cresce` |
-| 9 | Números do canal (retenção, velocidade de lançamento) e Imagem e canal (miniatura congruente, auditoria do canal, organizador de playlists) | [A FAZER] | ver Backlog |
+| 9a | Auditoria da página do canal | [FEITA 09/12/2026] | `components/tools/ChannelAudit.tsx` |
+| 9b | Números do canal: retenção e velocidade de lançamento | [FEITA 09/12/2026] | `lib/numeros.ts`, `components/tools/{Retention,LaunchSpeed}.tsx`; pendente: ligar ao .srt e ver exportação do Studio |
+| 9c | Imagem: miniatura congruente e organizador de playlists | [FEITA 09/12/2026] | `lib/playlists.ts`, `components/tools/{Playlists,ChannelStyle}.tsx`, `Thumbnail.tsx` |
 | 10 | Pendências de teste do Paulo (celular real, Mercado Pago, legenda automática, limite grátis) | [AGUARDANDO PAULO] | ver "Fila atual" |
 
 **Detalhes da etapa em andamento**
-- Nenhuma etapa em andamento. **Próxima: etapa 9** (Números do canal e Imagem e canal). Antes de começar, marcar [EM ANDAMENTO] e anotar aqui os arquivos mexidos.
+- Nenhuma etapa em andamento. **Próxima: etapa 10** (testes do Paulo; aguardando ele). Antes de começar, marcar [EM ANDAMENTO] e anotar aqui os arquivos mexidos.
+
+## Foco do MVP (09/12/2026)
+
+Proposta: levar do primeiro vídeo ao canal no ar, sem se perder. É uma aposta de produto, ainda sem dados de usuários.
+
+1. **[feito 09/12/2026, falta testar] Caminho do primeiro vídeo grátis:** `free: true` em `ideias-de-video`, `gerador-de-titulos` e `checklist-de-publicacao`.
+2. **[feito, falta testar] "Continue de onde parou"** na home (`components/Continuar.tsx`).
+3. **Etapa 10 e teste no celular** das telas novas.
+4. **Observar 5 iniciantes** fazendo o primeiro vídeo pelo Sauim, sem ajuda, e anotar onde param.
+5. **Congelado até haver esse retorno:** ferramentas novas, estúdio de voz, Mentor de Autores e itens em análise.
 
 ## O que falta fazer (LEIA SEMPRE, TODA SESSÃO)
 
@@ -41,7 +53,7 @@ Fila atual (atualizada em 09/12/2026, depois da Trilha dos 100 e do Diário do v
 4. Estúdio de voz.
 5. Mentor de Autores, fase 1 (`docs/MENTOR-DE-EBOOKS.md`).
 6. [feito em 09/12/2026, falta testar no ar] Posicionamento do Sauim sem a Minha voz aplicado na home, nos planos, na FAQ, no seletor de vozes e no e-mail de boas-vindas.
-7. [Portas, 4 trilhas, Destravar, Mapa, Novidades, Voltar à trilha, Trilha dos 100 e Diário do vídeo feitos em 09/12/2026; falta o Diagnóstico do canal e a etapa 7] Arquitetura progressiva e backlog de ferramentas novas, ver as seções "Arquitetura de telas progressiva" e "Backlog organizado". Próximo passo recomendado: etapa 7 do MAPA DE ETAPAS.
+7. [feito em 09/12/2026, falta testar no ar] Etapas 1 a 9 do mapa de etapas. O restante do backlog fica congelado (ver "Foco do MVP").
 
 Histórico do que já foi feito:
 - 09/12/2026: **Etapa 6 feita: Trilha dos 100 vídeos e Diário do vídeo** (duas ferramentas novas do grupo Planejar, categoria do mapa "Acompanhar resultados", plano Criador; contador 46 com o Texto em áudio, e o mapa soma 1 + 8 + 16 + 14 + 7). **Trilha dos 100:** grade de 100 quadrados, botão "Saiu mais um!" com nome opcional, "Desfazer o último", mensagem a cada 5 vídeos (cinco, dez e seguintes, cem), meta por bloco de 10 com 5 sugestões e campo livre, metas dos blocos anteriores, e botão para trazer os vídeos do "Saiu um!" (só leitura, sem alterar o Saiu um!); passa de 100 sem quebrar. **Diário:** 3 perguntas em 1 minuto (nome do vídeo opcional), lista dos 10 mais recentes, remover, copiar tudo; a cada 10 registros pede UMA habilidade para treinar; com 10 ou mais registros mostra as palavras que se repetem em pelo menos 3 registros (nunca inventa número, sempre com o aviso "pode ser acaso"); menos de 10 mostra quantos faltam. Os dois usam `temSinalSerio()` do Destravar: com sinal sério, o texto é apagado, aparece o CVV e nada é salvo. Dados só no aparelho (`trilha-100`, `diario-do-video`). Testado: `tsc`, `next build`, Chromium 390 px com plano Criador simulado: a trava continua para quem não assina; 5 vídeos, mensagem do selo, meta, desfazer, persistência após recarregar, CVV sem salvar; diário com 10 registros, padrões, habilidade, CVV sem salvar; mapa e Novidades corretos; 0 erros de página. NÃO testado: iPhone e Android reais, leitor de tela, e o botão "Trazer do Saiu um!" (não havia dados do Saiu um! no teste). Decisão sua: as duas ficam no plano Criador (como as outras ferramentas de apoio); para liberar, acrescentar `free: true` na linha da ferramenta em `lib/tools.ts`. As Novidades da home agora mostram: Trilha e Diário, Destravar, Texto arrumado para a voz (o livro de colorir saiu da lista por ser o mais antigo; continua com o próprio cartão na home).
@@ -235,38 +247,38 @@ Origem: Paulo (3 documentos: 15 ideias da série "Produção" baseada no Tube Ri
 - **Dados do criador ficam no navegador**, como nas outras ferramentas.
 
 ### Constância e evolução (grupo Planejar)
-- [planejada] **Trilha dos 100 vídeos** (T3, M1, M3, D13). Linha do tempo com 100 espaços, um selo por vídeo publicado, metas por bloco de 10 ("neste bloco quero aprender a gravar sem travar") e uma mensagem a cada 5 selos. Evolui o `desafio-30-dias` e o `saiu-um`. Origem: Paulo. Para quem: iniciante. Por que importa: celebra o que o criador controla (constância e aprendizado), não os números. Esforço: médio. Base: Derral Eves (aprender fazendo), Mostre Seu Trabalho!.
-- [planejada] **Diário do vídeo, em 1 minuto** (M9, D12, M2). Depois de publicar: o que funcionou, o que faria diferente, o que vai testar. A cada 10 vídeos, olhar um vídeo antigo e escolher uma habilidade para treinar, e um relatório de padrões **só quando houver dados** (ex.: 10 vídeos, mínimo de 3 por grupo). Os exemplos do material ("30% mais retenção", "melhora de manhã") eram ilustrativos. Origem: Paulo. Esforço: médio.
+- [feita 09/12/2026] **Trilha dos 100 vídeos** (T3, M1, M3, D13). Linha do tempo com 100 espaços, um selo por vídeo publicado, metas por bloco de 10 ("neste bloco quero aprender a gravar sem travar") e uma mensagem a cada 5 selos. Evolui o `desafio-30-dias` e o `saiu-um`. Origem: Paulo. Para quem: iniciante. Por que importa: celebra o que o criador controla (constância e aprendizado), não os números. Esforço: médio. Base: Derral Eves (aprender fazendo), Mostre Seu Trabalho!.
+- [feita 09/12/2026] **Diário do vídeo, em 1 minuto** (M9, D12, M2). Depois de publicar: o que funcionou, o que faria diferente, o que vai testar. A cada 10 vídeos, olhar um vídeo antigo e escolher uma habilidade para treinar, e um relatório de padrões **só quando houver dados** (ex.: 10 vídeos, mínimo de 3 por grupo). Os exemplos do material ("30% mais retenção", "melhora de manhã") eram ilustrativos. Origem: Paulo. Esforço: médio.
 
 ### Números do canal (acompanhar resultados)
-- [planejada] **Calculadora de inscritos: taxa e meta** (T13, T2). Views e inscritos viram taxa; uma meta de inscritos vira quantas views faltam. Complementa `calculadora-de-ganhos`. Comparar com o próprio histórico do criador. Esforço: baixo.
-- [em análise] **Retenção: onde perdi gente** (T10, T11). O criador digita 5 a 10 pontos do gráfico do Studio (segundo e % que ficou), vê a maior queda e o 1º minuto, e recebe **hipóteses** de causa. Não dá para "enviar o gráfico" (é imagem); conferir se o Studio exporta os dados. Já existem ferramentas parecidas no mercado (pesquisa de 08/12/2026); o diferencial seria ligar a queda ao roteiro e ao .srt do Pacote do vídeo. Esforço: médio.
-- [em análise] **Velocidade de lançamento** (T12): views nas primeiras 24 h ÷ inscritos. As faixas do material (20% e 50%) não estão no trecho do livro enviado, que só dá um exemplo; tratar como regra prática do Sauim, rotulada, ou mostrar só o número e a evolução do criador. Esforço: baixo.
+- [feita 09/12/2026] **Calculadora de inscritos: taxa e meta** (T13, T2). Views e inscritos viram taxa; uma meta de inscritos vira quantas views faltam. Complementa `calculadora-de-ganhos`. Comparar com o próprio histórico do criador. Esforço: baixo.
+- [feita 09/12/2026] **Retenção: onde perdi gente** (T10, T11). O criador digita 5 a 10 pontos do gráfico do Studio (segundo e % que ficou), vê a maior queda e o 1º minuto, e recebe **hipóteses** de causa. Não dá para "enviar o gráfico" (é imagem); conferir se o Studio exporta os dados. Já existem ferramentas parecidas no mercado (pesquisa de 08/12/2026); o diferencial seria ligar a queda ao roteiro e ao .srt do Pacote do vídeo. Esforço: médio.
+- [feita 09/12/2026] **Velocidade de lançamento** (T12): views nas primeiras 24 h ÷ inscritos. As faixas do material (20% e 50%) não estão no trecho do livro enviado, que só dá um exemplo; tratar como regra prática do Sauim, rotulada, ou mostrar só o número e a evolução do criador. Esforço: baixo.
 - [descartada por ora] **Índice de autoridade** (T15) e **Calculadora de confiança** (M6): notas compostas com pesos inventados passam precisão falsa e podem desanimar o iniciante. Alternativa: um painel simples com 3 números reais e a tendência. Reabrir se houver base real.
 - [em análise, melhoria] **Checagem dos 3 fatores** (T1): "engajamento x frequência x relevância" é um jeito de lembrar, não uma conta. Projetar "views por mês" passaria precisão que não existe. Versão honesta: 3 perguntas e um próximo passo, como bloco do `plano-da-semana`.
 
 ### Imagem e canal
-- [planejada, melhoria de `miniatura`] **Thumbnail congruente** (T4): o criador fixa logo, cor, fonte e borda, e o Sauim gera modelos por playlist no mesmo estilo. Esforço: médio.
+- [feita 09/12/2026] **Thumbnail congruente** (T4): o criador fixa logo, cor, fonte e borda, e o Sauim gera modelos por playlist no mesmo estilo. Esforço: médio.
 - [em análise] **Teste de miniatura: contraste e tamanho pequeno** (T5): dá para medir contraste, quantidade de texto e como fica em tamanho de lista; "tem rosto" exige modelo de detecção (avaliar peso e licença). Nota só se explicar os critérios. Já existe `simulador-de-ctr`. Esforço: médio.
-- [em análise] **Organizador de playlists** (T6): o criador digita títulos, o Sauim agrupa por tema e mostra os "órfãos". Esforço: médio.
-- [planejada] **Auditoria da página do canal** (T14): checklist (trailer curto, arte legível, playlists organizadas, logo nas miniaturas) e os 3 ajustes mais importantes. Esforço: baixo.
+- [feita 09/12/2026] **Organizador de playlists** (T6): o criador digita títulos, o Sauim agrupa por tema e mostra os "órfãos". Esforço: médio.
+- [feita 09/12/2026] **Auditoria da página do canal** (T14): checklist (trailer curto, arte legível, playlists organizadas, logo nas miniaturas) e os 3 ajustes mais importantes. Esforço: baixo.
 
 ### Roteiro e publicação
-- [planejada, melhoria do `validador-de-gancho`] **Gancho dos primeiros 15 segundos** (T7): palavra-chave principal dita cedo e "o que eu ganho?". Não sobe o contador. Esforço: baixo.
+- [feita 09/12/2026] **Gancho dos primeiros 15 segundos** (T7): palavra-chave principal dita cedo e "o que eu ganho?". Não sobe o contador. Esforço: baixo.
 - [planejada] **Gancho magnético** (D8, D7): gera 5 estilos de abertura a partir do tema. Cada modelo avisa "só use se o vídeo entregar o que promete" (curiosidade sem entrega vira isca). O exercício de 60 segundos vai para dentro do Destravar. Esforço: baixo.
-- [planejada] **Chamada final (CTA): uma só** (T9, D10): conta quantas chamadas há no fim do roteiro e sugere 3 versões de uma. Não usar o modelo que promete resultado ("vai acontecer"). Esforço: baixo.
-- [em análise, melhoria de `roteiro-em-blocos`] **Ponte de confiança** (D9): 3 frases de conexão que o criador completa com a **própria** história; o Sauim nunca inventa experiência por ele.
-- [planejada, melhoria de `roteiro-em-4-batidas`] **Início, meio e fim com checagem da promessa** (T8): confere se o que o título promete aparece no meio.
-- [em análise, melhoria de `banco-de-ideias`] **Teste de ideia em 3 perguntas** (M8, M7): "alguém contaria isso a um amigo?", "resolve um problema ou desperta curiosidade?", "qual é a UMA coisa que vão lembrar?". Só perguntas, sem análise automática de "memorável".
+- [feita 09/12/2026] **Chamada final (CTA): uma só** (T9, D10): conta quantas chamadas há no fim do roteiro e sugere 3 versões de uma. Não usar o modelo que promete resultado ("vai acontecer"). Esforço: baixo.
+- [feita 09/12/2026] **Ponte de confiança** (D9): 3 frases de conexão que o criador completa com a **própria** história; o Sauim nunca inventa experiência por ele.
+- [feita 09/12/2026] **Início, meio e fim com checagem da promessa** (T8): confere se o que o título promete aparece no meio.
+- [feita 09/12/2026] **Teste de ideia em 3 perguntas** (M8, M7): "alguém contaria isso a um amigo?", "resolve um problema ou desperta curiosidade?", "qual é a UMA coisa que vão lembrar?". Só perguntas, sem análise automática de "memorável".
 - [planejada, melhoria de `checklist-de-publicacao`] **Termômetro de profissionalismo** (M10): 10 itens, "amador, mediano ou profissional" e o próximo passo de maior efeito. O tom nunca humilha o iniciante.
 - [descartada] **Diagnóstico de algoritmo** (M12): diz que o algoritmo recompensa palavras-chave, curiosidade e clareza, o que simplifica demais, e já é coberto por `testador-de-titulos` e `gerador-de-descricao`.
 
 ### Diagnóstico e rotas (a base das portas)
-- [planejada] **Diagnóstico do canal** (M4, M5, M11): perguntas guiadas (sintoma, desde quando, o que mudou) que terminam em 3 hipóteses e 1 experimento. É a Porta 2. O "banco de dores" vira a memória das respostas e o "playbook de estratégia" são as trilhas. Hipótese não é diagnóstico: o texto deve dizer isso. Esforço: médio.
+- [feita 09/12/2026] **Diagnóstico do canal** (M4, M5, M11): perguntas guiadas (sintoma, desde quando, o que mudou) que terminam em 3 hipóteses e 1 experimento. É a Porta 2. O "banco de dores" vira a memória das respostas e o "playbook de estratégia" são as trilhas. Hipótese não é diagnóstico: o texto deve dizer isso. Esforço: médio.
 
 ### Destravar (Porta 3): UMA ferramenta guiada, não 13
 Os 13 itens do documento de Destravamento viram um fluxo só, em 5 etapas: **nomear** o pensamento (D1), **desmontar** (fato ou opinião, tem certeza de que é verdade, o que acontece quando acredita, como seria sem) (D2), **provas contrárias** guardadas no cofre (D3, D11), **âncora** (visualização de 3 minutos, que o Sauim pode narrar com a própria voz) (D4) e **micro-ação** (60 segundos, 3 frases e o teleprompter) (D5, D6, D7). Quanto à contagem: dividir um fluxo em 7 "ferramentas" para inflar o número seria enganoso. Conta como 1.
-- [planejada] **Destravar.** Origem: Paulo. Para quem: quem trava na hora de gravar ou publicar. Por que importa: transforma a trava em um primeiro passo de 60 segundos. Esforço: médio a alto (texto e fluxo). Base: Nunca Divida a Diferença (Voss, rótulos emocionais), Mostre Seu Trabalho!.
+- [feita 09/12/2026] **Destravar.** Origem: Paulo. Para quem: quem trava na hora de gravar ou publicar. Por que importa: transforma a trava em um primeiro passo de 60 segundos. Esforço: médio a alto (texto e fluxo). Base: Nunca Divida a Diferença (Voss, rótulos emocionais), Mostre Seu Trabalho!.
 - **Cuidados (obrigatórios):**
   - Não é terapia e não deve parecer; evitar linguagem clínica.
   - O campo livre pode receber sofrimento de verdade. Se aparecerem sinais sérios (não querer viver, se machucar), o fluxo para, mostra uma mensagem acolhedora com o CVV (telefone 188, 24 horas) e **não salva** essa frase.

@@ -1,11 +1,12 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { downloadBlob, fmtNum } from "./ui";
+import ChannelStyle, { FONTES, type Marca } from "./ChannelStyle";
 import { CATEGORIAS, FUNDOS, HEADLINES, NICHOS, TITULOS, type CategoriaId } from "@/lib/miniaturaBanco";
 
 const W = 1280;
 const H = 720;
-const FONT = '"Bricolage Grotesque", "Arial Black", Arial, sans-serif';
+let FONT = '"Bricolage Grotesque", "Arial Black", Arial, sans-serif';
 
 const THEMES = [
   { id: "azul", name: "Azul", bg: ["#3D3DF0", "#2B2BD0"], fg: "#FFFFFF", accent: "#FFD400", accentText: "#12122B" },
@@ -164,8 +165,9 @@ function badge(ctx: CanvasRenderingContext2D, x: number, y: number, label: strin
 
 function render(
   ctx: CanvasRenderingContext2D,
-  s: { layout: LayoutId; theme: Theme; title: string; headline: string; channel: string; img: HTMLImageElement | null },
+  s: { layout: LayoutId; theme: Theme; title: string; headline: string; channel: string; img: HTMLImageElement | null; marca: Marca; logo: HTMLImageElement | null },
 ) {
+  FONT = FONTES[s.marca.fonte] || FONTES.Sauim;
   const { layout, theme: t, title, headline, channel, img } = s;
   const hasImg = !!img;
   ctx.clearRect(0, 0, W, H);
@@ -223,6 +225,11 @@ function render(
     drawText(ctx, { x: 80, y: 130, w: W - 160, h: H - 130 - 70 }, title, headline, { fg: t.fg, band: t.accent, bandText: t.accentText, align: "left", shadow: t.id !== "amarelo" });
     badge(ctx, 80, 44, channel, t);
   }
+  if (s.logo) {
+    const k = 90 / Math.max(s.logo.width, s.logo.height);
+    ctx.drawImage(s.logo, W - 36 - s.logo.width * k, 32, s.logo.width * k, s.logo.height * k); // no alto: embaixo à direita fica a duração
+  }
+  if (s.marca.borda) { ctx.strokeStyle = t.accent; ctx.lineWidth = 24; ctx.strokeRect(12, 12, W - 24, H - 24); }
 }
 
 const sorteia = <T,>(lista: readonly T[], atual?: T): T => {
@@ -247,6 +254,14 @@ export default function Thumbnail() {
   const [fmt, setFmt] = useState<"jpg" | "png">("jpg");
   const [msg, setMsg] = useState("");
   const [fontTick, setFontTick] = useState(0);
+  const [marca, setMarca] = useState<Marca>({ borda: false, fonte: "Sauim", logo: "" });
+  const [logo, setLogo] = useState<HTMLImageElement | null>(null);
+  useEffect(() => {
+    if (!marca.logo) return setLogo(null);
+    const im = new Image();
+    im.onload = () => setLogo(im);
+    im.src = marca.logo;
+  }, [marca.logo]);
 
   useEffect(() => {
     document.fonts?.load(`800 100px "Bricolage Grotesque"`).then(() => document.fonts.load(`700 40px "Bricolage Grotesque"`)).then(() => setFontTick((t) => t + 1)).catch(() => {});
@@ -257,8 +272,8 @@ export default function Thumbnail() {
     if (!c) return;
     c.width = W;
     c.height = H;
-    render(c.getContext("2d")!, { layout, theme, title, headline, channel, img });
-  }, [layout, theme, title, headline, channel, img, fontTick]);
+    render(c.getContext("2d")!, { layout, theme, title, headline, channel, img, marca, logo });
+  }, [layout, theme, title, headline, channel, img, fontTick, marca, logo]);
 
   function abrir(src: string, id: string) {
     const im = new Image();
@@ -318,6 +333,12 @@ export default function Thumbnail() {
           {LAYOUTS.map((l) => <button key={l.id} type="button" className={layout === l.id ? "on" : ""} onClick={() => setLayout(l.id)}>{l.name}</button>)}
         </div>
       </div>
+
+      <ChannelStyle
+        atual={{ ...marca, layout, theme: theme.id, channel }}
+        onMarca={setMarca}
+        onUsar={(e) => { setLayout(e.layout as LayoutId); setTheme(THEMES.find((t) => t.id === e.theme) || THEMES[0]); setChannel(e.channel); setMarca({ borda: e.borda, fonte: e.fonte, logo: e.logo }); }}
+      />
 
       <div className="field">
         <span>Ideias para o texto</span>

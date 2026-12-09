@@ -58,7 +58,7 @@ export default function Termos() {
 
       <Sec id="planos" n={++n} title="Planos e pagamento">
         <ul>
-          <li><b>Grátis:</b> texto para áudio com as vozes {voiceNames("free")}, sem custo.</li>
+          <li><b>Grátis:</b> texto para áudio com as vozes {voiceNames("free")}, e as ferramentas Destravar, Ideias de vídeo, Gerador de títulos e Checklist de lançamento, sem custo.</li>
           <li><b>Criador:</b> assinatura mensal, no cartão (renova sozinha) ou em Pix de 30 dias (não renova sozinho), ou assinatura anual com desconto, no cartão (uma cobrança por ano, renova sozinha) ou em Pix de 1 ano (não renova sozinho), que libera as demais vozes ({voiceNames("pro")}) e todas as ferramentas extras. O valor aparece na página da sua conta e no pagamento, antes de você confirmar.</li>
         </ul>
         <p>O pagamento é processado pelo Mercado Pago. A assinatura se renova todo mês, na mesma forma de pagamento, até você cancelar.</p>

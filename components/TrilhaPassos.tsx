@@ -24,7 +24,7 @@ export default function TrilhaPassos({ id, passos }: { id: string; passos: Passo
   function toggle(i: number) {
     const next = done.map((d, k) => (k === i ? !d : d));
     setDone(next);
-    try { localStorage.setItem(`trilha-${id}`, JSON.stringify(next)); } catch {}
+    try { localStorage.setItem(`trilha-${id}`, JSON.stringify(next)); localStorage.setItem("trilha-ultima", JSON.stringify(id)); } catch {}
   }
 
   const total = passos.length;

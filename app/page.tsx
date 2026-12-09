@@ -1,5 +1,6 @@
 import ColorirCta from "@/components/ColorirCta";
 import Portas from "@/components/Portas";
+import Continuar from "@/components/Continuar";
 import Novidades from "@/components/Novidades";
 import EbookCta from "@/components/EbookCta";
 import { FreeCardCta, ProAnnualCta, ProCardCta } from "@/components/PlanCtas";
@@ -56,6 +57,7 @@ export default function Home() {
 
       <div className="wrap" id="texto-audio"><ToolSlot /></div>
 
+      <Continuar />
       <Portas />
 
       <Novidades />
@@ -87,7 +89,7 @@ export default function Home() {
         <div className="wrap">
           <p className="sa-eyebrow">{MAINS} ferramentas principais + {EXTRAS} extras</p>
           <h2>Ferramentas para cada etapa do vídeo.</h2>
-          <p className="sa-lead">O Texto em áudio é gratuito. As ferramentas extras fazem parte do plano Criador. Tudo roda no seu navegador, sem enviar seus arquivos.</p>
+          <p className="sa-lead">O Texto em áudio e o caminho do primeiro vídeo são gratuitos. As demais ferramentas fazem parte do plano Criador. Tudo roda no seu navegador, sem enviar seus arquivos.</p>
           <a className="sa-main" href="#texto-audio">
             <div>
               <span className="sa-chip dark">Principal</span>
@@ -156,6 +158,8 @@ export default function Home() {
               <ul>
                 <li>Texto em áudio (MP3 e WAV) com as vozes {voiceNames("free")}</li>
                 <li>Controle de velocidade e pausas</li>
+                <li>Ideias de vídeo, gerador de títulos e checklist de lançamento</li>
+                <li>Destravar, para quando travar na hora de gravar</li>
               </ul>
               <FreeCardCta />
             </div>

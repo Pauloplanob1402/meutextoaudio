@@ -57,3 +57,4 @@ export const stageCount = (s: Stage) => TOOLS.filter((t) => s.groups.includes(t.
 export const MAINS = 1 + MAIN_TOOLS.length; // ferramentas principais: o Texto em Áudio e as marcadas como main em lib/tools.ts
 export const EXTRAS = TOOLS.length - MAIN_TOOLS.length; // ferramentas extras (fora as principais)
 export const TOTAL = TOOLS.length + 1;
+export const FREE_TOTAL = 1 + TOOLS.filter((t) => t.free).length; // Texto em áudio + ferramentas marcadas como free

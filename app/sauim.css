@@ -8,7 +8,7 @@ body{font-weight:400}
 .wave{background:var(--lilac)}
 
 /* topo com vidro */
-header.sa-nav{display:block;position:sticky;top:0;z-index:50;padding:0;background:rgba(246,246,249,.85);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
+header.sa-nav{display:block;position:sticky;top:0;z-index:50;padding:0;background:rgba(246,246,249,.97);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line)}
 .sa-nav-in{max-width:1120px;margin:0 auto;padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .sa-nav nav{display:flex;gap:28px;font-size:15px}
 .sa-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
@@ -274,3 +274,11 @@ html{scroll-behavior:smooth}
 .sa-ebook-book b{font:700 19px/1.15 var(--display)}
 .sa-ebook-book span{font-size:12px;color:#FFD84D;font-weight:700}
 @media (max-width:700px){.sa-ebook{flex-direction:column;align-items:flex-start;padding:22px;border-radius:20px;box-shadow:5px 5px 0 var(--blue)}.sa-ebook h2{font-size:28px}.sa-ebook-book{width:110px}}
+
+/* Fase 1: oferta antes do mascote na home (tamanho do mascote preservado) e selos de plano nos cards */
+.sa-hero .sa-mascote{margin-top:28px}
+.sa-tool-tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.sa-plan-chip.free{background:var(--ok-bg);color:var(--ok)}
+.sa-plan-chip.pro{background:var(--ink);color:#fff}
+.sa-main .sa-plan-chip.free{background:var(--ok-bg);color:var(--ok)}
+.sa-main .sa-plan-chip.pro{background:var(--blue);color:#fff}

@@ -11,7 +11,7 @@ import Mascote from "@/components/Mascote";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import { MAIN_TOOLS } from "@/lib/tools";
-import { ANNUAL, EXTRAS, MAINS, PRICE, STAGES, TOTAL, brl, stageCount } from "@/lib/brand";
+import { ANNUAL, EXTRAS, FREE_TOTAL, MAINS, PRICE, STAGES, TOTAL, brl, stageCount } from "@/lib/brand";
 import { VOICES, voiceNames } from "@/lib/voices";
 
 // Por que o anual vale mais para quem produz com constância. Os números vêm de lib/brand.ts.
@@ -39,7 +39,6 @@ export default function Home() {
 
       <section className="sa-hero" aria-labelledby="sa-h1">
         <div className="wrap">
-          <Mascote variante="home" />
           <p className="sa-badge">Ferramentas para criadores de YouTube</p>
           <h1 id="sa-h1">Comece pequeno. <span>Cresça gigante.</span></h1>
           <p className="sa-sub">Do primeiro vídeo ao canal no ar, sem se perder: receba roteiro, título, narração e plano da semana em um só lugar.</p>
@@ -52,6 +51,7 @@ export default function Home() {
             <li>Sem cadastro e sem cartão</li>
             <li>Seu texto não sai do seu aparelho</li>
           </ul>
+          <Mascote variante="home" />
         </div>
       </section>
 
@@ -89,10 +89,10 @@ export default function Home() {
         <div className="wrap">
           <p className="sa-eyebrow">{MAINS} ferramentas principais + {EXTRAS} extras</p>
           <h2>Ferramentas para cada etapa do vídeo.</h2>
-          <p className="sa-lead">O Texto em áudio e o caminho do primeiro vídeo são gratuitos. As demais ferramentas fazem parte do plano Criador. Tudo roda no seu navegador, sem enviar seus arquivos.</p>
+          <p className="sa-lead">São {TOTAL} ferramentas no total: {MAINS} principais e {EXTRAS} extras. {FREE_TOTAL} são gratuitas — Texto em áudio, Destravar, Ideias de vídeo, Gerador de títulos e Checklist de lançamento. As demais fazem parte do plano Criador. Tudo roda no seu navegador, sem enviar seus arquivos.</p>
           <a className="sa-main" href="#texto-audio">
             <div>
-              <span className="sa-chip dark">Principal</span>
+              <span className="sa-chip dark">Principal</span> <span className="sa-chip sa-plan-chip free">Grátis</span>
               <h3>Texto em áudio</h3>
               <p>Cole o roteiro e baixe a narração em MP3 ou WAV, com controle de velocidade e pausas. Duas vozes são gratuitas; as demais fazem parte do plano Criador.</p>
             </div>
@@ -101,7 +101,7 @@ export default function Home() {
           {MAIN_TOOLS.map((t) => (
             <Link key={t.slug} className="sa-main" href={`/ferramentas/${t.slug}`}>
               <div>
-                <span className="sa-chip dark">Principal</span>
+                <span className="sa-chip dark">Principal</span> <span className={`sa-chip sa-plan-chip ${t.free ? "free" : "pro"}`}>{t.free ? "Grátis" : "Criador"}</span>{t.beta && <> <span className="sa-chip">beta</span></>}
                 <h3>{t.title}</h3>
                 <p>{t.short}</p>
               </div>
@@ -171,7 +171,7 @@ export default function Home() {
               <ul>
                 <li>Tudo do plano Grátis</li>
                 <li>As demais vozes: {voiceNames("pro")}</li>
-                <li>Todas as {EXTRAS} ferramentas extras e o Meu e-book</li>
+                <li>Todas as {EXTRAS} ferramentas extras, incluindo as gratuitas, e o Meu e-book</li>
               </ul>
               {billing && ANNUAL.saving > 0 && (
                 <p className="sa-annual-tease">Ou {brl(ANNUAL.price)} por ano: <a href="#anual">economize {brl(ANNUAL.saving)}</a></p>

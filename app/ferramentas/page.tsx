@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Shell from "@/components/Shell";
 import ColorirCta from "@/components/ColorirCta";
 import { GROUPS, MAIN_TOOLS, EXTRA_TOOLS as TOOLS } from "@/lib/tools";
-import { STAGES, TOTAL, stageCount } from "@/lib/brand";
+import { EXTRAS, FREE_TOTAL, MAINS, STAGES, TOTAL, stageCount } from "@/lib/brand";
 
 export const metadata: Metadata = {
   title: "Ferramentas para criadores de YouTube · Sauim",
@@ -15,7 +15,7 @@ export default function Ferramentas() {
     <Shell>
       <div className="tp">
         <h1>Todas as ferramentas para criadores</h1>
-        <p className="lead">{TOTAL} ferramentas, tudo no seu navegador. O Texto em áudio é gratuito; as demais fazem parte do plano Criador.</p>
+        <p className="lead">{TOTAL} ferramentas no total ({MAINS} principais e {EXTRAS} extras), tudo no seu navegador. {FREE_TOTAL} são gratuitas — Texto em áudio, Destravar, Ideias de vídeo, Gerador de títulos e Checklist de lançamento. As demais fazem parte do plano Criador.</p>
         <ColorirCta compact />
         <p className="sa-jump">
           {STAGES.map((s) => <a key={s.id} href={`#${s.id}`}>{s.n} • {s.tag}</a>)}
@@ -28,7 +28,7 @@ export default function Ferramentas() {
             {s.id === "feito" && (
               <Link className="sa-main" href="/#texto-audio">
                 <div>
-                  <span className="sa-chip dark">Principal</span>
+                  <span className="sa-chip dark">Principal</span> <span className="sa-chip sa-plan-chip free">Grátis</span>
                   <h3>Texto em áudio</h3>
                   <p>Cole o roteiro e baixe a narração em MP3 ou WAV, com controle de velocidade e pausas.</p>
                 </div>
@@ -38,7 +38,7 @@ export default function Ferramentas() {
             {s.id === "feito" && MAIN_TOOLS.map((t) => (
               <Link className="sa-main" href={`/ferramentas/${t.slug}`} key={t.slug}>
                 <div>
-                  <span className="sa-chip dark">Principal</span>
+                  <span className="sa-chip dark">Principal</span> <span className={`sa-chip sa-plan-chip ${t.free ? "free" : "pro"}`}>{t.free ? "Grátis" : "Criador"}</span>{t.beta && <> <span className="sa-chip">beta</span></>}
                   <h3>{t.title}</h3>
                   <p>{t.short}</p>
                 </div>
@@ -52,8 +52,12 @@ export default function Ferramentas() {
                 <div className="cards">
                   {TOOLS.filter((t) => t.group === g.id).map((t) => (
                     <Link className="tcard" href={`/ferramentas/${t.slug}`} key={t.slug}>
-                      {t.start && <span className="badge">Bom para começar</span>}
-                      <h3>{t.title}{t.beta && <span className="chip" style={{ marginLeft: 8, fontSize: 12, padding: "1px 8px" }}>beta</span>}</h3>
+                      <div className="tcard-badges">
+                        <span className={`badge plan-badge ${t.free ? "free" : "pro"}`}>{t.free ? "Grátis" : "Criador"}</span>
+                        {t.start && <span className="badge">Bom para começar</span>}
+                        {t.beta && <span className="badge">beta</span>}
+                      </div>
+                      <h3>{t.title}</h3>
                       <p>{t.short}</p>
                     </Link>
                   ))}

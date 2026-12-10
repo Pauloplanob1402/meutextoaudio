@@ -6,7 +6,7 @@ import { loginHref } from "./PlanCtas";
 
 // Mostra a ferramenta só para quem tem o plano Criador. Quem não tem vê um aviso com o caminho para assinar.
 // A trava é feita na tela (as ferramentas rodam no navegador), como nas vozes do Texto em áudio.
-export default function PlanGate({ children }: { children: ReactNode }) {
+export default function PlanGate({ children, priceLabel }: { children: ReactNode; priceLabel?: string }) {
   const a = useAuth();
   const path = usePathname();
 
@@ -17,7 +17,7 @@ export default function PlanGate({ children }: { children: ReactNode }) {
     return (
       <div className="tool" style={{ textAlign: "center" }}>
         <h2 style={{ fontSize: 24 }}>Entre ou crie a sua conta para usar esta ferramenta.</h2>
-        <p className="note" style={{ marginTop: 8 }}>Esta ferramenta faz parte do plano Criador. Primeiro entre (ou crie uma conta grátis); depois você assina em um minuto.</p>
+        <p className="note" style={{ marginTop: 8 }}>Esta ferramenta faz parte do plano Criador{priceLabel ? ` (${priceLabel})` : ""}, que libera todas as ferramentas e todas as vozes do Texto em áudio. Primeiro entre (ou crie uma conta grátis); depois você assina em um minuto.</p>
         <p style={{ marginTop: 20, display: "flex", gap: 10, justifyContent: "center", flexWrap: "wrap" }}>
           <a className="btn go" href={loginHref(path)}>Entrar ou criar conta</a>
           <a className="btn ghost" href="/conta">Assinar o plano Criador</a>
@@ -28,7 +28,7 @@ export default function PlanGate({ children }: { children: ReactNode }) {
   return (
     <div className="tool" style={{ textAlign: "center" }}>
       <h2 style={{ fontSize: 24 }}>Esta ferramenta faz parte do plano Criador.</h2>
-      <p className="note" style={{ marginTop: 8 }}>O plano Criador libera todas as ferramentas e todas as vozes do Texto em áudio.</p>
+      <p className="note" style={{ marginTop: 8 }}>O plano Criador{priceLabel ? ` (${priceLabel})` : ""} libera todas as ferramentas e todas as vozes do Texto em áudio.</p>
       <p style={{ marginTop: 20 }}><a className="btn go" href="/conta">Ver o plano Criador</a></p>
     </div>
   );

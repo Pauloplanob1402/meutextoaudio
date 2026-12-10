@@ -6,7 +6,7 @@ import HelpMailButtons from "@/components/HelpMailButtons";
 
 // Convite no pé de toda ferramenta em beta: curto, com a área e um botão.
 export default function HelpInvite({ toolTitle }: { toolTitle: string }) {
-  const [area, setArea] = useState(AREAS[0]);
+  const [area, setArea] = useState("Outra área");
   return (
     <aside className="cx-invite" aria-labelledby="hi-t">
       <span className="cx-tag">Em teste</span>

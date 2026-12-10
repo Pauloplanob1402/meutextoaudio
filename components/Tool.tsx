@@ -470,6 +470,7 @@ export default function Tool() {
             </p>
           )}
         </div>
+        <p className="note" style={{ margin: "0 0 12px" }}>Na primeira geração com uma voz nova, o navegador baixa a voz uma única vez (cerca de 60 MB; 90 MB nas vozes mais elaboradas) e a guarda salva. Prefira Wi-Fi nessa primeira vez; depois, a geração é imediata.</p>
         <div className="row">
           <button className="btn go" type="button" onClick={generate} disabled={busy || sampling || locked}>{busy ? "Gerando…" : "Gerar meu áudio"}</button>
           <button className="btn ghost" type="button" onClick={sample} disabled={busy || sampling}>{sampling ? "Preparando…" : "Ouvir amostra de 5 s"}</button>
@@ -513,7 +514,6 @@ export default function Tool() {
             </div>
           </div>
         )}
-        <p className="note">Cada voz é baixada uma única vez (cerca de 60 MB a maioria) e fica salva no seu navegador. A primeira geração com uma voz nova demora um pouco mais. Nas próximas, é imediato.</p>
       </div>
     </section>
   );

@@ -8,6 +8,7 @@ import FeedbackBox from "@/components/FeedbackBox";
 import HelpInvite from "@/components/HelpInvite";
 import VoltarTrilha from "@/components/VoltarTrilha";
 import { TOOLS, getTool } from "@/lib/tools";
+import { PRICE, brl } from "@/lib/brand";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => TOOLS.map((t) => ({ slug: t.slug }));
@@ -32,7 +33,7 @@ export default async function FerramentaPage({ params }: { params: Promise<{ slu
         <p className="crumb"><Link href="/ferramentas">← Todas as ferramentas</Link></p>
         <h1>{tool.title}{tool.beta && !/beta/i.test(tool.title) && <span className="chip" style={{ marginLeft: 10, fontSize: 14, padding: "2px 10px", verticalAlign: "middle" }}>beta</span>}</h1>
         <p className="lead">{tool.intro}</p>
-        {tool.free ? <><ToolView slug={slug} /><FeedbackBox tool={slug} /></> : <PlanGate><ToolView slug={slug} /><FeedbackBox tool={slug} /></PlanGate>}
+        {tool.free ? <><ToolView slug={slug} /><FeedbackBox tool={slug} /></> : <PlanGate priceLabel={`${brl(PRICE.criador)}/mês`}><ToolView slug={slug} /><FeedbackBox tool={slug} /></PlanGate>}
         {tool.beta && <HelpInvite toolTitle={tool.title} />}
         <p className="also">
           Veja também: {also.map((t, i) => (<span key={t.slug}>{i > 0 && " · "}<Link href={`/ferramentas/${t.slug}`}>{t.title}</Link></span>))}

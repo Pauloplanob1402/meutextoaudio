@@ -2,10 +2,14 @@
 // Para divulgar algo novo, acrescente uma linha em NOVIDADES (com a data em AAAA-MM-DD); a home mostra só as 3 mais novas.
 import { TOTAL_PAGINAS } from "./colorir";
 import { getTool } from "./tools";
+import { BARALHOS, TOTAL_CARTOES } from "./flashcards";
 
 export type Novidade = { id: string; data: string; tipo: string; titulo: string; texto: string; href: string; botao: string };
 
 const todas: (Novidade | null)[] = [
+  getTool("flashcards-do-youtube")
+    ? { id: "flashcards-do-youtube", data: "2026-12-10", tipo: "Ferramenta nova", titulo: "Flashcards do YouTube", texto: `${BARALHOS.length} baralhos e ${TOTAL_CARTOES} cartões, do básico ao ninja. Toque no cartão e veja a resposta.`, href: "/ferramentas/flashcards-do-youtube", botao: "Abrir os flashcards" }
+    : null,
   getTool("trilha-dos-100") && getTool("diario-do-video")
     ? { id: "trilha-e-diario", data: "2026-12-09", tipo: "Ferramentas novas", titulo: "Trilha dos 100 vídeos e Diário do vídeo", texto: "Veja a sua trilha crescer a cada vídeo publicado e, depois de cada um, responda 3 perguntas em 1 minuto.", href: "/ferramentas/trilha-dos-100", botao: "Abrir a trilha" }
     : null,

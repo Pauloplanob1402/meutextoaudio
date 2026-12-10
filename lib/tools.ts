@@ -89,6 +89,7 @@ const ALL_TOOLS: ToolInfo[] = [
   { slug: "retencao-do-video", group: "planejar", title: "Retenção: onde perdi gente", short: "Digite pontos do gráfico e veja a maior queda.", intro: "Ache o trecho para rever no seu vídeo." },
   { slug: "velocidade-de-lancamento", group: "planejar", title: "Velocidade de lançamento", short: "Compare as primeiras 24 horas dos seus vídeos.", intro: "Views em 24 horas em relação aos inscritos, na sua própria evolução." },
   { slug: "calculadora-de-inscritos", group: "planejar", title: "Calculadora de inscritos", short: "Veja a sua taxa de inscritos e quantas views faltam para a meta.", intro: "Digite views e inscritos e compare com o seu próprio histórico." },
+  { slug: "flashcards-do-youtube", group: "planejar", start: true, title: "Flashcards do YouTube", short: "Escolha um baralho, toque no cartão e veja a resposta. Do básico ao ninja.", intro: "Escolha um baralho e toque no cartão para ver a resposta. Cada baralho vai do básico ao ninja, em 4 níveis, e o Sauim marca o que você já sabe e mostra o que falta. Tudo fica só no seu aparelho." },
   { slug: "chamada-final", group: "roteiro", title: "Chamada final", short: "Termine o vídeo pedindo uma coisa só.", intro: "Cole o final do roteiro, veja quantas chamadas há e escolha uma." },
 ];
 

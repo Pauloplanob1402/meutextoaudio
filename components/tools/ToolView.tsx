@@ -58,6 +58,7 @@ const VIEWS: Record<string, ComponentType> = {
   "trilha-dos-100": dynamic(() => import("./Path100"), { loading }),
   "diario-do-video": dynamic(() => import("./VideoDiary"), { loading }),
   "destravar": dynamic(() => import("./Unblock"), { loading }),
+  "flashcards-do-youtube": dynamic(() => import("./Flashcards"), { loading }),
   "meu-ebook": dynamic(() => import("./EbookCreator"), { loading }),
 };
 

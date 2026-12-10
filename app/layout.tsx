@@ -7,6 +7,7 @@ import "./sauim.css";
 import "./refino.css";
 import ToolHost from "@/components/ToolHost";
 import GeracaoBar from "@/components/GeracaoBar";
+import { Analytics } from "@vercel/analytics/next";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.SITE_URL ?? "https://sauim.com.br"),
@@ -34,6 +35,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {children}
         <ToolHost />
         <GeracaoBar />
+        <Analytics />
       </body>
     </html>
   );

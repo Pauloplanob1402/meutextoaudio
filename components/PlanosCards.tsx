@@ -50,7 +50,7 @@ export default function PlanosCards(p: Props) {
             <li>{p.gratuitas} ferramentas gratuitas, incluindo Destravar, Ideias de vídeo, Gerador de títulos e Checklist de lançamento</li>
             <li>Sem créditos de áudio: a narração é gerada no seu navegador</li>
           </ul>
-          <FreeCardCta href="/#texto-audio" />
+          <FreeCardCta href="/#texto-audio" origem="planos" />
         </div>
 
         <div className="plan pro">
@@ -71,7 +71,7 @@ export default function PlanosCards(p: Props) {
             <li>Para quem publica com constância e quer cada etapa do vídeo em um só lugar</li>
           </ul>
           {p.billing ? (
-            anual ? <ProAnnualCta label="Assinar o Criador anual" /> : <ProCardCta />
+            anual ? <ProAnnualCta label="Assinar o Criador anual" origem="planos" /> : <ProCardCta origem="planos" />
           ) : (
             <span className="soon">Assinatura em breve</span>
           )}

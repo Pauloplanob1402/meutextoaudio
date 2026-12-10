@@ -8,6 +8,7 @@ import { stretchWav } from "@/lib/stretch";
 import { wavToMp3 } from "@/lib/mp3";
 import { DEFAULT_FREE_VOICE_ID, VOICES, getVoice as getBuiltInVoice } from "@/lib/voices";
 import { MINHA_VOZ_ATIVA } from "@/lib/flags";
+import { medir } from "@/lib/medicao";
 import { CLONE_ID, CLONE_INFO, QUALITY, clearRef, createCloneSession, getQuality, hasRef, qualityLocked, setQuality as storeCloneQuality } from "@/lib/cloneVoice";
 
 // as vozes da lista + a "Minha voz (beta)", que não entra em VOICES (a gravação mora só neste aparelho)
@@ -206,6 +207,7 @@ export default function Tool() {
       setStatus(`Ouvindo a amostra da voz ${voice.name}${speed !== 1 ? ` (velocidade ${speed.toString().replace(".", ",")}x)` : ""}.`);
     } catch (e) {
       console.error(e);
+      medir("audio_amostra_erro", { voz: voiceId, plano: plan });
       try { (((await import("@mintplex-labs/piper-tts-web")).TtsSession) as any)._instance = undefined; } catch {}
       loadedVoice.current = null;
       setStatus(`Não foi possível gerar a amostra com a voz ${voice.name}. Tente outra voz ou recarregue a página (F5).`);
@@ -226,6 +228,7 @@ export default function Tool() {
       return;
     }
     setBusy(true);
+    medir("audio_geracao_iniciada", { voz: voiceId, plano: plan });
     setUrl(null);
     setStatus("Preparando a voz… A primeira geração leva um pouco mais. As próximas são imediatas.");
     setPacote(null);
@@ -282,9 +285,11 @@ export default function Tool() {
           ? `Pronto, mas ${skipped.length} trecho(s) não puderam ser lidos. Tente dividir o texto em partes menores.`
           : "Seu áudio está pronto."
       );
+      medir("audio_geracao_concluida", { voz: voiceId, plano: plan, trechos_pulados: skipped.length });
       requestAnimationFrame(() => res.current?.scrollIntoView({ behavior: "smooth", block: "nearest" }));
     } catch (e) {
       console.error(e);
+      medir("audio_geracao_erro", { voz: voiceId, plano: plan });
       try { (((await import("@mintplex-labs/piper-tts-web")).TtsSession) as any)._instance = undefined; } catch {}
       loadedVoice.current = null;
       setStatus(`Não foi possível gerar o áudio com a voz ${getVoice(voiceId).name}. Escolha outra voz ou recarregue a página (F5) e tente novamente.`);

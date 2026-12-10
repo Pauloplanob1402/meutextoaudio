@@ -26,7 +26,8 @@ export default function PlanosCards(p: Props) {
   const anual = period === "anual";
   return (
     <>
-      <div className="period" role="group" aria-label="Escolha o período do plano Criador" style={{ maxWidth: 520 }}>
+      <p className="pl-periodo-label" id="pl-periodo">Período do plano Criador <span>(o Grátis e o Estúdio não mudam)</span></p>
+      <div className="period" role="group" aria-labelledby="pl-periodo" style={{ maxWidth: 520 }}>
         <button type="button" aria-pressed={!anual} onClick={() => setPeriod("mensal")}>
           Mensal
           <small>{p.criadorMensal} por mês</small>

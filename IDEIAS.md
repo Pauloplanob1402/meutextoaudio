@@ -32,8 +32,10 @@ Como usar: (1) no começo da sessão, achar a primeira etapa que não está [FEI
 
 | 14 | Limpeza da home: e-book compacto e livro de colorir fora da home | [FEITA 10/12/2026] | Pedido do Paulo ao ver o preview: os dois blocos grandes estavam embolados e competindo. Meu e-book virou bloco secundário compacto depois das ferramentas (`components/EbookCta.tsx`, estilos `.sa-ebook` em `app/sauim.css`); o livro de colorir saiu da home e continua no menu Mais, no rodapé e em `/ferramentas` (`/colorir` intacta). Como testar: home, rolar até depois das ferramentas; conferir menu Mais e rodapé. Sobrou: revisão e merge do PR pelo Paulo |
 
+| 15 | Polimento do front antes dos convites aos primeiros criadores | [FEITA 10/12/2026] | Avaliação do site no ar (7/10): /primeiros-criadores com oferta no hero, mascote, passos depois da candidatura, condição de fundador explicada sem valor, bloco da Equipe Sauim (sem rosto, decisão do Paulo) e envio de verdade por e-mail via Brevo (`app/api/primeiros-criadores/route.ts`, sem guardar em banco; reserva pelo e-mail da pessoa se falhar); /ferramentas sem banner do livro de colorir no topo, com busca e filtro "Só as gratuitas", selo "Bom para começar" só nas gratuitas; paywall citando os 60 dias dos primeiros criadores; home com bloco anual enxuto, principais lado a lado e amostra de voz rotulada com honestidade (baixa a voz na 1ª vez); /planos com hero preenchido e alternância rotulada como do Criador; rodapé com contato@sauim.com.br visível. Prazo de resposta de até 2 dias úteis é proposta para o Paulo aprovar no merge. Como testar: /primeiros-criadores (enviar candidatura de teste), /ferramentas (buscar e filtrar grátis), abrir ferramenta Criador deslogado, home e /planos. Testado: `tsc` e `next build`. Sobrou: revisão e merge do PR pelo Paulo; teste em celular real (etapa 10) |
+
 **Detalhes da etapa em andamento**
-- Nenhuma etapa em andamento (etapas 13 e 14 feitas em 10/12/2026, aguardando revisão do PR). **Próxima: etapa 10** (testes do Paulo; aguardando ele). Antes de começar, marcar [EM ANDAMENTO] e anotar aqui os arquivos mexidos.
+- Nenhuma etapa em andamento (etapa 15 feita em 10/12/2026, aguardando revisão do PR). **Próxima: etapa 10** (testes do Paulo; aguardando ele). Antes de começar, marcar [EM ANDAMENTO] e anotar aqui os arquivos mexidos.
 
 ## Foco do MVP (09/12/2026)
 

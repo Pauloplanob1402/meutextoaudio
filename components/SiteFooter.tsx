@@ -10,6 +10,7 @@ export default function SiteFooter() {
         <div>
           <p className="sa-foot-brand"><Mark size={26} /> <b>Sauim</b> <span>— Comece pequeno. Cresça gigante.</span></p>
           <p className="sa-foot-note">© 2026 Sauim. Todos os direitos reservados.</p>
+          <p className="sa-foot-note">Fale com a gente: <a href={`mailto:${LEGAL.email}`}>{LEGAL.email}</a></p>
         </div>
         <nav aria-label="Rodapé" className="sa-foot-links">
           <Link href="/#fluxo">Como funciona</Link>

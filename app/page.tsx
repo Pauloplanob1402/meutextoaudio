@@ -16,11 +16,9 @@ import { VOICES, voiceNames } from "@/lib/voices";
 
 // Por que o anual vale mais para quem produz com constância. Os números vêm de lib/brand.ts.
 const ANNUAL_WHY = [
-  { title: "Dinheiro que volta para o seu canal", text: `É o mesmo plano Criador, com ${brl(ANNUAL.saving)} a menos no ano. Esse valor pode virar um microfone melhor, um editor por uma tarde ou o próximo vídeo.` },
-  { title: "Quem se compromete, aparece", text: "Canal cresce por constância, não por motivação. Um ano pago é um compromisso que te puxa de volta para o calendário, semana após semana, mesmo quando a empolgação do começo passa." },
-  { title: "Pare de pagar a taxa de adiar", text: `No mensal, você paga ${brl(ANNUAL.extraPerMonth)} a mais por mês só por não decidir. Em doze meses, isso soma ${brl(ANNUAL.saving)}: dinheiro que você perde sem ganhar nada em troca.` },
-  { title: "Uma decisão, zero atrito", text: "Sem renovar o Pix a cada 30 dias, sem cobrança todo mês. Você decide uma vez e sai da frente do que importa: o próximo vídeo." },
-  { title: "O valor do seu ano fica combinado", text: "O preço que você pagou vale pelo ano inteiro, mesmo que o valor do plano mude depois. E cada ferramenta nova do Criador entra no seu plano sem custo extra." },
+  { title: "Mesmo plano, menos no ano", text: `Todas as vozes e ferramentas do Criador, com ${brl(ANNUAL.saving)} a menos que 12 meses no mensal.` },
+  { title: "Uma decisão, zero atrito", text: "Sem renovar o Pix a cada 30 dias e sem cobrança todo mês: você decide uma vez e foca no próximo vídeo." },
+  { title: "Preço combinado pelo ano", text: "O valor pago vale pelo ano inteiro, e cada ferramenta nova do Criador entra no seu plano sem custo extra." },
 ];
 
 const BIO = [
@@ -86,6 +84,7 @@ export default function Home() {
           <p className="sa-eyebrow">{MAINS} ferramentas principais + {EXTRAS} extras</p>
           <h2>Ferramentas para cada etapa do vídeo.</h2>
           <p className="sa-lead">São {TOTAL} ferramentas no total: {MAINS} principais e {EXTRAS} extras. {FREE_TOTAL} são gratuitas — Texto em áudio, Destravar, Ideias de vídeo, Gerador de títulos e Checklist de lançamento. As demais fazem parte do plano Criador. Tudo roda no seu navegador, sem enviar seus arquivos.</p>
+          <div className="sa-mains">
           <a className="sa-main" href="#texto-audio">
             <div>
               <span className="sa-chip dark">Principal</span> <span className="sa-chip sa-plan-chip free">Grátis</span>
@@ -104,6 +103,7 @@ export default function Home() {
               <div className="sa-main-side">{(t.badges ?? []).map((b) => <span key={b}>{b}</span>)}<b>Abrir →</b></div>
             </Link>
           ))}
+          </div>
           <Arsenal />
         </div>
       </section>

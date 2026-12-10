@@ -12,7 +12,7 @@ export default function Arsenal() {
   return (
     <>
       <div className="sa-tabs" role="group" aria-label="Filtrar ferramentas">
-        <button type="button" className={cat === "todas" ? "on" : ""} aria-pressed={cat === "todas"} onClick={() => setCat("todas")}>Todas ({TOOLS.length})</button>
+        <button type="button" className={cat === "todas" ? "on" : ""} aria-pressed={cat === "todas"} onClick={() => setCat("todas")}>Todas as extras ({TOOLS.length})</button>
         {GROUPS.filter((g) => TOOLS.some((t) => t.group === g.id)).map((g) => (
           <button key={g.id} type="button" className={cat === g.id ? "on" : ""} aria-pressed={cat === g.id} onClick={() => setCat(g.id)}>
             {GROUP_LABEL[g.id]} ({TOOLS.filter((t) => t.group === g.id).length})
@@ -32,7 +32,7 @@ export default function Arsenal() {
           </Link>
         ))}
       </div>
-      {cat === "todas" && !open && <div className="sa-more"><button type="button" className="btn ghost" onClick={() => setOpen(true)}>Ver todas as {TOOLS.length} ferramentas</button></div>}
+      {cat === "todas" && !open && <div className="sa-more"><button type="button" className="btn ghost" onClick={() => setOpen(true)}>Ver todas as {TOOLS.length} ferramentas extras</button></div>}
     </>
   );
 }

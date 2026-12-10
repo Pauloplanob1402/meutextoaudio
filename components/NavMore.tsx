@@ -34,6 +34,10 @@ export default function NavMore() {
             <b>Meu e-book</b>
             <span>Você escreve. O Sauim faz o livro.</span>
           </Link>
+          <Link href="/primeiros-criadores" role="menuitem" onClick={() => setOpen(false)}>
+            <b>Primeiros criadores</b>
+            <span>10 vagas com Criador grátis por 60 dias.</span>
+          </Link>
           <Link href="/colorir" role="menuitem" onClick={() => setOpen(false)}>
             <b>Colorir grátis</b>
             <span>Livro do Sauim para imprimir.</span>

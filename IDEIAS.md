@@ -26,8 +26,10 @@ Como usar: (1) no começo da sessão, achar a primeira etapa que não está [FEI
 | 10 | Pendências de teste do Paulo (celular real, Mercado Pago, legenda automática, limite grátis) | [AGUARDANDO PAULO] | ver "Fila atual" |
 | 11 | Flashcards do YouTube (4 baralhos, 170 cartões, 4 níveis cada; pedido do Paulo) | [FEITA 10/12/2026] | `lib/flashcards.ts` (baralhos e cartões; editar só aqui), `components/tools/Flashcards.tsx`, 1 linha em `lib/tools.ts` (grupo Planejar, "bom para começar", plano Criador), `components/tools/ToolView.tsx`, `lib/novidades.ts`, estilos `.fc-*` no fim de `app/refino.css`. Contador: 54 (1 principal Texto em áudio + Meu e-book + 52 extras); mapa: 1 + 9 + 17 + 16 + 11 = 54. Como testar: `/ferramentas/flashcards-do-youtube`. Sobrou: `next build` e teste no celular |
 
+| 12 | Primeiros criadores (10 vagas, Criador grátis por 60 dias) | [FEITA 10/12/2026] | Seção na home antes dos planos, página `/primeiros-criadores` com formulário de candidatura por e-mail (programa de e-mail, Gmail, Outlook ou copiar; nada guardado no site), links no rodapé e menu Mais. Arquivos: `app/page.tsx`, `app/primeiros-criadores/page.tsx`, `components/PrimeirosCriadoresCta.tsx`, `components/PrimeirosCriadoresForm.tsx`, `lib/primeirosCriadores.ts`, `app/refino.css`, `components/SiteFooter.tsx`, `components/NavMore.tsx`. Como testar: home, seção "Primeiros criadores"; abrir `/primeiros-criadores`, preencher e preparar a candidatura. Testado: `tsc` e `next build` (81 rotas). Sobrou: revisão e merge do PR pelo Paulo; liberação do Criador continua manual; sem analytics no projeto, eventos ficam para quando a ferramenta de medição for escolhida |
+
 **Detalhes da etapa em andamento**
-- Nenhuma etapa em andamento (etapa 11 feita em 10/12/2026). **Próxima: etapa 10** (testes do Paulo; aguardando ele). Antes de começar, marcar [EM ANDAMENTO] e anotar aqui os arquivos mexidos.
+- Nenhuma etapa em andamento (etapa 12 feita em 10/12/2026, aguardando revisão do PR). **Próxima: etapa 10** (testes do Paulo; aguardando ele). Antes de começar, marcar [EM ANDAMENTO] e anotar aqui os arquivos mexidos.
 
 ## Foco do MVP (09/12/2026)
 

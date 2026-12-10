@@ -3,6 +3,7 @@ import Portas from "@/components/Portas";
 import Continuar from "@/components/Continuar";
 import Novidades from "@/components/Novidades";
 import EbookCta from "@/components/EbookCta";
+import PrimeirosCriadoresCta from "@/components/PrimeirosCriadoresCta";
 import { FreeCardCta, ProAnnualCta, ProCardCta } from "@/components/PlanCtas";
 import Link from "next/link";
 import ToolSlot from "@/components/ToolSlot";
@@ -143,6 +144,8 @@ export default function Home() {
           <p style={{ marginTop: 28 }}><Link className="btn ghost" href="/historia">Leia a nossa história →</Link></p>
         </div>
       </section>
+
+      <PrimeirosCriadoresCta />
 
       <section id="planos" className="sa-sec">
         <div className="wrap">

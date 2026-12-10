@@ -16,7 +16,7 @@ export default function SiteFooter() {
           <Link href="/ferramentas">{TOTAL} Ferramentas</Link>
           <Link href="/#biologia">Sobre</Link>
           <Link href="/historia">Nossa história</Link>
-          <Link href="/#planos">Planos</Link>
+          <Link href="/planos">Planos</Link>
           <Link href="/colorir">Livro de colorir</Link>
           <Link href="/primeiros-criadores">Primeiros criadores</Link>
           <Link href="/talentos">Faça parte</Link>

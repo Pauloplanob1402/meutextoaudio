@@ -45,7 +45,7 @@ export default function Home() {
           <p className="sa-sub">Do primeiro vídeo ao canal no ar, sem se perder: receba roteiro, título, narração e plano da semana em um só lugar.</p>
           <div className="sa-actions">
             <a className="btn go" href="#texto-audio">Gerar narração grátis</a>
-            <a className="btn ghost" href="#planos">Ver planos</a>
+            <Link className="btn ghost" href="/planos">Ver planos</Link>
           </div>
           <ul className="sa-proof">
             <li>Grátis para começar</li>

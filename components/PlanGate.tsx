@@ -20,7 +20,7 @@ export default function PlanGate({ children, priceLabel }: { children: ReactNode
         <p className="note" style={{ marginTop: 8 }}>Esta ferramenta faz parte do plano Criador{priceLabel ? ` (${priceLabel})` : ""}, que libera todas as ferramentas e todas as vozes do Texto em áudio. Primeiro entre (ou crie uma conta grátis); depois você assina em um minuto.</p>
         <p style={{ marginTop: 20, display: "flex", gap: 10, justifyContent: "center", flexWrap: "wrap" }}>
           <a className="btn go" href={loginHref(path)}>Entrar ou criar conta</a>
-          <a className="btn ghost" href="/conta">Assinar o plano Criador</a>
+          <a className="btn ghost" href="/planos">Ver os planos</a>
         </p>
       </div>
     );
@@ -29,7 +29,10 @@ export default function PlanGate({ children, priceLabel }: { children: ReactNode
     <div className="tool" style={{ textAlign: "center" }}>
       <h2 style={{ fontSize: 24 }}>Esta ferramenta faz parte do plano Criador.</h2>
       <p className="note" style={{ marginTop: 8 }}>O plano Criador{priceLabel ? ` (${priceLabel})` : ""} libera todas as ferramentas e todas as vozes do Texto em áudio.</p>
-      <p style={{ marginTop: 20 }}><a className="btn go" href="/conta">Ver o plano Criador</a></p>
+      <p style={{ marginTop: 20, display: "flex", gap: 10, justifyContent: "center", flexWrap: "wrap" }}>
+        <a className="btn go" href="/conta">Assinar o plano Criador</a>
+        <a className="btn ghost" href="/planos">Ver os planos</a>
+      </p>
     </div>
   );
 }

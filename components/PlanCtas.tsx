@@ -25,11 +25,11 @@ export function HeaderCta({ href }: { href: string }) {
   );
 }
 
-// Botão do cartão Grátis, na seção de planos.
-export function FreeCardCta() {
+// Botão do cartão Grátis, na seção de planos. Na página /planos o destino é "/#texto-audio".
+export function FreeCardCta({ href = "#texto-audio" }: { href?: string }) {
   const plan = usePlan();
-  if (plan === "pro") return <a className="btn ghost" href="#texto-audio">Usar o Texto em áudio</a>;
-  return <a className="btn ghost" href="#texto-audio">Começar grátis</a>;
+  if (plan === "pro") return <a className="btn ghost" href={href}>Usar o Texto em áudio</a>;
+  return <a className="btn ghost" href={href}>Começar grátis</a>;
 }
 
 // Botão do cartão Criador: quem já assina vê que o plano está ativo.

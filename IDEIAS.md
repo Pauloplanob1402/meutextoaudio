@@ -28,8 +28,10 @@ Como usar: (1) no começo da sessão, achar a primeira etapa que não está [FEI
 
 | 12 | Primeiros criadores (10 vagas, Criador grátis por 60 dias) | [FEITA 10/12/2026] | Seção na home antes dos planos, página `/primeiros-criadores` com formulário de candidatura por e-mail (programa de e-mail, Gmail, Outlook ou copiar; nada guardado no site), links no rodapé e menu Mais. Arquivos: `app/page.tsx`, `app/primeiros-criadores/page.tsx`, `components/PrimeirosCriadoresCta.tsx`, `components/PrimeirosCriadoresForm.tsx`, `lib/primeirosCriadores.ts`, `app/refino.css`, `components/SiteFooter.tsx`, `components/NavMore.tsx`. Como testar: home, seção "Primeiros criadores"; abrir `/primeiros-criadores`, preencher e preparar a candidatura. Testado: `tsc` e `next build` (81 rotas). Sobrou: revisão e merge do PR pelo Paulo; liberação do Criador continua manual; sem analytics no projeto, eventos ficam para quando a ferramenta de medição for escolhida |
 
+| 13 | Página própria de Planos com FAQ comercial (`/planos`) | [FEITA 10/12/2026] | Comparação Grátis × Criador × Estúdio (em breve), alternância mensal/anual do Criador, tabela de comparação e FAQ só com fatos dos Termos/código (Pix/cartão, cancelamento, reembolso de 7 dias, uso comercial com licença da voz, privacidade no navegador). Preços e contagens de `lib/brand.ts`. Links do menu, rodapé, home e paywall apontam para `/planos`; a seção e a âncora `#planos` da home continuam. Arquivos: `app/planos/page.tsx`, `components/PlanosCards.tsx`, `components/PlanCtas.tsx`, `components/PlanGate.tsx`, `components/SiteHeader.tsx`, `components/SiteFooter.tsx`, `app/page.tsx`, `app/refino.css`. Como testar: abrir `/planos`, alternar mensal/anual e abrir o FAQ. Sobrou: revisão e merge do PR pelo Paulo; decidir prazo de resposta do suporte e limite de caracteres do grátis, se quiser publicar esses números |
+
 **Detalhes da etapa em andamento**
-- Nenhuma etapa em andamento (etapa 12 feita em 10/12/2026, aguardando revisão do PR). **Próxima: etapa 10** (testes do Paulo; aguardando ele). Antes de começar, marcar [EM ANDAMENTO] e anotar aqui os arquivos mexidos.
+- Nenhuma etapa em andamento (etapa 13 feita em 10/12/2026, aguardando revisão do PR). **Próxima: etapa 10** (testes do Paulo; aguardando ele). Antes de começar, marcar [EM ANDAMENTO] e anotar aqui os arquivos mexidos.
 
 ## Foco do MVP (09/12/2026)
 

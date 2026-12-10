@@ -30,8 +30,10 @@ Como usar: (1) no começo da sessão, achar a primeira etapa que não está [FEI
 
 | 13 | Página própria de Planos com FAQ comercial (`/planos`) | [FEITA 10/12/2026] | Comparação Grátis × Criador × Estúdio (em breve), alternância mensal/anual do Criador, tabela de comparação e FAQ só com fatos dos Termos/código (Pix/cartão, cancelamento, reembolso de 7 dias, uso comercial com licença da voz, privacidade no navegador). Preços e contagens de `lib/brand.ts`. Links do menu, rodapé, home e paywall apontam para `/planos`; a seção e a âncora `#planos` da home continuam. Arquivos: `app/planos/page.tsx`, `components/PlanosCards.tsx`, `components/PlanCtas.tsx`, `components/PlanGate.tsx`, `components/SiteHeader.tsx`, `components/SiteFooter.tsx`, `app/page.tsx`, `app/refino.css`. Como testar: abrir `/planos`, alternar mensal/anual e abrir o FAQ. Sobrou: revisão e merge do PR pelo Paulo; decidir prazo de resposta do suporte e limite de caracteres do grátis, se quiser publicar esses números |
 
+| 14 | Limpeza da home: e-book compacto e livro de colorir fora da home | [FEITA 10/12/2026] | Pedido do Paulo ao ver o preview: os dois blocos grandes estavam embolados e competindo. Meu e-book virou bloco secundário compacto depois das ferramentas (`components/EbookCta.tsx`, estilos `.sa-ebook` em `app/sauim.css`); o livro de colorir saiu da home e continua no menu Mais, no rodapé e em `/ferramentas` (`/colorir` intacta). Como testar: home, rolar até depois das ferramentas; conferir menu Mais e rodapé. Sobrou: revisão e merge do PR pelo Paulo |
+
 **Detalhes da etapa em andamento**
-- Nenhuma etapa em andamento (etapa 13 feita em 10/12/2026, aguardando revisão do PR). **Próxima: etapa 10** (testes do Paulo; aguardando ele). Antes de começar, marcar [EM ANDAMENTO] e anotar aqui os arquivos mexidos.
+- Nenhuma etapa em andamento (etapas 13 e 14 feitas em 10/12/2026, aguardando revisão do PR). **Próxima: etapa 10** (testes do Paulo; aguardando ele). Antes de começar, marcar [EM ANDAMENTO] e anotar aqui os arquivos mexidos.
 
 ## Foco do MVP (09/12/2026)
 

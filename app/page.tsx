@@ -1,4 +1,3 @@
-import ColorirCta from "@/components/ColorirCta";
 import Portas from "@/components/Portas";
 import Continuar from "@/components/Continuar";
 import Novidades from "@/components/Novidades";
@@ -63,10 +62,6 @@ export default function Home() {
 
       <Novidades />
 
-      <div className="wrap"><EbookCta /></div>
-
-      <div className="wrap"><ColorirCta /></div>
-
       <section id="fluxo" className="sa-sec">
         <div className="wrap">
           <p className="sa-eyebrow">Como funciona</p>
@@ -112,6 +107,8 @@ export default function Home() {
           <Arsenal />
         </div>
       </section>
+
+      <div className="wrap"><EbookCta /></div>
 
       <section className="sa-sec">
         <div className="wrap sa-split">

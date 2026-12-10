@@ -10,6 +10,7 @@ import {
   type Candidatura,
 } from "@/lib/primeirosCriadores";
 import { LEGAL } from "@/lib/legal";
+import { medir } from "@/lib/medicao";
 
 const VAZIA: Candidatura = {
   nome: "",
@@ -74,8 +75,10 @@ export default function PrimeirosCriadoresForm() {
         body: JSON.stringify({ ...form, site: isca }),
       });
       if (!res.ok) throw new Error("envio recusado");
+      medir("candidatura_enviada");
       setEnviada(true);
     } catch {
+      medir("candidatura_falha_envio");
       // Sem confirmação do servidor, não fingimos sucesso: mostramos o
       // caminho do e-mail pronto para a candidatura não se perder.
       setFalhaEnvio("Não conseguimos enviar por aqui agora. Sua candidatura não se perdeu: envie pelo seu e-mail usando um dos botões abaixo.");

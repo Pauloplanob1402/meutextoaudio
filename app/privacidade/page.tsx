@@ -17,6 +17,7 @@ const TOC_ALL = [
   { id: "pagamento", title: "Pagamentos" },
   { id: "bases", title: "Para que usamos os dados" },
   { id: "terceiros", title: "Com quem compartilhamos" },
+  { id: "medicao", title: "Medição de uso do site" },
   { id: "cookies", title: "Cookies e armazenamento no navegador" },
   { id: "prazo", title: "Por quanto tempo guardamos" },
   { id: "direitos", title: "Seus direitos" },
@@ -35,7 +36,7 @@ export default function Privacidade() {
         <ul>
           <li>O seu texto vira áudio no seu navegador{RECURSOS.historicoNaNuvem ? ". Ele só vai para o nosso servidor se você escolher salvá-lo no histórico do plano Criador." : " e não vai para o nosso servidor."}</li>
           <li>Só guardamos o que é preciso para a sua conta e para a assinatura do plano Criador.</li>
-          <li>Não vendemos os seus dados e não usamos anúncios nem ferramentas de análise de audiência.</li>
+          <li>Não vendemos os seus dados e não usamos anúncios. Medimos o uso do site de forma agregada, sem cookies de análise e sem coletar o seu texto (veja “Medição de uso do site”).</li>
           <li>Você pode pedir acesso, correção ou exclusão dos seus dados quando quiser, escrevendo para <Email />.</li>
         </ul>
       </Resumo>
@@ -88,6 +89,7 @@ export default function Privacidade() {
           <li>Criar e manter a sua conta e entregar o plano Criador. <span className="count">Justificativa: execução do contrato.</span></li>
           <li>Cobrar a assinatura e cumprir obrigações legais, como as fiscais. <span className="count">Justificativa: execução do contrato e cumprimento de obrigação legal.</span></li>
           <li>Manter o site seguro e evitar abusos. <span className="count">Justificativa: legítimo interesse.</span></li>
+          <li>Medir o uso do site de forma agregada, para melhorar o Sauim. <span className="count">Justificativa: legítimo interesse.</span></li>
           <li>Responder aos seus pedidos e dúvidas, inclusive sobre os seus dados. <span className="count">Justificativa: atendimento a pedido seu.</span></li>
         </ul>
         <p>Não usamos os seus dados para publicidade e não os vendemos.</p>
@@ -111,8 +113,13 @@ export default function Privacidade() {
         <p>Também podemos compartilhar dados quando a lei ou uma ordem judicial exigir. Alguns desses serviços podem tratar dados em outros países.</p>
       </Sec>
 
+      <Sec id="medicao" n={++n} title="Medição de uso do site">
+        <p>Para saber o que funciona e o que precisa melhorar, usamos o <b>Vercel Web Analytics</b>, da empresa que hospeda o site. Ele conta, de forma agregada, quantas pessoas visitam cada página e quantas fazem algumas ações importantes, como clicar para começar grátis, gerar um áudio, ver os planos ou enviar a candidatura de primeiros criadores.</p>
+        <p>Essa medição <b>não usa cookies</b> e <b>não coleta o seu texto</b>: o roteiro que você cola continua sendo convertido em áudio dentro do seu navegador e nunca é enviado para a medição. Também não enviamos para ela o seu nome, e-mail, canal ou qualquer dado pessoal, e não usamos essa medição para publicidade.</p>
+      </Sec>
+
       <Sec id="cookies" n={++n} title="Cookies e armazenamento no navegador">
-        <p>Usamos só o necessário: cookies de sessão do login, que mantêm você conectado depois de entrar (só existem se você tiver conta), e o armazenamento local do navegador descrito acima. Não usamos cookies de publicidade nem de análise de audiência.</p>
+        <p>Usamos só o necessário: cookies de sessão do login, que mantêm você conectado depois de entrar (só existem se você tiver conta), e o armazenamento local do navegador descrito acima. Não usamos cookies de publicidade. A medição de uso descrita acima não usa cookies.</p>
       </Sec>
 
       <Sec id="prazo" n={++n} title="Por quanto tempo guardamos">

@@ -1,8 +1,9 @@
 "use client";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { GROUPS, MAIN_TOOLS, EXTRA_TOOLS, type ToolInfo } from "@/lib/tools";
 import { STAGES, stageCount } from "@/lib/brand";
+import { medir } from "@/lib/medicao";
 
 // Catálogo de /ferramentas com busca e filtro "Grátis" no navegador.
 // As contagens exibidas são as do que está na tela: sem conta para o visitante fazer.
@@ -24,6 +25,7 @@ const TEXTO_EM_AUDIO: Item = {
 export default function CatalogoFerramentas() {
   const [busca, setBusca] = useState("");
   const [soGratis, setSoGratis] = useState(false);
+  const buscaMedida = useRef(false);
   const q = norm(busca.trim());
 
   const combina = (t: ToolInfo) =>
@@ -47,7 +49,14 @@ export default function CatalogoFerramentas() {
           <input
             type="search"
             value={busca}
-            onChange={(e) => setBusca(e.target.value)}
+            onChange={(e) => {
+              setBusca(e.target.value);
+              // Mede só que a busca foi usada, nunca o texto buscado.
+              if (!buscaMedida.current && e.target.value.trim()) {
+                buscaMedida.current = true;
+                medir("busca_ferramentas_usada");
+              }
+            }}
             placeholder="Ex.: título, legenda, miniatura…"
           />
         </label>
@@ -55,7 +64,10 @@ export default function CatalogoFerramentas() {
           type="button"
           className={"chip cat-gratis" + (soGratis ? " on" : "")}
           aria-pressed={soGratis}
-          onClick={() => setSoGratis((v) => !v)}
+          onClick={() => {
+            if (!soGratis) medir("filtro_gratuitas_usado");
+            setSoGratis((v) => !v);
+          }}
         >
           Só as gratuitas
         </button>

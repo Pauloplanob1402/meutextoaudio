@@ -3,7 +3,7 @@ import Continuar from "@/components/Continuar";
 import Novidades from "@/components/Novidades";
 import EbookCta from "@/components/EbookCta";
 import PrimeirosCriadoresCta from "@/components/PrimeirosCriadoresCta";
-import { FreeCardCta, ProAnnualCta, ProCardCta } from "@/components/PlanCtas";
+import { FreeCardCta, HeroCta, ProAnnualCta, ProCardCta } from "@/components/PlanCtas";
 import Link from "next/link";
 import ToolSlot from "@/components/ToolSlot";
 import Arsenal from "@/components/Arsenal";
@@ -41,7 +41,7 @@ export default function Home() {
           <h1 id="sa-h1">Comece pequeno. <span>Cresça gigante.</span></h1>
           <p className="sa-sub">Do primeiro vídeo ao canal no ar, sem se perder: receba roteiro, título, narração e plano da semana em um só lugar.</p>
           <div className="sa-actions">
-            <a className="btn go" href="#texto-audio">Gerar narração grátis</a>
+            <HeroCta origem="hero" />
             <Link className="btn ghost" href="/planos">Ver planos</Link>
           </div>
           <ul className="sa-proof">
@@ -242,7 +242,7 @@ export default function Home() {
         <div className="wrap">
           <h2>Seu próximo vídeo começa aqui.</h2>
           <p>Comece grátis agora ou libere todas as vozes e ferramentas por {brl(price)}/mês{billing && ANNUAL.saving > 0 ? `, ou ${brl(ANNUAL.price)} no ano (${ANNUAL.freeLabel ?? "com desconto"})` : ""}.</p>
-          <a className="btn go" href="#texto-audio">Gerar narração grátis</a>
+          <HeroCta origem="final" />
         </div>
       </section>
 

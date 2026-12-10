@@ -6,6 +6,7 @@ import PrimeirosCriadoresCta from "@/components/PrimeirosCriadoresCta";
 import { FreeCardCta, HeroCta, ProAnnualCta, ProCardCta } from "@/components/PlanCtas";
 import Link from "next/link";
 import ToolSlot from "@/components/ToolSlot";
+import AmostraVoz from "@/components/AmostraVoz";
 import Arsenal from "@/components/Arsenal";
 import Mascote from "@/components/Mascote";
 import SiteHeader from "@/components/SiteHeader";
@@ -52,6 +53,8 @@ export default function Home() {
           <Mascote variante="home" />
         </div>
       </section>
+
+      <div className="wrap"><AmostraVoz origem="home" /></div>
 
       <div className="wrap" id="texto-audio"><ToolSlot /></div>
 

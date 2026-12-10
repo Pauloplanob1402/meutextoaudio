@@ -250,3 +250,10 @@
 .pl-periodo-label span{font-weight:400;color:var(--mute)}
 .sa-hero{padding-top:20px}
 .sa-actions{margin-top:22px}
+
+/* Amostra de voz pré-gravada (prova do produto, sem baixar o modelo) */
+.amostra-voz{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin:22px auto 0;padding:18px 20px;border:1px solid var(--line,#e3e3ee);border-radius:18px;background:var(--card,#fff);max-width:880px;text-align:left}
+.amostra-voz>div{flex:1 1 280px;display:flex;flex-direction:column;gap:4px}
+.amostra-voz b{font-size:17px}
+.amostra-voz span{color:var(--mute);font-size:15px;line-height:1.45}
+.amostra-voz audio{flex:0 1 320px;width:100%;min-width:240px}

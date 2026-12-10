@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Shell from "@/components/Shell";
 import PrimeirosCriadoresForm from "@/components/PrimeirosCriadoresForm";
+import AmostraVoz from "@/components/AmostraVoz";
 import { CONDICAO_FUNDADOR, PRIMEIROS_CRIADORES } from "@/lib/primeirosCriadores";
 import { LEGAL } from "@/lib/legal";
 
@@ -49,6 +50,8 @@ export default function PrimeirosCriadores() {
             Quem for escolhido recebe a liberação do plano Criador depois da conversa inicial.
           </p>
         </section>
+
+        <AmostraVoz origem="primeiros-criadores" />
 
         <section className="cx-sec" aria-labelledby="pc-depois">
           <h2 id="pc-depois">O que acontece depois da candidatura</h2>

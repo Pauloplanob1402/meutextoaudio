@@ -6,7 +6,13 @@ import { LEGAL } from "@/lib/legal";
 export const PRIMEIROS_CRIADORES = {
   vagas: 10,
   diasGratis: 60,
+  // Proposta para o Paulo aprovar no merge do PR de polimento do front.
+  prazoResposta: "até 2 dias úteis",
 } as const;
+
+// Sem valor inventado: a condição é combinada antes do fim dos 60 dias.
+export const CONDICAO_FUNDADOR =
+  "uma condição especial para continuar no plano Criador depois dos 60 dias, definida e comunicada antes do fim do período, sem surpresa e sem obrigação de continuar";
 
 export const TAMANHOS_CANAL = [
   "Ainda não publiquei",

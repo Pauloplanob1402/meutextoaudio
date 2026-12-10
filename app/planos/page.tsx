@@ -19,13 +19,20 @@ export default function Planos() {
   return (
     <Shell>
       <div className="tp cx">
-        <section className="cx-hero">
-          <span className="cx-tag">Planos</span>
-          <h1>Comece grátis. Cresça no seu ritmo.</h1>
-          <p className="lead">
-            São {TOTAL} ferramentas e a narração é gerada no seu navegador, sem créditos de áudio.
-            O plano Criador libera as demais vozes e todas as ferramentas.
-          </p>
+        <section className="cx-hero pl-hero">
+          <div>
+            <span className="cx-tag">Planos</span>
+            <h1>Comece grátis. Cresça no seu ritmo.</h1>
+            <p className="lead">
+              São {TOTAL} ferramentas e a narração é gerada no seu navegador, sem créditos de áudio.
+              O plano Criador libera as demais vozes e todas as ferramentas.
+            </p>
+          </div>
+          <aside className="pl-resumo" aria-label="Resumo dos planos">
+            <p><b>Grátis</b><span>R$ 0, sem cadastro</span></p>
+            <p><b>Criador</b><span>{brl(PRICE.criador)}/mês ou {brl(ANNUAL.price)}/ano</span></p>
+            <p><b>Estúdio</b><span>Em breve, sem data prometida</span></p>
+          </aside>
         </section>
 
         <section className="cx-sec" aria-label="Planos do Sauim">

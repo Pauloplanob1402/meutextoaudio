@@ -1,6 +1,7 @@
 "use client";
 import { useRef, useState } from "react";
 import {
+  PRIMEIROS_CRIADORES,
   TAMANHOS_CANAL,
   candidaturaGmail,
   candidaturaMailto,
@@ -37,26 +38,51 @@ function validar(c: Candidatura): string[] {
   return erros;
 }
 
-// Candidatura sem backend, no mesmo padrão de /talentos: o formulário prepara
-// um e-mail pronto e a pessoa escolhe como enviar. Nada é guardado no site.
+// A candidatura é enviada para contato@sauim.com.br pela rota
+// /api/primeiros-criadores (mesmo serviço de e-mail do site). Se o envio
+// falhar, a pessoa ainda pode mandar pelo próprio e-mail, Gmail, Outlook
+// ou copiando o texto. Nada é guardado em banco.
 export default function PrimeirosCriadoresForm() {
   const [form, setForm] = useState<Candidatura>(VAZIA);
   const [erros, setErros] = useState<string[]>([]);
   const [pronta, setPronta] = useState(false);
+  const [enviando, setEnviando] = useState(false);
+  const [enviada, setEnviada] = useState(false);
+  const [falhaEnvio, setFalhaEnvio] = useState("");
+  const [isca, setIsca] = useState("");
   const [copiado, setCopiado] = useState<"" | "ok" | "erro">("");
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   function mudar<K extends keyof Candidatura>(campo: K, valor: Candidatura[K]) {
     setForm((f) => ({ ...f, [campo]: valor }));
     setPronta(false);
+    setFalhaEnvio("");
     setCopiado("");
   }
 
-  function preparar(e: React.FormEvent) {
+  async function enviar(e: React.FormEvent) {
     e.preventDefault();
     const lista = validar(form);
     setErros(lista);
-    setPronta(lista.length === 0);
+    if (lista.length > 0) return;
+    setEnviando(true);
+    setFalhaEnvio("");
+    try {
+      const res = await fetch("/api/primeiros-criadores", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ ...form, site: isca }),
+      });
+      if (!res.ok) throw new Error("envio recusado");
+      setEnviada(true);
+    } catch {
+      // Sem confirmação do servidor, não fingimos sucesso: mostramos o
+      // caminho do e-mail pronto para a candidatura não se perder.
+      setFalhaEnvio("Não conseguimos enviar por aqui agora. Sua candidatura não se perdeu: envie pelo seu e-mail usando um dos botões abaixo.");
+      setPronta(true);
+    } finally {
+      setEnviando(false);
+    }
   }
 
   async function copiar() {
@@ -75,8 +101,20 @@ export default function PrimeirosCriadoresForm() {
     timer.current = setTimeout(() => setCopiado(""), 9000);
   }
 
+  if (enviada) {
+    return (
+      <div className="pc-enviar" role="status" aria-live="polite" style={{ marginTop: 16 }}>
+        <p><b>Candidatura enviada, {form.nome.trim().split(" ")[0]}!</b> Ela chegou para <b>{LEGAL.email}</b>.</p>
+        <p>A Equipe Sauim lê cada candidatura pessoalmente e responde {PRIMEIROS_CRIADORES.prazoResposta}. Se você for uma das {PRIMEIROS_CRIADORES.vagas} pessoas escolhidas, combinamos uma conversa curta e liberamos o plano Criador por {PRIMEIROS_CRIADORES.diasGratis} dias.</p>
+      </div>
+    );
+  }
+
   return (
-    <form className="cx-form pc-form" onSubmit={preparar} noValidate>
+    <form className="cx-form pc-form" onSubmit={enviar} noValidate>
+      <div aria-hidden="true" style={{ position: "absolute", left: -9999, width: 1, height: 1, overflow: "hidden" }}>
+        <label>Não preencha<input tabIndex={-1} autoComplete="off" value={isca} onChange={(e) => setIsca(e.target.value)} /></label>
+      </div>
       <div className="field">
         <label htmlFor="pc-nome">Seu nome</label>
         <input id="pc-nome" className="pc-input" autoComplete="name" value={form.nome}
@@ -125,10 +163,15 @@ export default function PrimeirosCriadoresForm() {
       )}
 
       {!pronta ? (
-        <button className="btn go pc-submit" type="submit">Preparar minha candidatura</button>
+        <>
+          <button className="btn go pc-submit" type="submit" disabled={enviando}>
+            {enviando ? "Enviando…" : "Enviar minha candidatura"}
+          </button>
+          <p className="count">Ao enviar, sua candidatura chega por e-mail para <b>{LEGAL.email}</b> e a Equipe Sauim responde {PRIMEIROS_CRIADORES.prazoResposta}.</p>
+        </>
       ) : (
         <div className="pc-enviar" role="status" aria-live="polite">
-          <p><b>Pronto, {form.nome.trim().split(" ")[0]}!</b> Sua candidatura está preparada. Escolha como enviar para <b>{LEGAL.email}</b> — ela só chega quando você enviar o e-mail.</p>
+          <p><b>Quase lá, {form.nome.trim().split(" ")[0]}!</b> {falhaEnvio} Ela só chega quando você enviar o e-mail para <b>{LEGAL.email}</b>.</p>
           <div className="help-send">
             <a className="btn go" href={candidaturaMailto(form)}>Enviar pelo meu e-mail</a>
             <div className="help-alt" role="group" aria-label="Outras formas de enviar">
@@ -141,12 +184,12 @@ export default function PrimeirosCriadoresForm() {
                 ? <>Copiado! Cole em um e-mail para <b>{LEGAL.email}</b> e envie.</>
                 : copiado === "erro"
                   ? <>Não deu para copiar. Escreva para <b>{LEGAL.email}</b> contando os dados acima.</>
-                  : <>Depois do envio, o fundador lê e responde pessoalmente.</>}
+                  : <>Depois do envio, a Equipe Sauim lê e responde {PRIMEIROS_CRIADORES.prazoResposta}.</>}
             </p>
           </div>
         </div>
       )}
-      <p className="count">Nada fica guardado neste site: o formulário só prepara o e-mail para você enviar.</p>
+      <p className="count">Seus dados vão só para a caixa de entrada do Sauim, para responder a esta candidatura. Nada é publicado sem a sua permissão.</p>
     </form>
   );
 }

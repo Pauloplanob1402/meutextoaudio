@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import { useAuth } from "@/lib/usePlan";
 import { loginHref } from "./PlanCtas";
+import { PRIMEIROS_CRIADORES } from "@/lib/primeirosCriadores";
 
 // Mostra a ferramenta só para quem tem o plano Criador. Quem não tem vê um aviso com o caminho para assinar.
 // A trava é feita na tela (as ferramentas rodam no navegador), como nas vozes do Texto em áudio.
@@ -22,6 +23,9 @@ export default function PlanGate({ children, priceLabel }: { children: ReactNode
           <a className="btn go" href={loginHref(path)}>Entrar ou criar conta</a>
           <a className="btn ghost" href="/planos">Ver os planos</a>
         </p>
+        <p className="note" style={{ marginTop: 16 }}>
+          Estamos procurando os <a href="/primeiros-criadores">primeiros criadores</a> do Sauim: quem for escolhido usa o plano Criador grátis por {PRIMEIROS_CRIADORES.diasGratis} dias.
+        </p>
       </div>
     );
   }
@@ -32,6 +36,9 @@ export default function PlanGate({ children, priceLabel }: { children: ReactNode
       <p style={{ marginTop: 20, display: "flex", gap: 10, justifyContent: "center", flexWrap: "wrap" }}>
         <a className="btn go" href="/conta">Assinar o plano Criador</a>
         <a className="btn ghost" href="/planos">Ver os planos</a>
+      </p>
+      <p className="note" style={{ marginTop: 16 }}>
+        Ou candidate-se a uma das {PRIMEIROS_CRIADORES.vagas} vagas de <a href="/primeiros-criadores">primeiros criadores</a>: quem for escolhido usa o Criador grátis por {PRIMEIROS_CRIADORES.diasGratis} dias.
       </p>
     </div>
   );

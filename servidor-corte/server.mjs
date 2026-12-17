@@ -29,7 +29,7 @@ const run = (args) => new Promise((ok, fail) => {
 
 createServer(async (req, res) => {
   res.setHeader("Access-Control-Allow-Origin", SITE_ORIGIN);
-  res.setHeader("Access-Control-Allow-Headers", "Authorization, Content-Type");
+  res.setHeader("Access-Control-Allow-Headers", "Authorization, Content-Type, ngrok-skip-browser-warning");
   if (req.method === "OPTIONS") return res.writeHead(204).end();
   const send = (code, error) => res.writeHead(code, { "Content-Type": "application/json" }).end(JSON.stringify({ error }));
   if (req.method !== "POST" || req.url !== "/cortar") return send(404, "Não encontrado.");

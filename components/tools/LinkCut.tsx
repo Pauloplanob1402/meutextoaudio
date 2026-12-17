@@ -28,7 +28,7 @@ export default function LinkCut() {
       if (!pass.ok) throw new Error(p.error);
       const r = await fetch(`${p.url}/cortar`, {
         method: "POST",
-        headers: { Authorization: `Bearer ${p.token}`, "Content-Type": "application/json" },
+        headers: { Authorization: `Bearer ${p.token}`, "Content-Type": "application/json", "ngrok-skip-browser-warning": "1" },
         body: JSON.stringify({ url: url.trim(), start, end, audio }),
       });
       if (!r.ok) throw new Error((await r.json()).error);

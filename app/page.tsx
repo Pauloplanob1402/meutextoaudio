@@ -86,7 +86,7 @@ export default function Home() {
         <div className="wrap">
           <p className="sa-eyebrow">{MAINS} ferramentas principais + {EXTRAS} extras</p>
           <h2>Ferramentas para cada etapa do vídeo.</h2>
-          <p className="sa-lead">São {TOTAL} ferramentas no total: {MAINS} principais e {EXTRAS} extras. {FREE_TOTAL} são gratuitas — Texto em áudio, Destravar, Ideias de vídeo, Gerador de títulos e Checklist de lançamento. As demais fazem parte do plano Criador. Tudo roda no seu navegador, sem enviar seus arquivos.</p>
+          <p className="sa-lead">São {TOTAL} ferramentas no total: {MAINS} principais e {EXTRAS} extras. {FREE_TOTAL} são gratuitas — Texto em áudio, Destravar, Ideias de vídeo, Gerador de títulos, Checklist de lançamento e Planejador de Cortes por Link. As demais fazem parte do plano Criador. Tudo roda no seu navegador, sem enviar seus arquivos.</p>
           <div className="sa-mains">
           <a className="sa-main" href="#texto-audio">
             <div>

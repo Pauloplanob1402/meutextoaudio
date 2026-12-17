@@ -20,18 +20,19 @@ const supabaseWs = supabaseHost.replace(/^https:/, "wss:");
 // A voz (Piper) baixa o motor do cdnjs/jsDelivr e a voz do Hugging Face, a menos que você use `npm run self-host`.
 // A ferramenta "Minha voz (beta)" sempre baixa o motor (jsDelivr) e o modelo (Hugging Face), mesmo com a hospedagem própria ligada.
 const voiceCdn = selfHost ? ["https://cdn.jsdelivr.net"] : ["https://cdnjs.cloudflare.com", "https://cdn.jsdelivr.net"];
+const youtubeApi = ["https://www.youtube.com"]; // player oficial do Planejador de Cortes por Link
 const voiceData = ["https://huggingface.co", "https://*.huggingface.co", "https://*.hf.co"];
 
 const csp = [
   "default-src 'self'",
   // 'unsafe-inline' é necessário para o Next.js (scripts de hidratação) sem trocar o site para renderização dinâmica.
-  `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'${isProd ? "" : " 'unsafe-eval'"} ${[...voiceCdn, ...turnstile].join(" ")}`.trim(),
+  `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'${isProd ? "" : " 'unsafe-eval'"} ${[...voiceCdn, ...youtubeApi, ...turnstile].join(" ")}`.trim(),
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' https://fonts.gstatic.com data:",
   "img-src 'self' data: blob:",
   "media-src 'self' blob: data:",
   `connect-src 'self' ${supabaseHost} ${supabaseWs} ${[...voiceCdn, ...voiceData, ...turnstile].join(" ")}`.trim(),
-  ...(turnstile.length ? [`frame-src ${turnstile.join(" ")}`] : []),
+  `frame-src https://www.youtube-nocookie.com https://www.youtube.com${turnstile.length ? " " + turnstile.join(" ") : ""}`,
   "worker-src 'self' blob:",
   "object-src 'none'",
   "base-uri 'self'",

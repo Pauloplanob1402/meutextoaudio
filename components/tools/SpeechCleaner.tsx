@@ -62,7 +62,7 @@ export default function SpeechCleaner() {
           )}
         </>
       )}
-      <p className="note">Confira o resultado antes de gerar o áudio. O gênero dos números (uma, duas) é ajustado para as palavras mais comuns, como horas, semanas e pessoas, mas outras palavras podem escapar. O texto não sai do seu aparelho.</p>
+      <p className="note">Confira o resultado antes de gerar o áudio. O gênero dos números (uma, duas) é ajustado para as palavras mais comuns, como horas, semanas e pessoas, mas outras palavras podem escapar.</p>
       </div>
   );
 }

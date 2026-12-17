@@ -220,7 +220,7 @@ export default function AudioJoin() {
         </div>
       )}
 
-      <p className="note">Tudo acontece no seu aparelho: os arquivos não são enviados a nenhum servidor. Junte só músicas e áudios que você tem o direito de usar: a responsabilidade pelo uso é de quem publica.</p>
+      <p className="note">Junte só músicas e áudios que você tem o direito de usar: a responsabilidade pelo uso é de quem publica.</p>
     </div>
   );
 }

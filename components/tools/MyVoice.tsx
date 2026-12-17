@@ -272,7 +272,7 @@ export default function MyVoice() {
         </div>
       )}
 
-      <p className="note">Tudo acontece no seu aparelho: a gravação e o texto não são enviados a servidor nenhum. Na primeira vez, o navegador baixa o modelo de voz do Hugging Face. O modelo é o Pocket TTS, © Kyutai, licença CC BY 4.0, que proíbe clonar uma voz sem o consentimento de quem fala. Não apresente o áudio gerado como se fosse uma gravação real de outra pessoa.</p>
+      <p className="note">Na primeira vez, o navegador baixa o modelo de voz do Hugging Face. O modelo é o Pocket TTS, © Kyutai, licença CC BY 4.0, que proíbe clonar uma voz sem o consentimento de quem fala. Não apresente o áudio gerado como se fosse uma gravação real de outra pessoa.</p>
     </div>
   );
 }

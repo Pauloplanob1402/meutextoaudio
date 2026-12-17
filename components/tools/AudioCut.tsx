@@ -148,7 +148,7 @@ export default function AudioCut() {
           <button className="btn go" type="button" onClick={() => input.current?.click()} disabled={busy}>Escolher arquivo</button>
           <input ref={input} type="file" accept="video/*,audio/*,.mp4,.mov,.webm,.mkv,.mp3,.wav,.m4a" hidden onChange={(e) => { const f = e.target.files?.[0]; if (f) load(f); e.target.value = ""; }} />
         </div>
-        <span className="count">Ou arraste o arquivo para cá. Até {MAX_FILE_MB} MB e {MAX_MINUTES_DECODE} minutos. O arquivo não sai do seu aparelho.</span>
+        <span className="count">Ou arraste o arquivo para cá. Até {MAX_FILE_MB} MB e {MAX_MINUTES_DECODE} minutos.</span>
       </div>
 
       <p className="status" role="status" aria-live="polite">{msg}</p>

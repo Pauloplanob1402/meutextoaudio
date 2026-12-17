@@ -122,7 +122,7 @@ export default function VideoReview() {
           </ul>
         </div>
       )}
-      <p className="note">As faixas (por exemplo, taxa de cliques acima de 4,5% e retenção acima de 40% como “bom”) são aproximadas e variam por nicho e tamanho do canal. Use para comparar os seus vídeos entre si, não com os dos outros. Os números não saem do seu aparelho.</p>
+      <p className="note">As faixas (por exemplo, taxa de cliques acima de 4,5% e retenção acima de 40% como “bom”) são aproximadas e variam por nicho e tamanho do canal. Use para comparar os seus vídeos entre si, não com os dos outros.</p>
     </div>
   );
 }

@@ -55,7 +55,7 @@ export default function SubtitleConverter() {
           </div>
         </>
       )}
-      <p className="note">Tudo acontece no seu aparelho: o arquivo não é enviado a lugar nenhum. O YouTube aceita .srt e .vtt. No texto puro, as marcações de formatação saem.</p>
+      <p className="note">O YouTube aceita .srt e .vtt. No texto puro, as marcações de formatação saem.</p>
     </div>
   );
 }

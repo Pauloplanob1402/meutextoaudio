@@ -5,7 +5,7 @@ import { EXTRAS, FREE_TOTAL, MAINS, TOTAL } from "@/lib/brand";
 
 export const metadata: Metadata = {
   title: "Ferramentas para criadores de YouTube · Sauim",
-  description: "Texto em áudio, gerador de capítulos e legendas, thumbnail pronta e mais. Direto no navegador, sem enviar seus arquivos.",
+  description: "Texto em áudio, gerador de capítulos e legendas, thumbnail pronta e mais. Direto no navegador.",
 };
 
 export default function Ferramentas() {

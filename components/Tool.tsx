@@ -395,7 +395,7 @@ export default function Tool() {
     <section className="stage" aria-labelledby="h">
       <p className="sa-eyebrow">Ferramenta principal</p>
       <h2 id="h">Texto em Áudio</h2>
-      <p className="lead">Cole o roteiro, gere a narração e baixe em MP3 ou WAV. O seu texto não sai do seu aparelho.</p>
+      <p className="lead">Cole o roteiro, gere a narração e baixe em MP3 ou WAV.</p>
 
       <ol className="path" aria-label="Passo a passo">
         {["Cole seu texto", "Gere o áudio", "Ouça e baixe"].map((t, i) => (

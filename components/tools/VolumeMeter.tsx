@@ -171,7 +171,7 @@ export default function VolumeMeter() {
         </div>
       )}
 
-      <p className="note">Tudo acontece no seu aparelho: o áudio não é enviado a nenhum servidor. A medição segue o padrão usado pelas plataformas (ITU-R BS.1770). Se o MP3 final mudar 0,1 ou 0,2 dB, é normal: é a compressão.</p>
+      <p className="note">A medição segue o padrão usado pelas plataformas (ITU-R BS.1770). Se o MP3 final mudar 0,1 ou 0,2 dB, é normal: é a compressão.</p>
     </div>
   );
 }

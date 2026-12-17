@@ -123,10 +123,6 @@ export default function Planos() {
               <p>Você pode desistir em até 7 dias corridos, contados da contratação, e pedir o reembolso integral do valor pago. Escreva para <a href={`mailto:${LEGAL.email}`}>{LEGAL.email}</a> usando o e-mail da sua conta.</p>
             </details>
             <details>
-              <summary>Meu texto é enviado para algum servidor?</summary>
-              <p>Não. A voz é carregada no seu navegador e o áudio é gerado ali mesmo: o seu texto não sai do seu aparelho, em nenhum plano. Os detalhes estão na <Link href="/privacidade">Política de Privacidade</Link>.</p>
-            </details>
-            <details>
               <summary>Posso usar o áudio em vídeos monetizados ou projetos comerciais?</summary>
               <p>Você pode usar o Sauim para fins pessoais ou profissionais, dentro da lei. O áudio é criado por uma voz sintética de código aberto, e a licença da voz usada também vale para o uso que você fizer do áudio: se o projeto é comercial, confira a licença da voz antes, como explicam os <Link href="/termos">Termos de Uso</Link>.</p>
             </details>

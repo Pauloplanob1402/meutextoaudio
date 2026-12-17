@@ -48,7 +48,6 @@ export default function Home() {
           <ul className="sa-proof">
             <li>Grátis para começar</li>
             <li>Sem cadastro e sem cartão</li>
-            <li>Seu texto não sai do seu aparelho</li>
           </ul>
           <Mascote variante="home" />
         </div>
@@ -86,7 +85,7 @@ export default function Home() {
         <div className="wrap">
           <p className="sa-eyebrow">{MAINS} ferramentas principais + {EXTRAS} extras</p>
           <h2>Ferramentas para cada etapa do vídeo.</h2>
-          <p className="sa-lead">São {TOTAL} ferramentas no total: {MAINS} principais e {EXTRAS} extras. {FREE_TOTAL} são gratuitas — Texto em áudio, Destravar, Ideias de vídeo, Gerador de títulos, Checklist de lançamento e Planejador de Cortes por Link. As demais fazem parte do plano Criador. Tudo roda no seu navegador, sem enviar seus arquivos.</p>
+          <p className="sa-lead">São {TOTAL} ferramentas no total: {MAINS} principais e {EXTRAS} extras. {FREE_TOTAL} são gratuitas — Texto em áudio, Destravar, Ideias de vídeo, Gerador de títulos, Checklist de lançamento e Planejador de Cortes por Link. As demais fazem parte do plano Criador.</p>
           <div className="sa-mains">
           <a className="sa-main" href="#texto-audio">
             <div>
@@ -228,11 +227,10 @@ export default function Home() {
         <div className="wrap">
           <h2>Perguntas frequentes</h2>
           <div className="faq">
-            <details><summary>Meu texto é enviado para algum servidor?</summary><p>Não. A voz é carregada no seu navegador e o áudio é gerado ali mesmo. O seu texto não sai do seu aparelho.</p></details>
             <details><summary>Por que a primeira geração demora mais?</summary><p>Na primeira vez que você usa uma voz, o navegador baixa o modelo dela (cerca de 60 MB nas vozes rápidas e 90 MB nas vozes mais elaboradas) e o mantém salvo. Depois disso, o carregamento é imediato.</p></details>
             <details><summary>Como coloco pausas na narração?</summary><p>Escreva [PAUSA 0.5s] (ou [PAUSA - 3 segundos]) onde quiser o silêncio. O botão “Inserir pausa de 2 segundos” faz isso por você.</p></details>
             <details><summary>Quais vozes estão disponíveis?</summary><p>Há {VOICES.length} vozes em português. {voiceNames("free")} são gratuitas e {voiceNames("pro")} fazem parte do plano Criador. Dora, Alex e Santa são vozes mais elaboradas, com geração mais lenta.</p></details>
-            <details><summary>Como é a qualidade da voz?</summary><p>São vozes sintéticas que rodam no seu aparelho, sem créditos e sem enviar o seu texto. Servem muito bem para rascunhos, vídeos simples e para testar o ritmo do roteiro. Para uma voz ultra-realista, um serviço especializado em voz soará mais humano; o Sauim continua ajudando com o roteiro, o título e a publicação.</p></details>
+            <details><summary>Como é a qualidade da voz?</summary><p>São vozes sintéticas sem créditos. Servem muito bem para rascunhos, vídeos simples e para testar o ritmo do roteiro. Para uma voz ultra-realista, um serviço especializado em voz soará mais humano; o Sauim continua ajudando com o roteiro, o título e a publicação.</p></details>
             {billing && ANNUAL.saving > 0 && (
               <details><summary>Posso cancelar o plano anual?</summary><p>Pode. Ao cancelar a renovação, você continua com o plano Criador até o fim do período que já pagou e não é cobrado de novo. O plano anual no Pix não renova sozinho: ele termina na data indicada na sua conta.</p></details>
             )}

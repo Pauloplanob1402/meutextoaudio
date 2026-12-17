@@ -26,12 +26,12 @@ const voiceData = ["https://huggingface.co", "https://*.huggingface.co", "https:
 const csp = [
   "default-src 'self'",
   // 'unsafe-inline' é necessário para o Next.js (scripts de hidratação) sem trocar o site para renderização dinâmica.
-  `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'${isProd ? "" : " 'unsafe-eval'"} ${[...voiceCdn, ...youtubeApi, ...turnstile].join(" ")}`.trim(),
+  `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'${isProd ? "" : " 'unsafe-eval'"} ${[...voiceCdn, ...youtubeApi, ...turnstile, process.env.CORTE_URL ?? ""].join(" ")}`.trim(),
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' https://fonts.gstatic.com data:",
   "img-src 'self' data: blob:",
   "media-src 'self' blob: data:",
-  `connect-src 'self' ${supabaseHost} ${supabaseWs} ${[...voiceCdn, ...voiceData, ...turnstile].join(" ")}`.trim(),
+  `connect-src 'self' ${supabaseHost} ${supabaseWs} ${[...voiceCdn, ...voiceData, ...turnstile, process.env.CORTE_URL ?? ""].join(" ")}`.trim(),
   `frame-src https://www.youtube-nocookie.com https://www.youtube.com${turnstile.length ? " " + turnstile.join(" ") : ""}`,
   "worker-src 'self' blob:",
   "object-src 'none'",

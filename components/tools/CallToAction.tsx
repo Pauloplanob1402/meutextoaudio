@@ -34,7 +34,7 @@ export default function CallToAction() {
         </div>
       )}
       {versoes.map((v) => <div key={v} className="field"><p>{v}</p><CopyButton text={v} /></div>)}
-      <p className="note">Peça uma coisa só e não prometa resultado. O texto não sai do seu aparelho.</p>
+      <p className="note">Peça uma coisa só e não prometa resultado.</p>
     </div>
   );
 }

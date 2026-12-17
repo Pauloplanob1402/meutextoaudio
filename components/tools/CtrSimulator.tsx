@@ -29,7 +29,6 @@ export default function CtrSimulator() {
       <div className="field">
         <label htmlFor="mini">Sua miniatura</label>
         <input id="mini" type="file" accept="image/*" onChange={(e) => pick(e.target.files?.[0])} />
-        <span className="count">A imagem não sai do seu aparelho.</span>
         {msg && <p className="note">{msg}</p>}
       </div>
       <div className="field">

@@ -13,7 +13,7 @@ export default function Ferramentas() {
     <Shell>
       <div className="tp">
         <h1>Todas as ferramentas para criadores</h1>
-        <p className="lead">{TOTAL} ferramentas no total ({MAINS} principais e {EXTRAS} extras), tudo no seu navegador. {FREE_TOTAL} são gratuitas — Texto em áudio, Destravar, Ideias de vídeo, Gerador de títulos e Checklist de lançamento. As demais fazem parte do plano Criador.</p>
+        <p className="lead">{TOTAL} ferramentas no total ({MAINS} principais e {EXTRAS} extras), tudo no seu navegador. {FREE_TOTAL} são gratuitas — Texto em áudio, Destravar, Ideias de vídeo, Gerador de títulos, Checklist de lançamento e Planejador de Cortes por Link. As demais fazem parte do plano Criador.</p>
         <CatalogoFerramentas />
       </div>
     </Shell>

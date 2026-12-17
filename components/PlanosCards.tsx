@@ -47,7 +47,7 @@ export default function PlanosCards(p: Props) {
           <ul>
             <li>Texto em áudio (MP3 e WAV) com as vozes {p.vozesGratis}</li>
             <li>Controle de velocidade e pausas</li>
-            <li>{p.gratuitas} ferramentas gratuitas, incluindo Destravar, Ideias de vídeo, Gerador de títulos e Checklist de lançamento</li>
+            <li>{p.gratuitas} ferramentas gratuitas, incluindo Destravar, Ideias de vídeo, Gerador de títulos, Checklist de lançamento e Planejador de Cortes por Link</li>
             <li>Sem créditos de áudio: a narração é gerada no seu navegador</li>
           </ul>
           <FreeCardCta href="/#texto-audio" origem="planos" />

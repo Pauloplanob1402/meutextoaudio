@@ -106,6 +106,7 @@ export default function Privacidade() {
           {RECURSOS.loginGoogle && <li><b>Google</b>: login com o Google, se você escolher essa opção.</li>}
           {process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY && <li><b>Cloudflare</b>: verificação anti-robô na tela de login (Turnstile). Ela recebe o seu IP e dados do navegador para confirmar que o acesso não é automatizado.</li>}
           <li><b>Google Fonts</b>: ao abrir o site, o seu navegador carrega as fontes de letra dos servidores do Google, que podem registrar o seu IP.</li>
+          <li><b>YouTube</b>: no Planejador de Cortes por Link, o player oficial do YouTube só carrega depois que você cola um link. O YouTube pode registrar o seu IP e dados do navegador, conforme a política dele. A sua lista de cortes fica só no seu aparelho.</li>
           {!VOZ_NO_PROPRIO_SITE && (
             <li><b>Hugging Face e redes de distribuição de arquivos</b> (como cdnjs e jsDelivr): na primeira vez que você gera um áudio, o navegador baixa a voz e arquivos auxiliares desses serviços, que podem registrar o seu IP.</li>
           )}

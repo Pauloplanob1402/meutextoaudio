@@ -25,12 +25,22 @@ const valid = (token = "") => {
 
 const run = (cmd, args) => new Promise((ok, fail) => {
   const p = spawn(cmd, args, { timeout: 900_000 });
-  let err = "";
+  let err = "", out = "";
   p.stderr.on("data", (d) => (err = (err + d).slice(-2000)));
-  p.stdout.resume();
+  p.stdout.on("data", (d) => (out = (out + d).slice(-20000)));
   p.on("error", fail);
-  p.on("close", (c) => (c === 0 ? ok() : fail(new Error(err))));
+  p.on("close", (c) => (c === 0 ? ok(out) : fail(new Error(err))));
 });
+
+// Duração e codecs reais do arquivo, para nunca entregar trecho curto ou
+// com codec que o Windows não abre dizendo que está pronto.
+async function probe(path) {
+  const out = await run("ffprobe", ["-v", "error", "-show_entries", "format=duration:stream=codec_type,codec_name,pix_fmt", "-of", "json", path]);
+  const j = JSON.parse(out);
+  const v = j.streams?.find((s) => s.codec_type === "video");
+  const a = j.streams?.find((s) => s.codec_type === "audio");
+  return { dur: Number(j.format?.duration) || 0, vcodec: v?.codec_name, pix: v?.pix_fmt, acodec: a?.codec_name };
+}
 
 async function apagar(id) {
   const t = trabalhos.get(id);
@@ -42,26 +52,58 @@ async function processar(t, { u, start, end, audio, formato, posicao }) {
   rodando++;
   try {
     t.dir = await mkdtemp(join(tmpdir(), "corte-"));
+    // Duração do vídeo inteiro, para saber quanto o trecho tem que ter.
+    // Se esta consulta falhar, segue sem ela: a conferência final ainda vale.
+    let esperado = end - start;
+    if (!audio) {
+      try {
+        const total = Number((await run("yt-dlp", ["--no-playlist", "--skip-download", "--print", "duration", "--", u.href])).trim());
+        if (Number.isFinite(total) && total > start) esperado = Math.min(end, total) - start;
+      } catch {}
+    }
     await run("yt-dlp", [
       "--no-playlist", "--max-filesize", "1G",
       "--download-sections", `*${start}-${end}`, "--force-keyframes-at-cuts",
-      ...(audio ? ["-x", "--audio-format", "mp3"] : ["-S", "res:1080,vcodec:h264,acodec:aac", "--merge-output-format", "mp4"]),
-      "-o", join(t.dir, "trecho.%(ext)s"), "--", u.href,
+      // "-S vcodec:h264" era só preferência de ordenação, não garantia: sem
+      // H.264 na resolução pedida o yt-dlp entregava VP9/AV1 + Opus muxados
+      // num .mp4, que o Windows recusa (0xc10100be) e o CapCut não abre.
+      // Agora a seleção pede avc1+mp4a explicitamente e, mesmo no fallback,
+      // o ffmpeg abaixo recodifica sempre para H.264/AAC.
+      ...(audio ? ["-x", "--audio-format", "mp3"] : [
+        "-f", "bv*[height<=1080][vcodec^=avc1]+ba[acodec^=mp4a]/bv*[height<=1080]+ba/b[height<=1080]/b",
+      ]),
+      "-o", join(t.dir, "trecho-bruto.%(ext)s"), "--", u.href,
     ]);
-    const file = (await readdir(t.dir)).find((f) => f === (audio ? "trecho.mp3" : "trecho.mp4"));
-    if (!file) throw new Error("arquivo não gerado");
-    t.path = join(t.dir, file);
-    if (!audio && formato === "vertical") {
-      // Recorte 9:16 na posição escolhida (0 = esquerda, 50 = centro, 100 = direita), saída 1080x1920.
-      const x = `(iw-ow)*${posicao / 100}`;
-      const vertical = join(t.dir, "trecho-vertical.mp4");
+    const bruto = (await readdir(t.dir)).find((f) => f.startsWith("trecho-bruto.") && !f.endsWith(".part"));
+    if (!bruto) throw new Error("arquivo não gerado");
+    const brutoPath = join(t.dir, bruto);
+    if (audio) {
+      t.path = brutoPath;
+    } else {
+      const antes = await probe(brutoPath);
+      if (!(antes.dur > 1)) throw new Error(`trecho bruto sem duração (${antes.dur}s)`);
+      if (antes.dur < esperado - 5) throw new Error(`trecho curto: veio ${antes.dur.toFixed(1)}s de ${esperado}s pedidos`);
+      // Normaliza sempre, original ou vertical: MP4 H.264 (yuv420p) + AAC,
+      // timestamps refeitos do zero e faststart. É isso que Windows, CapCut
+      // e o navegador abrem, venha o bruto em VP9, AV1 ou Opus.
+      const vf = formato === "vertical"
+        ? `crop='trunc(min(iw,ih*9/16)/2)*2':'trunc(min(ih,iw*16/9)/2)*2':'(iw-ow)*${posicao / 100}':'(ih-oh)/2',scale=1080:1920`
+        : "scale='trunc(iw/2)*2':'trunc(ih/2)*2'";
+      t.path = join(t.dir, "trecho.mp4");
       await run("ffmpeg", [
-        "-y", "-i", t.path,
-        "-vf", `crop='trunc(min(iw,ih*9/16)/2)*2':'trunc(min(ih,iw*16/9)/2)*2':'${x}':'(ih-oh)/2',scale=1080:1920`,
-        "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
-        "-c:a", "aac", "-movflags", "+faststart", vertical,
+        "-y", "-fflags", "+genpts", "-i", brutoPath,
+        "-map", "0:v:0", "-map", "0:a:0?",
+        "-vf", vf,
+        "-c:v", "libx264", "-profile:v", "high", "-pix_fmt", "yuv420p",
+        "-preset", "veryfast", "-crf", "20",
+        "-c:a", "aac", "-b:a", "160k", "-ar", "48000",
+        "-avoid_negative_ts", "make_zero", "-movflags", "+faststart", t.path,
       ]);
-      t.path = vertical;
+      const depois = await probe(t.path);
+      if (depois.vcodec !== "h264" || depois.pix !== "yuv420p" || (depois.acodec && depois.acodec !== "aac"))
+        throw new Error(`codec errado na saída: ${depois.vcodec}/${depois.pix}/${depois.acodec}`);
+      if (depois.dur < antes.dur - 2) throw new Error(`arquivo truncado: ${depois.dur.toFixed(1)}s de ${antes.dur.toFixed(1)}s`);
+      console.log(`corte pronto: ${depois.dur.toFixed(1)}s h264/aac (bruto ${antes.vcodec}/${antes.acodec} ${antes.dur.toFixed(1)}s)`);
     }
     t.status = "pronto";
   } catch (e) {

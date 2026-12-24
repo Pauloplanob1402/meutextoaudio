@@ -45,16 +45,39 @@ export default function LinkCut() {
     if (out) URL.revokeObjectURL(out.url);
     setOut(null);
     try {
-      const pass = await fetch("/api/corte", { method: "POST" });
-      const p = await pass.json();
-      if (!pass.ok) throw new Error(p.error);
-      const r = await fetch(`${p.url}/cortar`, {
+      // O corte vira trabalho no servidor: nenhuma conexão fica aberta e muda
+      // por minutos, que é o que o túnel derrubava em trecho longo. O passe
+      // vale 5 minutos, então cada pergunta pega um passe novo.
+      const passe = async () => {
+        const pass = await fetch("/api/corte", { method: "POST" });
+        const p = await pass.json();
+        if (!pass.ok) throw new Error(p.error);
+        return p as { url: string; token: string };
+      };
+      const cab = (token: string) => ({ Authorization: `Bearer ${token}`, "ngrok-skip-browser-warning": "1" });
+      const p0 = await passe();
+      const r = await fetch(`${p0.url}/cortar`, {
         method: "POST",
-        headers: { Authorization: `Bearer ${p.token}`, "Content-Type": "application/json", "ngrok-skip-browser-warning": "1" },
+        headers: { ...cab(p0.token), "Content-Type": "application/json" },
         body: JSON.stringify({ url: url.trim(), start, end, audio, formato, posicao }),
       });
       if (!r.ok) throw new Error((await r.json()).error);
-      setOut({ url: URL.createObjectURL(await r.blob()), audio });
+      const { id } = await r.json();
+      for (;;) {
+        await new Promise((ok) => setTimeout(ok, 3000));
+        const p = await passe();
+        const s = await fetch(`${p.url}/status?id=${id}`, { headers: cab(p.token) });
+        if (!s.ok) throw new Error((await s.json()).error);
+        const { status, error } = await s.json();
+        if (status === "erro") throw new Error(error);
+        if (status === "pronto") {
+          const pf = await passe();
+          const f = await fetch(`${pf.url}/arquivo?id=${id}`, { headers: cab(pf.token) });
+          if (!f.ok) throw new Error((await f.json()).error);
+          setOut({ url: URL.createObjectURL(await f.blob()), audio });
+          break;
+        }
+      }
       setMsg("");
     } catch (e) {
       setMsg(e instanceof Error && e.message !== "Failed to fetch" ? e.message : "Sem resposta do servidor. Tente de novo.");

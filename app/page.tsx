@@ -12,7 +12,7 @@ import Mascote from "@/components/Mascote";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import { MAIN_TOOLS } from "@/lib/tools";
-import { ANNUAL, EXTRAS, FREE_TOTAL, MAINS, PRICE, STAGES, TOTAL, brl, stageCount } from "@/lib/brand";
+import { ANNUAL, EXTRAS, FREE_TOTAL, PRICE, STAGES, brl, stageCount } from "@/lib/brand";
 import { VOICES, voiceNames } from "@/lib/voices";
 
 // Por que o anual vale mais para quem produz com constância. Os números vêm de lib/brand.ts.
@@ -83,9 +83,9 @@ export default function Home() {
 
       <section id="ferramentas" className="sa-sec sa-alt">
         <div className="wrap">
-          <p className="sa-eyebrow">{MAINS} ferramentas principais + {EXTRAS} extras</p>
+          <p className="sa-eyebrow">Ferramentas</p>
           <h2>Ferramentas para cada etapa do vídeo.</h2>
-          <p className="sa-lead">São {TOTAL} ferramentas no total: {MAINS} principais e {EXTRAS} extras. {FREE_TOTAL} são gratuitas — Texto em áudio, Destravar, Ideias de vídeo, Gerador de títulos, Checklist de lançamento e Planejador de Cortes por Link. As demais fazem parte do plano Criador.</p>
+          <p className="sa-lead">Comece por uma. A primeira narração sai grátis, sem cadastro. As demais ferramentas fazem parte do plano Criador.</p>
           <div className="sa-mains">
           <a className="sa-main" href="#texto-audio">
             <div>
@@ -158,10 +158,13 @@ export default function Home() {
               <div className="price">R$ 0 <small>/mês</small></div>
               <p className="sa-plan-sub">Sem cadastro e sem cartão.</p>
               <ul>
-                <li>Texto em áudio (MP3 e WAV) com as vozes {voiceNames("free")}</li>
-                <li>Controle de velocidade e pausas</li>
-                <li>Ideias de vídeo, gerador de títulos e checklist de lançamento</li>
+                <li>As {FREE_TOTAL} ferramentas gratuitas, sem cadastro:</li>
+                <li>Texto em áudio (MP3 e WAV) com as vozes {voiceNames("free")}, com controle de velocidade e pausas</li>
+                <li>Ideias de vídeo por assunto</li>
+                <li>Gerador de títulos</li>
+                <li>Checklist de lançamento</li>
                 <li>Destravar, para quando travar na hora de gravar</li>
+                <li>Planejador de Cortes por Link</li>
               </ul>
               <FreeCardCta />
             </div>
@@ -179,19 +182,6 @@ export default function Home() {
                 <p className="sa-annual-tease">Ou {brl(ANNUAL.price)} por ano: <a href="#anual">economize {brl(ANNUAL.saving)}</a></p>
               )}
               {billing ? <ProCardCta /> : <span className="soon">Assinatura em breve</span>}
-            </div>
-            <div className="plan studio">
-              <span className="sa-chip">Premium</span>
-              <h3>Estúdio</h3>
-              <div className="price">{brl(PRICE.estudio)} <small>/mês</small></div>
-              <p className="sa-plan-sub">Para quem produz em escala.</p>
-              <ul>
-                <li>Tudo do plano Criador</li>
-                <li>Múltiplos perfis de DNA de marca salvos</li>
-                <li>Exportação em lote de roteiros, capítulos e .srt</li>
-                <li>Calendários editoriais separados por canal</li>
-              </ul>
-              <span className="soon dim">Em breve</span>
             </div>
           </div>
         </div>

@@ -61,6 +61,7 @@ export default function Tool() {
   const [showRead, setShowRead] = useState(false);
   const [cloneQ, setCloneQ] = useState("portuguese");
   const savedVoice = useRef(false);
+  const pickedVoice = useRef(false); // escolha feita nesta visita; voz salva de visita antiga não trava quem está sem plano
   const loadedVoice = useRef<string | null>(null);
   const original = useRef<Blob | null>(null);
   const ta = useRef<HTMLTextAreaElement>(null);
@@ -115,11 +116,21 @@ export default function Tool() {
     if (plan === "pro" && !savedVoice.current) setVoiceId("pt_BR-faber-medium");
   }, [plan]);
 
+  // Visitante sem plano com voz paga salva de visita antiga: volta para a voz gratuita,
+  // para o "Gerar narração grátis" gerar de verdade em vez de abrir travado.
+  // Se a pessoa escolher uma voz paga nesta visita, a escolha fica e o aviso de plano aparece.
+  useEffect(() => {
+    if (plan === "free" && !pickedVoice.current && voiceId !== CLONE_ID && getVoice(voiceId).plan === "pro") {
+      setVoiceId(DEFAULT_FREE_VOICE_ID);
+    }
+  }, [plan, voiceId]);
+
   const voice = getVoice(voiceId);
   const locked = voice.plan === "pro" && plan !== "pro";
 
   function pickVoice(id: string) {
     savedVoice.current = true;
+    pickedVoice.current = true;
     setVoiceId(id);
     try { localStorage.setItem("voz", id); } catch {}
   }

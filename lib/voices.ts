@@ -32,7 +32,7 @@ export const VOICES: VoiceInfo[] = [
 ];
 
 export const getVoice = (id: string | null | undefined) =>
-  VOICES.find((v) => v.id === id) ?? VOICES[0];
+  VOICES.find((v) => v.id === id) ?? VOICES.find((v) => v.id === DEFAULT_FREE_VOICE_ID) ?? VOICES[0];
 
 // "Cadu e Jeff", "Faber, Tugão, Dora, Alex e Santa": usado nos textos dos planos e dos Termos.
 export function voiceNames(plan: "free" | "pro"): string {
